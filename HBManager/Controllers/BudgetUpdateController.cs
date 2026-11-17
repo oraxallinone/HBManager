@@ -25,6 +25,11 @@ namespace HBManager.Controllers
             return View();
         }
 
+        public ActionResult AuditCheck()
+        {
+            return View();
+        }
+
         [HttpGet]
         public JsonResult GetByMonth(int year, int month)
         {

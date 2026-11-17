@@ -302,6 +302,22 @@
     font-weight: bold;
 }
 
+.bank-tracker-calculation {
+    display: inline-block;
+    min-width: 112px;
+    text-align: right;
+}
+
+.bank-tracker-calculation-operand {
+    padding: 2px 0;
+}
+
+.bank-tracker-calculation-result {
+    margin-top: 2px;
+    padding-top: 2px;
+    border-top: 2px solid currentColor;
+}
+
 .bank-tracker-sum {
     color: #1f4b99;
     font-weight: bold;

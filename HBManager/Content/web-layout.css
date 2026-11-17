@@ -62,6 +62,12 @@
             border: 0px;
         }
 
+        .sidebar-menu > .nav-item > .quick-menu-link,
+        .sidebar-menu > .nav-item > .quick-menu-link .nav-icon,
+        .sidebar-menu > .nav-item > .quick-menu-link p {
+            color: red;
+        }
+
         @media (min-width: 992px) {
             body.sidebar-mini.sidebar-collapse .app-sidebar {
                 min-width: 3rem;

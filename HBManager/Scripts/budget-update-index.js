@@ -100,6 +100,30 @@
             $cell.append($list).appendTo($row);
         }
 
+        function appendCalculationCell($row, firstAmount, amountToSubtract, result, className) {
+            var $cell = $("<td>").addClass(className);
+            var $calculation = $("<div>")
+                .addClass("bank-tracker-calculation")
+                .attr("aria-label",
+                    formatAmount(firstAmount) + " minus " +
+                    formatAmount(amountToSubtract) + " equals " + formatAmount(result));
+
+            $("<div>")
+                .addClass("bank-tracker-calculation-operand")
+                .text("" + formatAmount(firstAmount))
+                .appendTo($calculation);
+            $("<div>")
+                .addClass("bank-tracker-calculation-operand")
+                .text("- " + formatAmount(amountToSubtract))
+                .appendTo($calculation);
+            $("<div>")
+                .addClass("bank-tracker-calculation-result")
+                .text("= " + formatAmount(result))
+                .appendTo($calculation);
+
+            $cell.append($calculation).appendTo($row);
+        }
+
         function renderEntries() {
             var $body = $("#outputBody").empty();
 
@@ -153,20 +177,8 @@
                 appendListCell($row, bankNames, false);
                 appendListCell($row, entry.values, true);
 
-                $("<td>")
-                    .addClass("bank-tracker-sum")
-                    .text(
-                        formatAmount(monthBeginningValue) + " - " +
-                        formatAmount(sum) + " = " + formatAmount(monthOut)
-                    )
-                    .appendTo($row);
-                $("<td>")
-                    .addClass("bank-tracker-remaining")
-                    .text(
-                        formatAmount(currentMonthSalary) + " - " +
-                        formatAmount(monthOut) + " = " + formatAmount(remainingSalary)
-                    )
-                    .appendTo($row);
+                appendCalculationCell($row, monthBeginningValue, sum, monthOut, "bank-tracker-sum");
+                appendCalculationCell($row, currentMonthSalary, monthOut, remainingSalary, "bank-tracker-remaining");
                 $body.append($row);
             });
         }

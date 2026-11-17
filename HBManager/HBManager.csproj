@@ -253,6 +253,7 @@
     <Content Include="Content\application-css\loader.css" />
     <Content Include="Content\budget-grouping-index.css" />
     <Content Include="Content\budget-index.css" />
+    <Content Include="Content\audit-check.css" />
     <Content Include="Content\budget-update-index.css" />
     <Content Include="Content\budget-verification.css" />
     <Content Include="Content\calendar-index.css" />
@@ -374,6 +375,7 @@
     <Content Include="Scripts\budget-verification.js" />
     <Content Include="Scripts\budget-grouping-index.js" />
     <Content Include="Scripts\budget-index.js" />
+    <Content Include="Scripts\audit-check.js" />
     <Content Include="Scripts\budge-mobile-index.js" />
     <Content Include="Scripts\calendar-index.js" />
     <Content Include="Scripts\contact.js" />
@@ -491,6 +493,7 @@
     <Content Include="Views\UpdateDatetime\Index.cshtml" />
     <Content Include="Views\Import\ErrorLogs.cshtml" />
     <Content Include="Views\BudgetUpdate\Index.cshtml" />
+    <Content Include="Views\BudgetUpdate\AuditCheck.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Areas\GstBill\Views\Shared\" />

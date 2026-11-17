@@ -53,7 +53,8 @@
                         curController == "BudgetOverview" ||
                         curController == "Upload" ||
                         curController == "Birthday" ||
-                        curController == "Notes";
+                        curController == "Notes" ||
+                        (curController == "BudgetUpdate" && curAction == "AuditCheck");
         var featureOpen = featureIs ? "menu-open" : "";
         var featureActive = featureIs ? "active" : "";
         var featureBarChartActive = (curController == "Default" && curAction == "BarChart") ? "active" : "";
@@ -66,6 +67,17 @@
         var featureBirthdayAddActive = (curController == "Birthday" && curAction == "BirthdayIndex") ? "active" : "";
         var featureBirthdayShowActive = (curController == "Birthday" && curAction == "ShowBirthday") ? "active" : "";
         var featureNotesActive = (curController == "Notes" && curAction == "NoteIndex") ? "active" : "";
+        var featureAuditCheckActive = (curController == "BudgetUpdate" && curAction == "AuditCheck") ? "active" : "";
+
+        // Quick menu check
+        var quickIs = (curController == "Birthday" && curAction == "ShowBirthday") ||
+                      (curController == "Notes" && curAction == "NoteIndex") ||
+                      (curController == "BudgetUpdate" && curAction == "Index");
+        var quickOpen = quickIs ? "menu-open" : "";
+        var quickActive = quickIs ? "active" : "";
+        var quickBirthdayListActive = (curController == "Birthday" && curAction == "ShowBirthday") ? "active" : "";
+        var quickNotesActive = (curController == "Notes" && curAction == "NoteIndex") ? "active" : "";
+        var quickBudgtQcActive = (curController == "BudgetUpdate" && curAction == "Index") ? "active" : "";
 
         // Investment tree check
         var investmentIs = (curController == "Default" &&
@@ -183,7 +195,7 @@
                         <li class="nav-item @dashOpen">
                             <a href="#" class="nav-link @dashActive">
                                 <i class="nav-icon bi bi-speedometer"></i>
-                                <p style="color: #f1c454; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Dashboard <i class="nav-arrow bi bi-chevron-right"></i> </p>
+                                <p style="color:#0dcaf0; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Dashboard <i class="nav-arrow bi bi-chevron-right"></i> </p>
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item"> <a href="@Url.Action("BudgetVerification", "Budget")" class="nav-link @dashBudgetVerificationActive"> <i class="nav-icon bi bi-shield-check"></i> <p>Budget Verification</p> </a> </li>
@@ -201,7 +213,7 @@
                         <li class="nav-item @featureOpen">
                             <a href="#" class="nav-link @featureActive">
                                 <i class="nav-icon bi bi-stars"></i>
-                                <p style="color: #95f14d; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Feature <i class="nav-arrow bi bi-chevron-right"></i> </p>
+                                <p style="color: #0dcaf0; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Feature <i class="nav-arrow bi bi-chevron-right"></i> </p>
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item"> <a href="@Url.Action("BarChart", "Default")" class="nav-link @featureBarChartActive"> <i class="nav-icon bi bi-bar-chart-line"></i> <p>Bar Graph</p> </a> </li>
@@ -211,9 +223,11 @@
                                 <li class="nav-item"> <a href="@Url.Action("BirthdayIndex", "Birthday")" class="nav-link @featureBirthdayAddActive"> <i class="nav-icon bi bi-gift"></i> <p>Birthday Add</p> </a> </li>
                                 <li class="nav-item"> <a href="@Url.Action("ShowBirthday", "Birthday")" class="nav-link @featureBirthdayShowActive"> <i class="nav-icon bi bi-calendar-event"></i> <p>Birthday Show</p> </a> </li>
                                 <li class="nav-item"> <a href="@Url.Action("NoteIndex", "Notes")" class="nav-link @featureNotesActive"> <i class="nav-icon bi bi-journal-text"></i> <p>Notes</p> </a> </li>
+                                <li class="nav-item"> <a href="@Url.Action("AuditCheck", "BudgetUpdate")" class="nav-link @featureAuditCheckActive"> <i class="nav-icon bi bi-clipboard-check"></i> <p>Audit Check</p> </a> </li>
                             </ul>
                         </li>
 
+                        
                         <!-- Investment Menu -->
 
 
@@ -221,13 +235,27 @@
                         <li class="nav-item @masterOpen">
                             <a href="#" class="nav-link @masterActive">
                                 <i class="nav-icon bi bi-box-seam-fill"></i>
-                                <p style="color: #89ffff; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Master <i class="nav-arrow bi bi-chevron-right"></i> </p>
+                                <p style="color:#0dcaf0; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Master <i class="nav-arrow bi bi-chevron-right"></i> </p>
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item"> <a href="@Url.Action("SalaryIndex", "Salary")" class="nav-link @masterSalaryActive"> <i class="nav-icon bi bi-currency-dollar"></i> <p>Salary</p> </a> </li>
                                 <li class="nav-item"> <a href="@Url.Action("GroupIndex", "Group")" class="nav-link @masterGroupActive"> <i class="nav-icon bi bi-people-fill"></i> <p>Group</p> </a> </li>
                             </ul>
                         </li>
+
+                        <!-- Quick Menu -->
+                        <li class="nav-item @quickOpen">
+                            <a href="#" class="nav-link quick-menu-link @quickActive">
+                                <i class="nav-icon bi bi-lightning-charge"></i>
+                                <p style="font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Quick <i class="nav-arrow bi bi-chevron-right"></i> </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"> <a href="@Url.Action("ShowBirthday", "Birthday")" class="nav-link @quickBirthdayListActive"> <i class="nav-icon bi bi-calendar-event"></i> <p>BirthdayList</p> </a> </li>
+                                <li class="nav-item"> <a href="@Url.Action("NoteIndex", "Notes")" class="nav-link @quickNotesActive"> <i class="nav-icon bi bi-journal-text"></i> <p>Notes</p> </a> </li>
+                                <li class="nav-item"> <a href="@Url.Action("Index", "BudgetUpdate")" class="nav-link @quickBudgtQcActive"> <i class="nav-icon bi bi-calculator"></i> <p>BudgtQc</p> </a> </li>
+                            </ul>
+                        </li>
+
 
                     </ul>
                 </nav>

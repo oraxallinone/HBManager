@@ -4,6 +4,86 @@ $(document).ready(function () {
     console.log(screenWidth);
     $(".div-responsive").css("height", "69vh", "important");
 
+    var bankFilterQueryParam = 'bankFilter';
+    var loadedBudgetRows = [];
+    window.selectedBankFilter = new URL(window.location.href).searchParams.get(bankFilterQueryParam) || '';
+
+    function updateBankFilterUrl() {
+        var pageUrl = new URL(window.location.href);
+        if (window.selectedBankFilter) {
+            pageUrl.searchParams.set(bankFilterQueryParam, window.selectedBankFilter);
+        } else {
+            pageUrl.searchParams.delete(bankFilterQueryParam);
+        }
+        window.history.replaceState(window.history.state, '', pageUrl.toString());
+    }
+
+    var bankFilterGroup = $('<div>').attr('id', 'bankFilterGroup').css({
+        display: 'flex',
+        gap: '4px',
+        height: '27px'
+    });
+    var bankFilterDropdown = $('<select>')
+        .attr({ id: 'ddlBankFilter', 'aria-label': 'Filter by bank' })
+        .addClass('form-control form-control-sm')
+        .css({ height: '27px', padding: '2px 6px', flex: '1', minWidth: '0', 'font-size': '12px',backgroundColor:'rgb(138 112 178 / 95%)',border:'2px solid white' });
+    var clearBankFilterButton = $('<button>')
+        .attr({ id: 'btnClearBankFilter', type: 'button', title: 'Clear bank filter', 'aria-label': 'Clear bank filter' })
+        .addClass('btn btn-sm btn-outline-secondary')
+        .text('x')
+        .css({ height: '27px', lineHeight: '1', padding: '2px 8px' });
+    bankFilterGroup.append(bankFilterDropdown, clearBankFilterButton);
+    $('#divdllOnRender .row > div').first().empty().append(bankFilterGroup);
+
+    function populateBankFilter(data) {
+        var banks = [];
+        var bankKeys = Object.create(null);
+
+        $.each(data, function (_, item) {
+            var bankName = $.trim(item.BankName || '');
+            var bankKey = bankName.toLowerCase();
+            if (bankName && !bankKeys[bankKey]) {
+                bankKeys[bankKey] = true;
+                banks.push(bankName);
+            }
+        });
+
+        banks.sort(function (a, b) { return a.localeCompare(b); });
+        bankFilterDropdown.empty().append($('<option>').val('').text('-- All Banks --'));
+        $.each(banks, function (_, bankName) {
+            bankFilterDropdown.append($('<option>').val(bankName).text(bankName));
+        });
+
+        var selectedBank = $.trim(window.selectedBankFilter).toLowerCase();
+        if (selectedBank && !bankKeys[selectedBank]) {
+            bankFilterDropdown.append($('<option>').val(window.selectedBankFilter).text(window.selectedBankFilter));
+        }
+        bankFilterDropdown.val(window.selectedBankFilter);
+    }
+
+    function renderSelectedBankRows() {
+        var selectedBank = $.trim(window.selectedBankFilter).toLowerCase();
+        var visibleRows = selectedBank
+            ? $.grep(loadedBudgetRows, function (item) {
+                return $.trim(item.BankName || '').toLowerCase() === selectedBank;
+            })
+            : loadedBudgetRows;
+        renderBudgetTable(visibleRows);
+    }
+
+    bankFilterDropdown.on('change', function () {
+        window.selectedBankFilter = $(this).val() || '';
+        updateBankFilterUrl();
+        renderSelectedBankRows();
+    });
+
+    clearBankFilterButton.on('click', function () {
+        window.selectedBankFilter = '';
+        updateBankFilterUrl();
+        bankFilterDropdown.val('');
+        renderSelectedBankRows();
+    });
+
     $(document).on("dblclick", "#budgetGroupingHelpIcon", function () {
         bootstrap.Modal.getOrCreateInstance(document.getElementById("budgetGroupingHelpModal")).show();
     });
@@ -156,6 +236,13 @@ $(document).ready(function () {
         $("#btnSaveBudget").show();
     }
 
+    function showBudgetSearchControls() {
+        $("#btnsingleSearch").show();
+        $("#btnUpdateBudgetGroup, #btnUpdateBudgetGroupSingle").hide();
+        $("#divdllOnRender").show();
+        $("#divDDLSingle, #divDDLMulti").hide();
+    }
+
     // global container for uncut group list (name requested)
     var GobalGroupMasterUncut = [];
     var groupMasterLoaded = false;
@@ -221,12 +308,7 @@ $(document).ready(function () {
             data: { year: 0, month: 0, g1: g1, g2: g2, g3: g3, g4: g4, isAll: isAll, searchText: searchText },
             dataType: "json",
             success: function (res) {
-                if (res && res.length > 0) {
-                    $("#gridTableBudget tbody").empty();
-                    bindBudgetTable(res);//bind rows
-                } else {
-                    $("#gridTableBudget tbody").html("<tr><td colspan='9' style='text-align:center;'>No records found</td></tr>");
-                }
+                bindBudgetTable(res || []);
             },
             error: function (xhr, status, error) {
                 alert("Error occurred while loading data: " + error);
@@ -786,8 +868,7 @@ $(document).ready(function () {
                 if (rowIffected > 0) {
                     // refresh list and reset UI
                     GetAllBudgetFromToWithGroup();
-                    $("#btnUpdateBudgetGroupSingle").hide();
-                    $('#divDDLSingle').hide()
+                    showBudgetSearchControls();
                     showSaveButton();
                     fnClearAmtDetails();
                     $("#hidenBudgetID").val("");
@@ -958,7 +1039,7 @@ $(document).ready(function () {
                     // Clear selections
                     selectedBudgetIds = [];
                     $(".budget-checkbox").prop('checked', false);
-                    $("#btnUpdateBudgetGroup").hide();
+                    showBudgetSearchControls();
                     showSaveButton();
 
                     // Reset dropdowns
@@ -1070,12 +1151,7 @@ $(document).ready(function () {
             data: { year: year, month: month, g1: g1, g2: g2, g3: g3, g4: g4, isAll: isAll, searchText: searchText },
             dataType: "json",
             success: function (res) {
-                if (res && res.length > 0) {
-                    $("#gridTableBudget tbody").empty();
-                    bindBudgetTable(res);//bind wows
-                } else {
-                    $("#gridTableBudget tbody").html("<tr><td colspan='9' style='text-align:center;'>No records found</td></tr>");
-                }
+                bindBudgetTable(res || []);
             },
             error: function (xhr, status, error) {
                 alert("Error occurred while loading data: " + error);
@@ -1092,6 +1168,18 @@ $(document).ready(function () {
     //binding all rows to table
     //ok
     function bindBudgetTable(data) {
+        loadedBudgetRows = data || [];
+        populateBankFilter(loadedBudgetRows);
+        renderSelectedBankRows();
+    }
+
+    function renderBudgetTable(data) {
+        if (!data || data.length === 0) {
+            $("#gridTableBudget tbody").html("<tr><td colspan='10' style='text-align:center;'>No records found</td></tr>");
+            getTotalSum();
+            return;
+        }
+
         var html = "";
         var i = 1;
         $.each(data, function (idx, item) {

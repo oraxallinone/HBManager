@@ -30,6 +30,7 @@ namespace HBManager
                 { typeof(SalaryController), () => new SalaryController(new SalaryService()) },
                 { typeof(UpdateDateTimeController), () => new UpdateDateTimeController(new UpdateDateTimeService()) },
                 { typeof(UploadController), () => new UploadController(new UploadService()) },
+                { typeof(ClientErrorController), () => new ClientErrorController(new ApplicationErrorLogService()) },
                 { typeof(IBirthdayService), () => new BirthdayService() },
                 { typeof(IBudgetService), () => new BudgetService() },
                 { typeof(IBudgetUpdateService), () => new BudgetUpdateService() },

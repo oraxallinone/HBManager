@@ -273,7 +273,7 @@
             // final draw to reflect cleared searches
             tbl.draw(false);
         } catch (e) {
-            // fail silently if table operations error
+            window.HBManagerErrorLogger.captureException(e, 'Resetting the group table filters.');
             console.warn('DataTable reset warning:', e);
         }
     }

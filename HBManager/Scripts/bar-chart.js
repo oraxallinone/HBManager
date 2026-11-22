@@ -55,27 +55,10 @@
     }
 
     function logClientError(message, requestUrl, xhr) {
-        var config = document.getElementById('barChartConfig');
-        if (!config) {
-            return;
-        }
-
-        $.ajax({
-            url: config.dataset.logClientErrorUrl,
-            type: 'POST',
-            data: {
-                controllerName: 'Default',
-                actionName: 'BarChart',
-                message: message,
-                details: 'Request URL: ' + requestUrl +
-                    '; HTTP status: ' + (xhr.status || 0) +
-                    '; status text: ' + (xhr.statusText || 'Unknown') +
-                    '; response: ' + (xhr.responseText || '').substring(0, 2000)
-            },
-            error: function (logXhr) {
-                console.error('Unable to write chart error to the application log:', logXhr.statusText);
-            }
-        });
+        var status = xhr.status || 0;
+        var statusText = xhr.statusText || 'Unknown';
+        var error = new Error(message + ' (HTTP ' + status + ': ' + statusText + ')');
+        window.HBManagerErrorLogger.captureException(error, 'Request URL: ' + requestUrl);
     }
 
     function populateDropdown(selector, groups) {

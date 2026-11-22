@@ -1,5 +1,6 @@
 ﻿using System.Web;
 using System.Web.Mvc;
+using HBManager.Filters;
 
 namespace HBManager
 {
@@ -7,6 +8,7 @@ namespace HBManager
     {
         public static void RegisterGlobalFilters(GlobalFilterCollection filters)
         {
+            filters.Add(new LogExceptionAttribute());
             filters.Add(new HandleErrorAttribute());
             filters.Add(new Filters.RequireLoginSessionAttribute());
         }

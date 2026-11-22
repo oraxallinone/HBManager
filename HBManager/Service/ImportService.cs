@@ -6,6 +6,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using System.IO;
+using System.Web;
 using System.Web.Hosting;
 
 namespace HBManager.Service
@@ -58,17 +59,28 @@ namespace HBManager.Service
         {
             try
             {
+                var context = HttpContext.Current == null ? null : new HttpContextWrapper(HttpContext.Current);
+                ApplicationErrorLogService.LogExceptionOnce(exception, context);
+            }
+            catch (Exception loggingException)
+            {
+                Trace.TraceError("Failed to persist an import exception log: {0}", loggingException);
+            }
+
+            try
+            {
                 AppendErrorLog(exception, controllerName, actionName);
             }
-            catch
+            catch (Exception fileLoggingException)
             {
+                Trace.TraceError("Failed to append an import exception to the legacy file log: {0}", fileLoggingException);
             }
         }
 
         public void WriteTestErrorLog()
         {
             var exception = new InvalidOperationException("Test exception generated from the Import Error Logs page.");
-            AppendErrorLog(exception, "ImportController", "TestException");
+            LogErrorDetails(exception, "ImportController", "TestException");
         }
 
         public void LogClientError(string controllerName, string actionName, string message, string details)
@@ -83,14 +95,28 @@ namespace HBManager.Service
 
             try
             {
-                throw new InvalidOperationException(exceptionMessage);
+                new ApplicationErrorLogService().LogClientException(
+                    "JavaScriptError",
+                    safeMessage,
+                    safeDetails,
+                    null);
             }
-            catch (InvalidOperationException exception)
+            catch (Exception loggingException)
             {
+                Trace.TraceError("Failed to persist an import client error log: {0}", loggingException);
+            }
+
+            try
+            {
+                var exception = new InvalidOperationException(exceptionMessage);
                 AppendErrorLog(
                     exception,
                     LimitLogField(controllerName, 100),
                     LimitLogField(actionName, 100));
+            }
+            catch (Exception fileLoggingException)
+            {
+                Trace.TraceError("Failed to append an import client error to the legacy file log: {0}", fileLoggingException);
             }
         }
 

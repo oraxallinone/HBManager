@@ -4,6 +4,8 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@Page.Title</title>
+    <meta name="application-error-endpoint" content="@Url.Action("Report", "ClientError")" />
+    <script src="~/Scripts/application-error-logger.js"></script>
     @RenderSection("head", required: false)
     <link rel="icon" type="image/png" sizes="32x32" href='@Url.Content("~/Content/img/financep1.png")' />
     <link rel="shortcut icon" href='@Url.Content("~/Content/img/financep1.png")' />

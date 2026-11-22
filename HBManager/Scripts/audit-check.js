@@ -558,7 +558,7 @@
                 var nextBudgetRow = null;
                 var nextBudgetTime = Number.POSITIVE_INFINITY;
                 $.each(budgetRows, function (_, row) {
-                    if (row.timestamp >= entry.timestamp && row.timestamp < nextBudgetTime) {
+                    if (row.timestamp > entry.timestamp && row.timestamp < nextBudgetTime) {
                         nextBudgetRow = row;
                         nextBudgetTime = row.timestamp;
                     }
@@ -566,7 +566,7 @@
 
                 var $auditRow = createBudgetUpdateAuditRow(entry);
                 if (nextBudgetRow) {
-                    $(nextBudgetRow.element).after($auditRow);
+                    $(nextBudgetRow.element).before($auditRow);
                 } else if ($baseRows.length) {
                     $($baseRows[$baseRows.length - 1]).after($auditRow);
                 } else {

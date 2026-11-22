@@ -788,6 +788,7 @@
                     renderTechnicalData(technicalIndicators, response.symbol);
                 } catch (e) {
                     console.error('Error calculating technical indicators:', e);
+                    window.HBManagerErrorLogger.captureException(e, 'Calculating stock technical indicators.');
                     $('#technicalDataContainer').html('<div style="color:#c00;">Error calculating technical data: ' + e.message + '</div>');
                 }
 

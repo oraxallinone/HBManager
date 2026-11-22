@@ -40,6 +40,7 @@ namespace HBManager.Controllers
             }
             catch (Exception ex)
             {
+                this.LogExceptionToDatabase(ex);
                 return Json(new { success = false, message = ex.Message });
             }
         }
@@ -53,6 +54,7 @@ namespace HBManager.Controllers
             }
             catch (Exception ex)
             {
+                this.LogExceptionToDatabase(ex);
                 return Json(new { error = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -66,6 +68,7 @@ namespace HBManager.Controllers
             }
             catch (Exception ex)
             {
+                this.LogExceptionToDatabase(ex);
                 return Json(new { error = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -85,6 +88,7 @@ namespace HBManager.Controllers
             }
             catch (Exception ex)
             {
+                this.LogExceptionToDatabase(ex);
                 return Json(new { success = false, message = ex.Message });
             }
         }
@@ -100,6 +104,7 @@ namespace HBManager.Controllers
             }
             catch (Exception ex)
             {
+                this.LogExceptionToDatabase(ex);
                 return Json(new { success = false, message = ex.Message });
             }
         }

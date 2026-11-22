@@ -28,6 +28,7 @@ namespace HBManager.Controllers
             }
             catch (Exception ex)
             {
+                this.LogExceptionToDatabase(ex);
                 return Json(new { Success = false, Message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }

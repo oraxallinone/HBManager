@@ -59,6 +59,7 @@ namespace HBManager.Controllers
             }
             catch (Exception exception)
             {
+                this.LogExceptionToDatabase(exception);
                 Trace.TraceError("Could not load Budget Update entries: {0}", exception);
                 return JsonError("Could not load bank entries. Please try again.", 500, JsonRequestBehavior.AllowGet);
             }
@@ -115,6 +116,7 @@ namespace HBManager.Controllers
             }
             catch (Exception exception)
             {
+                this.LogExceptionToDatabase(exception);
                 Trace.TraceError("Could not save Budget Update entry: {0}", exception);
                 return JsonError("Could not save the bank entry. Please try again.", 500);
             }
@@ -136,6 +138,7 @@ namespace HBManager.Controllers
             }
             catch (Exception exception)
             {
+                this.LogExceptionToDatabase(exception);
                 Trace.TraceError("Could not save Budget Update month beginning: {0}", exception);
                 return JsonError("Could not save the month beginning value. Please try again.", 500);
             }
@@ -161,6 +164,7 @@ namespace HBManager.Controllers
             }
             catch (Exception exception)
             {
+                this.LogExceptionToDatabase(exception);
                 Trace.TraceError("Could not delete Budget Update entry: {0}", exception);
                 return JsonError("Could not delete the bank entry. Please try again.", 500);
             }

@@ -16,6 +16,12 @@ namespace HBManager.Filters
             var area = areaValue as string;
             var controller = Convert.ToString(routeData.Values["controller"]);
 
+            if (filterContext.ActionDescriptor.IsDefined(typeof(AllowAnonymousAttribute), true) ||
+                filterContext.ActionDescriptor.ControllerDescriptor.IsDefined(typeof(AllowAnonymousAttribute), true))
+            {
+                return;
+            }
+
             if (string.Equals(area, "GstBill", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(controller, "Login", StringComparison.OrdinalIgnoreCase))
             {

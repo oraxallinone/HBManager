@@ -121,7 +121,10 @@
     <Compile Include="App_Start\HBManagerDependencyResolver.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\BudgetUpdateController.cs" />
+    <Compile Include="Controllers\ClientErrorController.cs" />
+    <Compile Include="Controllers\ControllerErrorLogExtensions.cs" />
     <Compile Include="Filters\RequireLoginSessionAttribute.cs" />
+    <Compile Include="Filters\LogExceptionAttribute.cs" />
     <Compile Include="Areas\GstBill\Controllers\InvoiceController.cs" />
     <Compile Include="Areas\GstBill\Controllers\ProductController.cs" />
     <Compile Include="Areas\GstBill\GstBillAreaRegistration.cs" />
@@ -179,6 +182,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\BarGraphData.cs" />
+    <Compile Include="Models\ClientErrorReport.cs" />
     <Compile Include="Models\BirthdayModel.cs" />
     <Compile Include="Models\Budget.cs" />
     <Compile Include="Models\WasteTracker.cs" />
@@ -202,6 +206,7 @@
     <Compile Include="Models\UpdateDateTimeViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BirthdayService.cs" />
+    <Compile Include="Service\ApplicationErrorLogService.cs" />
     <Compile Include="Service\IBirthdayService.cs" />
     <Compile Include="Service\BudgetUpdateService.cs" />
     <Compile Include="Service\IBudgetUpdateService.cs" />
@@ -285,9 +290,11 @@
     <Content Include="Content\report-index.css" />
     <Content Include="ErrorLogs\ErrorLogs.txt" />
     <Content Include="Scripts\error-logs.js" />
+    <Content Include="Scripts\application-error-logger.js" />
     <Content Include="Scripts\budget-update-index.js" />
     <Content Include="SQL_Scripts\backup-2026-10-24-schema.sql" />
     <Content Include="SQL_Scripts\budgetUpdatenewscript.sql" />
+    <Content Include="SQL_Scripts\ApplicationErrorLog.sql" />
     <Content Include="SQL_Scripts\backup-2026-10-24-schema-data.sql" />
     <Content Include="SQL_Scripts\2026-11-10-NoteTaskMaster-migration.sql">
     </Content>

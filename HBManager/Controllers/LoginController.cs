@@ -34,7 +34,7 @@ namespace HBManager.Controllers
                 string redirectUrl = null;
                 if (result.UserType == 9)
                 {
-                    redirectUrl = Url.Action("BudgetVerification", "Budget");
+                    redirectUrl = Url.Action("ShowBirthday", "Birthday");
                 }
                 else if (result.UserType == 1 || result.UserType == 2)
                 {

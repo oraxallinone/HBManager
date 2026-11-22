@@ -452,7 +452,7 @@
                 return;
             }
             if ($.grep(values, function (value) {
-                return !Number.isFinite(value) || value < 0 || Math.round(value * 100) !== value * 100;
+                return !Number.isFinite(value) || value < 0 || Math.round(value * 100) / 100 !== value;
             }).length > 0) {
                 $entryModalStatus.text("Enter a valid, non-negative amount with no more than two decimal places for each bank.");
                 return;

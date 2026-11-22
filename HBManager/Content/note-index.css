@@ -373,10 +373,12 @@
             }
 
     .task-title {
+        display: block;
+        width: 100%;
         min-width: 0;
-        flex: 1;
+        flex: none;
         overflow: hidden;
-        margin: 0;
+        margin: 10px 0 0;
         color: #24364b;
         font-size: 16px;
         font-weight: 650;
@@ -525,6 +527,30 @@
         box-shadow: 0 8px 18px rgba(5, 28, 17, .2), inset 0 1px 0 rgba(100, 177, 123, .12);
     }
 
+    .task-card.isometric-cube-card {
+        --task-band-background: linear-gradient(145deg, #06291d, #073b29 58%, #062419);
+        --task-band-border: #b08a42;
+    }
+
+    .task-card.isometric-cube-card::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        border-radius: inherit;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23d1b76e' stroke-opacity='.42' stroke-width='1'%3E%3Cpath d='M60 2 118 36 60 70 2 36zM2 36v34l58 32 58-32V36M60 70v32M2 36l58 34 58-34'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 120px 104px;
+        content: "";
+        opacity: .8;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 48%);
+        mask-image: linear-gradient(90deg, transparent 8%, #000 48%);
+    }
+
+    .task-card.isometric-cube-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
     .task-card.priority-band-1::after {
         position: absolute;
         z-index: 2;
@@ -615,12 +641,85 @@
         --task-band-ink: #50338b;
     }
 
+    .task-card.diagonal-weave-card {
+        --task-band-background:
+            repeating-linear-gradient(135deg, rgba(255, 255, 255, .48) 0 3px, transparent 3.5px 7px),
+            repeating-linear-gradient(135deg, transparent 0 15px, rgba(83, 91, 96, .14) 15.2px 15.8px, transparent 16px 31px),
+            repeating-linear-gradient(45deg, transparent 0 19px, rgba(111, 119, 122, .1) 19.2px 19.7px, transparent 20px 40px),
+            linear-gradient(135deg, #f0efeb, #e3e3df 57%, #f5f4f0);
+        --task-band-border: #b7b7b1;
+        --task-band-badge-background: rgba(235, 233, 228, .94);
+        --task-band-badge-border: #c5c2bb;
+        --task-band-ink: #43484c;
+    }
+
+    .task-card.diagonal-weave-card .task-title {
+        color: #30363a;
+    }
+
+    .task-card.diagonal-weave-card .task-due-date i,
+    .task-card.diagonal-weave-card .subtask-toggle i {
+        color: #717a80;
+    }
+
     .priority-band-3 {
         --task-band-background: linear-gradient(135deg, #fff0f7, #f7d8e8);
         --task-band-border: #e9b5d0;
         --task-band-badge-background: #fbe5ef;
         --task-band-badge-border: #e9b8d1;
         --task-band-ink: #9c1c5d;
+    }
+
+    .task-card.halftone-card {
+        --task-band-background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='4' cy='4' r='2' fill='%2395a0ec' fill-opacity='.48'/%3E%3C/svg%3E") repeat,
+            linear-gradient(135deg, transparent 42%, rgba(99, 111, 205, .28) 42.2% 42.5%, transparent 42.8%),
+            linear-gradient(45deg, transparent 63%, rgba(111, 125, 219, .28) 63.2% 63.5%, transparent 63.8%),
+            radial-gradient(ellipse at 66% 80%, rgba(82, 91, 188, .35), transparent 67%),
+            linear-gradient(135deg, #0c0d3d, #10124f 57%, #171d68);
+        --task-band-border: #5157a5;
+        --task-band-badge-background: rgba(80, 91, 186, .82);
+        --task-band-badge-border: #737bc5;
+        --task-band-ink: #f2f2ff;
+    }
+
+    .task-card.halftone-card .task-title {
+        color: #f4f3ff;
+    }
+
+    .task-card.halftone-card .task-description,
+    .task-card.halftone-card .task-due-date {
+        color: #a9b0d1;
+    }
+
+    .task-card.halftone-card .task-due-date i,
+    .task-card.halftone-card .subtask-toggle i {
+        color: #a3aedf;
+    }
+
+    .task-card.halftone-card .task-card-footer {
+        border-top-color: rgba(151, 158, 222, .3);
+    }
+
+    .task-card.halftone-card .subtask-toggle,
+    .task-card.halftone-card .task-icon-button {
+        color: #b2badc;
+    }
+
+    .task-card.halftone-card .task-icon-button:hover,
+    .task-card.halftone-card .task-icon-button:focus {
+        background: rgba(150, 160, 238, .16);
+        color: #fff;
+    }
+
+    .task-card.halftone-card .task-check span {
+        border-color: #666cb1;
+        background: rgba(32, 34, 96, .78);
+    }
+
+    .task-card.halftone-card .task-check input:checked + span {
+        border-color: #7984e1;
+        background: #5963c2;
     }
 
     .priority-band-4 {
@@ -635,12 +734,54 @@
         --task-band-ink: #45515e;
     }
 
+    .task-card.architectural-grid-card {
+        --task-band-background:
+            radial-gradient(ellipse 170px 125px at 64% 112%, transparent 64%, rgba(113, 132, 145, .55) 64.4% 64.9%, transparent 65.3%),
+            radial-gradient(ellipse 125px 102px at 91% 55%, transparent 67%, rgba(143, 102, 82, .58) 67.4% 67.9%, transparent 68.3%),
+            radial-gradient(ellipse 78px 78px at 61% 44%, transparent 66%, rgba(170, 127, 92, .54) 66.5% 67%, transparent 67.5%),
+            linear-gradient(90deg, transparent 42%, rgba(129, 147, 158, .42) 42.2% 42.45%, transparent 42.7%, transparent 49%, rgba(157, 111, 91, .42) 49.2% 49.45%, transparent 49.7%, transparent 54%, rgba(173, 141, 93, .48) 54.2% 54.45%, transparent 54.7%, transparent 58%, rgba(173, 141, 93, .42) 58.2% 58.45%, transparent 58.7%, transparent 62%, rgba(115, 135, 148, .48) 62.2% 62.45%, transparent 62.7%),
+            linear-gradient(0deg, transparent 28%, rgba(136, 151, 158, .34) 28.2% 28.45%, transparent 28.7%, transparent 52%, rgba(151, 121, 103, .34) 52.2% 52.45%, transparent 52.7%, transparent 71%, rgba(129, 147, 158, .3) 71.2% 71.45%, transparent 71.7%),
+            linear-gradient(135deg, #f1f0eb, #fffefa 56%, #f6f5f0);
+        --task-band-border: #bcb7aa;
+        --task-band-badge-background: rgba(247, 232, 224, .94);
+        --task-band-badge-border: #d3b3a5;
+        --task-band-ink: #684237;
+    }
+
+    .task-card.architectural-grid-card .task-title {
+        color: #303943;
+    }
+
+    .task-card.architectural-grid-card .task-due-date i,
+    .task-card.architectural-grid-card .subtask-toggle i {
+        color: #788895;
+    }
+
     .priority-band-5 {
         --task-band-background: linear-gradient(135deg, #fff4e8, #ffe0c2);
         --task-band-border: #f2c99e;
         --task-band-badge-background: #fff0dd;
         --task-band-badge-border: #f0c699;
         --task-band-ink: #98500b;
+    }
+
+    .task-card.moroccan-lattice-card {
+        --task-band-background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 2C22 2 20 8 20 14 13 14 7 19 7 26c0 6 5 11 12 11 0 7 3 13 9 13s9-6 9-13c7 0 12-5 12-11 0-7-6-12-13-12 0-6-2-12-8-12z' fill='none' stroke='%23b8757c' stroke-opacity='.68' stroke-width='1.2'/%3E%3C/svg%3E") repeat,
+            linear-gradient(135deg, #fff3ef, #f5d6d0 66%, #edc2bb);
+        --task-band-border: #d6aaa2;
+        --task-band-badge-background: rgba(255, 244, 239, .94);
+        --task-band-badge-border: #d7aaa2;
+        --task-band-ink: #70443f;
+    }
+
+    .task-card.moroccan-lattice-card .task-title {
+        color: #603c3a;
+    }
+
+    .task-card.moroccan-lattice-card .task-due-date i,
+    .task-card.moroccan-lattice-card .subtask-toggle i {
+        color: #a96d68;
     }
 
     .priority-band-6 {
@@ -687,6 +828,44 @@
         --task-band-badge-background: #d9f4eb;
         --task-band-badge-border: #a9dece;
         --task-band-ink: #087354;
+    }
+
+    .task-card.faceted-prism-card {
+        --task-band-background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='%237eb6d1' fill-opacity='.1'%3E%3Cpath d='M0 24 58 0 112 39 48 92zM112 39 168 5 183 91 130 118zM48 92 130 118 68 160zM130 118 183 91 240 147 183 160z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2376aeca' stroke-opacity='.52' stroke-width='1'%3E%3Cpath d='M0 24 58 0 112 39 168 5 240 28M0 24 48 92 112 39 130 118 183 91 240 28 220 110 240 147M48 92 0 150 68 160 130 118 183 160 220 110M58 0 48 92M168 5 183 91M112 39 183 91M130 118 220 110'/%3E%3C/g%3E%3C/svg%3E") repeat,
+            linear-gradient(135deg, #eaf8fd, #cfeaf5 58%, #bfe0ef);
+        --task-band-border: #a8cbdc;
+        --task-band-badge-background: rgba(229, 246, 252, .94);
+        --task-band-badge-border: #a8cadb;
+        --task-band-ink: #365a70;
+    }
+
+    .task-card.faceted-prism-card .task-title {
+        color: #263d4d;
+    }
+
+    .task-card.faceted-prism-card .task-due-date i,
+    .task-card.faceted-prism-card .subtask-toggle i {
+        color: #678a9d;
+    }
+
+    .task-card.basketweave-card {
+        --task-band-background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%238d76a2' stroke-opacity='.34' stroke-width='.7'%3E%3Cpath d='M0 0h16M0 4h16M0 8h16M0 12h16M16 0v16M20 0v16M24 0v16M28 0v16M16 16h16M16 20h16M16 24h16M16 28h16M0 16v16M4 16v16M8 16v16M12 16v16'/%3E%3C/g%3E%3C/svg%3E") repeat,
+            linear-gradient(135deg, #eee4f3, #d6c6e2 65%, #cbb8d8);
+        --task-band-border: #bba8c9;
+        --task-band-badge-background: rgba(239, 230, 244, .94);
+        --task-band-badge-border: #b7a1c6;
+        --task-band-ink: #50415d;
+    }
+
+    .task-card.basketweave-card .task-title {
+        color: #332d3f;
+    }
+
+    .task-card.basketweave-card .task-due-date i,
+    .task-card.basketweave-card .subtask-toggle i {
+        color: #746386;
     }
 
     .priority-band-9 {
@@ -837,6 +1016,15 @@
         margin: 12px 0 16px;
         color: #737d89;
         font-size: 12px;
+    }
+
+    .task-card-heading .task-due-date {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        margin: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
         .task-due-date i {

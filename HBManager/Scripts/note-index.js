@@ -288,21 +288,29 @@ $(function () {
             var priority = escapeHtml(note.notePriority);
             var priorityLabel = getPriorityLabel(note.notePriority);
             var priorityClass = getPriorityClass(note.notePriority);
+            var priorityValue = Number(note.notePriority);
+            var diagonalWeaveClass = priorityValue >= 20 && priorityValue <= 29 ? ' diagonal-weave-card' : '';
+            var halftoneClass = priorityValue >= 30 && priorityValue <= 39 ? ' halftone-card' : '';
+            var isometricClass = priorityValue >= 10 && priorityValue <= 19 ? ' isometric-cube-card' : '';
+            var architecturalGridClass = priorityValue >= 40 && priorityValue <= 49 ? ' architectural-grid-card' : '';
+            var moroccanClass = priorityValue >= 50 && priorityValue <= 59 ? ' moroccan-lattice-card' : '';
+            var facetedPrismClass = priorityValue >= 70 && priorityValue <= 79 ? ' faceted-prism-card' : '';
+            var basketweaveClass = priorityValue >= 80 && priorityValue <= 89 ? ' basketweave-card' : '';
             var priorityIcon = priorityClass === 'priority-band-9' ? '<i class="fa fa-trophy task-trophy" aria-hidden="true"></i>' : '';
             var isCompleted = !!note.isCompleted;
             var totalSubNotes = parseInt(note.subNoteCount, 10) || 0;
             var completedSubNotes = parseInt(note.completedSubNoteCount, 10) || 0;
-            html += '<article class="task-card ' + priorityClass + (isCompleted ? ' is-completed' : '') + '" data-id="' + id + '">';
+            html += '<article class="task-card ' + priorityClass + diagonalWeaveClass + halftoneClass + isometricClass + architecturalGridClass + moroccanClass + facetedPrismClass + basketweaveClass + (isCompleted ? ' is-completed' : '') + '" data-id="' + id + '">';
             html += '<div class="task-card-heading">';
             html += '<label class="task-check"><input class="task-complete" type="checkbox" ' + (isCompleted ? 'checked' : '') + ' aria-label="Mark ' + title + ' complete" /><span></span></label>';
+            html += '<p class="task-due-date"><i class="fa fa-calendar" aria-hidden="true"></i>' + date + '</p>';
             html += priorityIcon;
-            html += '<h2 class="task-title">' + title + '</h2>';
             html += '<span class="task-priority ' + priorityClass + '">' + priorityLabel + ' ' + priority + '</span>';
             html += '</div>';
+            html += '<h2 class="task-title">' + title + '</h2>';
             if (description) {
                 html += '<p class="task-description">' + description + '</p>';
             }
-            html += '<p class="task-due-date"><i class="fa fa-calendar" aria-hidden="true"></i>' + date + '</p>';
             html += '<div class="task-card-footer">';
             html += '<button type="button" class="subtask-toggle" aria-expanded="false"><i class="fa fa-chevron-down" aria-hidden="true"></i> Subtasks (' + completedSubNotes + '/' + totalSubNotes + ')</button>';
             html += '<div class="task-card-actions"><button type="button" class="task-icon-button task-maximize" title="Maximize task card" aria-label="Maximize task card" aria-expanded="false"><i class="fa fa-expand" aria-hidden="true"></i></button><button type="button" class="task-icon-button task-edit" title="Edit task" aria-label="Edit task"><i class="fa fa-pencil-alt" aria-hidden="true"></i></button><button type="button" class="task-icon-button task-delete" title="Delete task" aria-label="Delete task"><i class="fa fa-trash" aria-hidden="true"></i></button></div>';

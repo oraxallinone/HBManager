@@ -771,10 +771,14 @@
                     : 0;
                 var diffText = (diff > 0 ? "+" : "") + amountFormat.format(diff);
 
-                $row.find(".audit-check-description").text(
-                    "BudgetUpdate totals | ledger " + amountFormat.format(ledgerBeforeCheckpoint) +
-                    " | diff " + diffText
-                );
+                $row.find(".audit-check-description").empty()
+                    .append($("<span>").addClass("audit-check-totals-label").text("BudgetUpdate totals"))
+                    .append($("<span>").addClass("audit-check-totals-sep").text("|"))
+                    .append($("<span>").addClass("audit-check-totals-part")
+                        .text("ledger " + amountFormat.format(ledgerBeforeCheckpoint)))
+                    .append($("<span>").addClass("audit-check-totals-sep").text("|"))
+                    .append($("<span>").addClass("audit-check-totals-part")
+                        .text("diff " + diffText));
                 $row.find(".audit-check-total-remain")
                     .attr("title", "Bank remain. Ledger before checkpoint: " +
                         amountFormat.format(ledgerBeforeCheckpoint) + ", diff: " + diffText)

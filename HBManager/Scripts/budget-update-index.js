@@ -27,7 +27,10 @@
         var csrfToken = $("input[name='__RequestVerificationToken']").val();
 
         function formatAmount(value) {
-            return "\u20B9" + Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+            return "\u20B9" + Number(value).toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
         }
 
         function formatBalance(value) {

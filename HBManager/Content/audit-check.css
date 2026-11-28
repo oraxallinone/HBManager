@@ -13,7 +13,8 @@
     align-items: center;
     justify-content: flex-start;
     gap: 10px;
-    min-height: 34px;
+    height: 31px;
+    min-height: 31px;
     padding: 0 12px;
     color: #fff;
     background: linear-gradient(135deg, #1769a3, #159aa6);
@@ -22,6 +23,11 @@
     box-shadow: 0 4px 12px rgba(24, 52, 79, .2);
     white-space: nowrap;
     overflow: visible;
+}
+
+/* Year/month floating groups keep a 25px bottom margin globally; zero it here so Salary lines up with the selects. */
+.card-body > .row:first-child .floating-label-group {
+    margin-bottom: 0;
 }
 
 .budget-salary-summary-label {
@@ -899,7 +905,24 @@
 
 .audit-check-row .audit-check-description {
     font-size: 12px;
-    white-space: normal;
+    white-space: nowrap;
+    padding-left: 12px;
+}
+
+.audit-check-row .audit-check-total-out {
+    padding-right: 12px;
+}
+
+.audit-check-totals-sep {
+    display: inline-block;
+    margin: 0 10px;
+    color: #5a7a93;
+    font-weight: 600;
+}
+
+.audit-check-totals-label,
+.audit-check-totals-part {
+    display: inline-block;
 }
 
 /* ------------------ topic ------------------

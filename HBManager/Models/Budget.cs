@@ -13,6 +13,8 @@ namespace HBManager.Models
         public DateTime? SpendDate { get; set; }
         public string SpendDateText { get; set; }
         public decimal Amount { get; set; }
+        /// <summary>Actual incoming amount from tblMonthIn (ReferenceId = Budget.Id).</summary>
+        public decimal? AmountIn { get; set; }
         public string Details { get; set; }
         public string BankName { get; set; }
         public int? G1 { get; set; }

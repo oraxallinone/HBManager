@@ -208,7 +208,51 @@ namespace HBManager.Service
                     }
                 }
             }
+
+            // Join tblMonthIn by ReferenceId = Budget.Id so <== rows get real AmountIn
+            var monthInMap = GetMonthInAmountsByYearMonth(year, month);
+            foreach (var item in list)
+            {
+                if (monthInMap.TryGetValue(item.Id, out var amountIn))
+                {
+                    item.AmountIn = amountIn;
+                }
+            }
+
             return list;
+        }
+
+        public Dictionary<int, decimal> GetMonthInAmountsByYearMonth(int year, int month)
+        {
+            var map = new Dictionary<int, decimal>();
+            using (var conn = new SqlConnection(_connString))
+            using (var cmd = new SqlCommand(@"
+SELECT ReferenceId, AmountIn
+FROM dbo.tblMonthIn
+WHERE YearIn = @Year
+  AND MonthIn = @Month
+  AND ReferenceId IS NOT NULL", conn))
+            {
+                cmd.Parameters.AddWithValue("@Year", year);
+                cmd.Parameters.AddWithValue("@Month", month);
+                conn.Open();
+                using (var rdr = cmd.ExecuteReader())
+                {
+                    while (rdr.Read())
+                    {
+                        if (rdr["ReferenceId"] == DBNull.Value)
+                        {
+                            continue;
+                        }
+
+                        var referenceId = Convert.ToInt32(rdr["ReferenceId"]);
+                        var amountIn = rdr["AmountIn"] != DBNull.Value ? Convert.ToDecimal(rdr["AmountIn"]) : 0m;
+                        map[referenceId] = amountIn;
+                    }
+                }
+            }
+
+            return map;
         }
 
         public Budget GetBudgetById(int id)

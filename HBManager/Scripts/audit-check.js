@@ -4,7 +4,6 @@
 
     // global container for uncut group list (name requested)
     var GobalGroupMasterUncut = [];
-    var wasteByReference = {};
     var groupDropdownsLoaded = false;
     var groupDropdownRequest = null;
     var groupMasterLoaded = false;
@@ -38,11 +37,7 @@
         }
     });
 
-    //
-    $("#ddlMonth").change(function () {
-        GetSalaryByMonthYear();
-    });
-    $("#ddlYear").change(function () {
+    $("#ddlMonth, #ddlYear").on('change', function () {
         GetSalaryByMonthYear();
     });
 
@@ -240,95 +235,175 @@
         $("#gridTableBudget tbody .audit-check-row").remove();
 
         $('#budgetLoader').show();
-        $.ajax({
-            url: '/Budget/GetAllBudgetFromToWithGroup',//GetAllBudgetFromToWithGroup||GetAllBudgetFromTo
+
+        // Load budgets + MonthIn amounts together (same source BudgetVerification uses for M IN)
+        var budgetRequest = $.ajax({
+            url: '/Budget/GetAllBudgetFromToWithGroup',
             type: 'GET',
             data: { year: year, month: month, g1: g1, g2: g2, g3: g3, g4: g4, isAll: isAll },
             dataType: 'json',
-            success: function (res) {
-                $("#gridTableBudget tbody").empty();
+            cache: false
+        });
+        var monthInRequest = $.ajax({
+            url: '/Budget/GetMonthInAmountsByYearMonth',
+            type: 'GET',
+            data: { year: year, month: month },
+            dataType: 'json',
+            cache: false
+        });
 
-                if (!res || !res.length) {
-                    $("#gridTableBudget tbody").html('<tr class="budget-no-records-row"><td colspan="12" style="text-align:center;">No records found</td></tr>');
-                    updateCategorySummary({ need: 0, save: 0, want: 0 });
-                    loadWasteTracker(year, month).always(function () {
-                        loadBudgetUpdateAuditRows(year, month, auditLoadId);
-                    });
+        $.when(budgetRequest, monthInRequest).done(function (budgetResult, monthInResult) {
+            var res = budgetResult[0];
+            var monthInList = monthInResult[0];
+            var amountInByBudgetId = {};
+
+            $.each(monthInList || [], function (_, row) {
+                var referenceId = row.ReferenceId != null ? row.ReferenceId : row.referenceId;
+                var amountInValue = row.AmountIn != null ? row.AmountIn : row.amountIn;
+                if (referenceId == null || amountInValue == null || amountInValue === '') {
                     return;
                 }
+                amountInByBudgetId[String(referenceId)] = parseFloat(amountInValue);
+            });
 
-                var html = "";
-                var idx = 1;
-                let crntSum = 0;
-                var categorySpending = { need: 0, save: 0, want: 0 };
-                $.each(res, function (i, item) {
-                    crntSum = crntSum + parseFloat(item.Amount);
-                    var category = getBudgetCategory(item.G2);
-                    if (category) {
-                        categorySpending[category] += parseFloat(item.Amount) || 0;
-                    }
-                    let crntSumFormat = Intl.NumberFormat('en-IN').format(crntSum);
-                    let remainSalary = crntMonthSalary - crntSum;
-
-                    var spendDate = ToDateAndDay(item.SpendDateText || item.SpendDate);
-                    var dayClassMain = ToDayExtraction(spendDate);
-                    html += "<tr class='no-css id-" + item.Id + "' id='" + item.Id + "'>";
-
-                    //Date
-                    html += "<td class='bg-main-day-" + dayClassMain + " budget-date-cell' data-id='" + item.Id + "' data-spend-date='" + (item.SpendDateText || item.SpendDate || "") + "' title='Double-click to update date and time'>" + spendDate + "</td>";
-
-
-                    //#1        
-                    html += "<td class='" + getDayClass(dayClassMain) + "'>  <span class='txt-spend'>" + crntSumFormat + " </span> </td>";
-                    //#2        
-                    html += "<td class='" + getDayClass(dayClassMain) + "'>  <span class='txt-remain'> " + Intl.NumberFormat('en-IN').format(remainSalary) + "</span> </td>"; //Intl.NumberFormat('en-IN').format(remainSalary)
-                    //#3        
-                    var waste = wasteByReference[item.Id] || {};
-                    html += "<td class='waste-budget-cell " + getDayClass(dayClassMain) + "' data-reference-id='" + item.Id + "'>" + (waste.WasteAmount == null ? "" : escapeHtml(Intl.NumberFormat('en-IN').format(waste.WasteAmount))) + "</td>";
-                    html += "<td class='budget-eye-cell " + getDayClass(dayClassMain) + "'><button type='button' style='font-size:13px;' class='budget-eye' data-id='" + item.Id + "' title='View or record waste' aria-label='View or record waste'><i class='fa fa-eye'></i></button></td>";
-
-
-                    //Amt
-                    html += "<td class='" + getDayClass(dayClassMain) + "' style='text-align:right;'>" + item.Amount + "</td>";
-
-                    //Details
-                    html += "<td class='" + getDayClass(dayClassMain) + "' style='padding-left: 15px;'>" + (item.Details || "") + "</td>";
-
-                    html += "<td class='" + getDayClass(dayClassMain) + " bank-name-cell' data-id='" + item.Id + "'>" + (item.BankName ? "<div class='div-bank'>" + escapeHtml(item.BankName) + "</div>" : "<span class='bank-name-placeholder' title='Double-click to add bank'>-</span>") + "</td>";
-
-                    html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G1 ? "<div class='div-g1-c" + item.G1 + "' >" + escapeHtml(extractNameById(item.G1) || "") + "</div>" : "") + "</td>";//G1
-
-                    html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G2 ? "<div class='div-g2-c" + item.G2 + "' >" + escapeHtml(extractNameById(item.G2) || "") + "</div>" : "") + "</td>";//G2
-
-                    html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G3 ? "<div class='div-g3' >" + escapeHtml(extractNameById(item.G3) || "") + "</div>" : "") + "</td>";//G3
-
-                    html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G4 ? "<div class='div-g4-c" + item.G4 + "' >" + escapeHtml(extractNameById(item.G4) || "") + "</div>" : "") + "</td>";//G4
-
-                    html += "</tr>";
-                    idx++;
-                });
-
-                $("#gridTableBudget tbody").html(html);
-
-                const items = document.querySelectorAll(".txt-spend");
-                items[items.length - 1].style.fontWeight = "900";
-                const items2 = document.querySelectorAll(".txt-remain");
-                items2[items2.length - 1].style.fontWeight = "900";
-
-                //tdRemain= crntMonthSalary - crntSum
-                $('#tdSpending').html(Intl.NumberFormat('en-IN').format(crntSum))
-                $('#tdRemain').html(Intl.NumberFormat('en-IN').format(crntMonthSalary - crntSum))
-                updateCategorySummary(categorySpending);
-                loadWasteTracker(year, month).always(function () {
-                    loadBudgetUpdateAuditRows(year, month, auditLoadId);
-                });
-            },
-            error: function (xhr, status, err) {
-                console.error('GetAllBudgetFromTo error:', err);
-                $('#budgetLoader').hide();
-                alert('Failed to load data.');
+            renderAuditBudgetRows(res, amountInByBudgetId, year, month, auditLoadId);
+        }).fail(function (xhr, status, err) {
+            if (status === 'abort') {
+                return;
             }
+            console.error('AuditCheck load error:', err);
+            $('#budgetLoader').hide();
+            alert('Failed to load data.');
         });
+    }
+
+    function parseIncomingAmountFromDetails(detailsText) {
+        // e.g. "7.39/- Rewards, Cashback earned <=="
+        var match = String(detailsText || '').match(/(-?\d+(?:\.\d+)?)\s*\/\s*-/);
+        if (!match) {
+            return NaN;
+        }
+        return parseFloat(match[1]);
+    }
+
+    function resolveRowAmount(item, detailsText, isIncoming, amountInByBudgetId) {
+        var parsedAmount = parseFloat(item.Amount);
+        if (!Number.isFinite(parsedAmount)) {
+            parsedAmount = 0;
+        }
+
+        if (!isIncoming) {
+            return parsedAmount;
+        }
+
+        // 1) Map from tblMonthIn.ReferenceId = Budget.Id (same join as verification M IN)
+        var mapped = amountInByBudgetId[String(item.Id)];
+        if (Number.isFinite(mapped)) {
+            return mapped;
+        }
+
+        // 2) AmountIn already on budget payload (server join)
+        var payloadAmountIn = item.AmountIn != null ? item.AmountIn : item.amountIn;
+        var fromPayload = parseFloat(payloadAmountIn);
+        if (Number.isFinite(fromPayload)) {
+            return fromPayload;
+        }
+
+        // 3) Fallback: parse leading amount from Details ("7.39/- ... <==")
+        var fromDetails = parseIncomingAmountFromDetails(detailsText);
+        if (Number.isFinite(fromDetails)) {
+            return fromDetails;
+        }
+
+        return parsedAmount;
+    }
+
+    function renderAuditBudgetRows(res, amountInByBudgetId, year, month, auditLoadId) {
+        $("#gridTableBudget tbody").empty();
+
+        if (!res || !res.length) {
+            $("#gridTableBudget tbody").html('<tr class="budget-no-records-row"><td colspan="10" style="text-align:center;">No records found</td></tr>');
+            updateCategorySummary({ need: 0, save: 0, want: 0 });
+            $('#budgetLoader').hide();
+            loadBudgetUpdateAuditRows(year, month, auditLoadId);
+            return;
+        }
+
+        var html = "";
+        var idx = 1;
+        // Match BudgetVerification Sal. Outstanding idea:
+        // start from salary, then - spends / + month-in credits / - with negative Amt adds back
+        var runningBalance = parseFloat(crntMonthSalary) || 0;
+        var netOut = 0;
+        var categorySpending = { need: 0, save: 0, want: 0 };
+
+        $.each(res, function (i, item) {
+            var detailsText = item.Details || "";
+            var isIncoming = detailsText.indexOf("<==") !== -1;
+            var amount = resolveRowAmount(item, detailsText, isIncoming, amountInByBudgetId || {});
+
+            // Special case: "-" column with negative Amt (e.g. -2) → add |Amt|
+            var isNegativeAmtCredit = !isIncoming && amount < 0;
+            if (isIncoming || isNegativeAmtCredit) {
+                var creditAmount = Math.abs(amount);
+                runningBalance += creditAmount;
+                netOut -= creditAmount;
+            } else {
+                runningBalance -= amount;
+                netOut += amount;
+                var category = getBudgetCategory(item.G2);
+                if (category) {
+                    categorySpending[category] += amount;
+                }
+            }
+
+            var spendDate = ToDateAndDay(item.SpendDateText || item.SpendDate);
+            var dayClassMain = ToDayExtraction(spendDate);
+            html += "<tr class='no-css id-" + item.Id + "' id='" + item.Id + "'>";
+
+            html += "<td class='bg-main-day-" + dayClassMain + " budget-date-cell' data-id='" + item.Id + "' data-spend-date='" + (item.SpendDateText || item.SpendDate || "") + "' title='Double-click to update date and time'>" + spendDate + "</td>";
+
+            html += "<td class='" + getDayClass(dayClassMain) + " budget-sign-cell'>" +
+                (isIncoming
+                    ? "<span class='budget-sign budget-sign-plus'>+</span>"
+                    : "<span class='budget-sign budget-sign-minus'>-</span>") +
+                "</td>";
+
+            if (isIncoming) {
+                html += "<td class='" + getDayClass(dayClassMain) + " budget-amt-in-cell' style='text-align:right;'><span class='budget-amt-in'>" +
+                    Intl.NumberFormat('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(amount) +
+                    "</span></td>";
+                html += "<td class='" + getDayClass(dayClassMain) + " budget-details-in' style='padding-left: 15px;'>" + escapeHtml(detailsText) + "</td>";
+            } else {
+                html += "<td class='" + getDayClass(dayClassMain) + "' style='text-align:right;'>" + item.Amount + "</td>";
+                html += "<td class='" + getDayClass(dayClassMain) + "' style='padding-left: 15px;'>" + escapeHtml(detailsText) + "</td>";
+            }
+
+            html += "<td class='" + getDayClass(dayClassMain) + "'>  <span class='txt-remain'> " + Intl.NumberFormat('en-IN').format(runningBalance) + "</span> </td>";
+
+            html += "<td class='" + getDayClass(dayClassMain) + " bank-name-cell' data-id='" + item.Id + "'>" + (item.BankName ? "<div class='div-bank'>" + escapeHtml(item.BankName) + "</div>" : "<span class='bank-name-placeholder' title='Double-click to add bank'>-</span>") + "</td>";
+
+            html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G1 ? "<div class='div-g1-c" + item.G1 + "' >" + escapeHtml(extractNameById(item.G1) || "") + "</div>" : "") + "</td>";
+            html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G2 ? "<div class='div-g2-c" + item.G2 + "' >" + escapeHtml(extractNameById(item.G2) || "") + "</div>" : "") + "</td>";
+            html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G3 ? "<div class='div-g3' >" + escapeHtml(extractNameById(item.G3) || "") + "</div>" : "") + "</td>";
+            html += "<td class='" + getDayClass(dayClassMain) + "'>" + (item.G4 ? "<div class='div-g4-c" + item.G4 + "' >" + escapeHtml(extractNameById(item.G4) || "") + "</div>" : "") + "</td>";
+
+            html += "</tr>";
+            idx++;
+        });
+
+        $("#gridTableBudget tbody").html(html);
+
+        const remainItems = document.querySelectorAll(".txt-remain");
+        if (remainItems.length) {
+            remainItems[remainItems.length - 1].style.fontWeight = "900";
+        }
+
+        $('#tdSpending').html(Intl.NumberFormat('en-IN').format(netOut));
+        $('#tdRemain').html(Intl.NumberFormat('en-IN').format(runningBalance));
+        updateCategorySummary(categorySpending);
+        $('#budgetLoader').hide();
+        loadBudgetUpdateAuditRows(year, month, auditLoadId);
     }
 
     //31 Oct 2025 (Fri)
@@ -360,49 +435,101 @@
         return `${getPart('day')} ${getPart('month')} ${getPart('year')} (${getPart('weekday')}) ${getPart('hour')}:${getPart('minute')} ${getPart('dayPeriod').toUpperCase()}`;
     }
 
-    //set current month & year
+    //set current month & year, then load that month's salary + budget rows
     function setThisYearMonth() {
         const today = new Date();
         const year = today.getFullYear();
         const month = today.getMonth() + 1; // getMonth() returns 0–11
 
-        $("#ddlYear").val(year);
-        $("#ddlMonth").val(month);
+        $("#ddlYear").val(String(year));
+        $("#ddlMonth").val(String(month));
+        if (typeof window.updateMonthOptions === 'function') {
+            window.updateMonthOptions();
+        }
 
         GetSalaryByMonthYear();
     }
 
+    function setSalaryDisplay(amount) {
+        var salaryAmount = parseFloat(amount);
+        if (!Number.isFinite(salaryAmount)) {
+            salaryAmount = 0;
+        }
+        crntMonthSalary = salaryAmount;
+        $('#tdSalary')
+            .text(Intl.NumberFormat('en-IN').format(salaryAmount))
+            .attr('title', salaryAmount);
+    }
 
-    //get salary details current month
+    //get salary details for selected month/year (page load + dropdown change)
     function GetSalaryByMonthYear() {
         var yearName = parseInt($("#ddlYear").val(), 10) || 0;
         var monthName = parseInt($("#ddlMonth").val(), 10) || 0;
         if (yearName == 0 || monthName == 0) {
+            setSalaryDisplay(0);
             return false;
         }
-        $.ajax({
+
+        setSalaryDisplay(0);
+
+        // Prefer same salary source as BudgetVerification / BudgetUpdate:
+        // tblMonthIn row where DetailsIn = "Salary Amount"
+        var verificationSalaryRequest = $.ajax({
+            url: '/Budget/GetBudgetVerificationData',
+            type: 'GET',
+            data: { year: yearName, month: monthName },
+            dataType: 'json',
+            cache: false
+        });
+        var salaryMasterRequest = $.ajax({
             url: '/Salary/GetSalaryByMonthYear',
             type: 'GET',
             data: { monthName: monthName, yearName: yearName },
             dataType: 'json',
-            success: function (res) {
-                $('#tdSalary').html(Intl.NumberFormat('en-IN').format(res[0].SalaryAmount)).attr('title', res[0].SalaryAmount);//Intl.NumberFormat('en-IN').format(total)
+            cache: false
+        });
 
-                categorySalary.need = parseFloat(res[0].Need50) || 0;
-                categorySalary.save = parseFloat(res[0].Save20) || 0;
-                categorySalary.want = parseFloat(res[0].Want30) || 0;
+        $.when(verificationSalaryRequest, salaryMasterRequest).done(function (verificationResult, salaryMasterResult) {
+            var verification = verificationResult[0] || {};
+            var inList = verification.InList || verification.inList || [];
+            var salaryIn = null;
+            $.each(inList, function (_, item) {
+                var detailsIn = String(item.DetailsIn != null ? item.DetailsIn : item.detailsIn || '');
+                if (detailsIn.toLowerCase() === 'salary amount') {
+                    salaryIn = item;
+                    return false;
+                }
+            });
 
-                $('#tdNeedSalary').html(Intl.NumberFormat('en-IN').format(categorySalary.need)).attr('title', categorySalary.need);
-                $('#tdSaveSalary').html(Intl.NumberFormat('en-IN').format(categorySalary.save)).attr('title', categorySalary.save);
-                $('#tdWantSalary').html(Intl.NumberFormat('en-IN').format(categorySalary.want)).attr('title', categorySalary.want);
+            var list = Array.isArray(salaryMasterResult[0])
+                ? salaryMasterResult[0]
+                : (salaryMasterResult[0] ? [salaryMasterResult[0]] : []);
+            var salaryMaster = list.length ? list[0] : null;
 
-                crntMonthSalary = res[0].SalaryAmount;
-
-                bindData();
-            },
-            error: function (xhr, status, err) {
-                console.error('GetSalaryByMonthYear:', err);
+            var rawAmount = 0;
+            if (salaryIn) {
+                rawAmount = salaryIn.AmountIn != null ? salaryIn.AmountIn : salaryIn.amountIn;
+            } else if (salaryMaster) {
+                rawAmount = salaryMaster.SalaryAmount != null
+                    ? salaryMaster.SalaryAmount
+                    : salaryMaster.salaryAmount;
             }
+
+            setSalaryDisplay(rawAmount);
+
+            categorySalary.need = salaryMaster ? (parseFloat(salaryMaster.Need50 != null ? salaryMaster.Need50 : salaryMaster.need50) || 0) : 0;
+            categorySalary.save = salaryMaster ? (parseFloat(salaryMaster.Save20 != null ? salaryMaster.Save20 : salaryMaster.save20) || 0) : 0;
+            categorySalary.want = salaryMaster ? (parseFloat(salaryMaster.Want30 != null ? salaryMaster.Want30 : salaryMaster.want30) || 0) : 0;
+
+            $('#tdNeedSalary').text(Intl.NumberFormat('en-IN').format(categorySalary.need)).attr('title', categorySalary.need);
+            $('#tdSaveSalary').text(Intl.NumberFormat('en-IN').format(categorySalary.save)).attr('title', categorySalary.save);
+            $('#tdWantSalary').text(Intl.NumberFormat('en-IN').format(categorySalary.want)).attr('title', categorySalary.want);
+
+            bindData();
+        }).fail(function (xhr, status, err) {
+            console.error('GetSalaryByMonthYear / verification salary:', err);
+            setSalaryDisplay(0);
+            alert('Failed to load salary for the selected month.');
         });
     }
 
@@ -439,36 +566,6 @@
         $('#tdSaveRemain').text(format(categorySalary.save - categorySpending.save));
         $('#tdWantSpending').text(format(categorySpending.want));
         $('#tdWantRemain').text(format(categorySalary.want - categorySpending.want));
-    }
-
-    function loadWasteTracker(year, month) {
-        year = year == null ? parseInt($('#ddlYear').val(), 10) || 0 : year;
-        month = month == null ? parseInt($('#ddlMonth').val(), 10) || 0 : month;
-        return $.ajax({
-            url: '/Budget/GetWasteTrackerByBudgetMonth',
-            type: 'GET',
-            data: { year: year, month: month },
-            dataType: 'json',
-            success: function (res) {
-                wasteByReference = {};
-                var wasteTotal = 0;
-                $.each(res || [], function (i, item) {
-                    wasteByReference[item.ReferenceID] = item;
-                    wasteTotal += parseFloat(item.WasteAmount) || 0;
-                });
-                $('#tdWasteTotal').text(Intl.NumberFormat('en-IN').format(wasteTotal));
-                $('.waste-budget-cell').each(function () {
-                    var waste = wasteByReference[$(this).data('reference-id')];
-                    $(this).text(waste ? Intl.NumberFormat('en-IN').format(waste.WasteAmount) : '')
-                        .attr('title', waste ? waste.ReasonForWaste : '');
-                });
-                $('#budgetLoader').hide();
-            },
-            error: function () {
-                $('#budgetLoader').hide();
-                alert('Failed to load waste budget data.');
-            }
-        });
     }
 
     function loadBudgetUpdateAuditRows(year, month, loadId) {
@@ -573,6 +670,11 @@
                     $tbody.append($auditRow);
                 }
             });
+
+            // After BudgetUpdate checkpoints are placed, resync # column:
+            // ledger runs from salary; at each BudgetUpdate row compare vs bank remain,
+            // then continue following rows from that verified remain.
+            resyncAuditCheckRunningBalance();
         }).fail(function (xhr, status, error) {
             if (status !== 'abort' && loadId === auditCheckLoadId &&
                 Number($("#ddlYear").val()) === year &&
@@ -611,25 +713,25 @@
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         });
-        var $row = $("<tr>").addClass("audit-check-row").attr("data-budget-update-id", entry.id);
+        var $row = $("<tr>").addClass("audit-check-row")
+            .attr("data-budget-update-id", entry.id)
+            .attr("data-total-out", entry.totalOut)
+            .attr("data-total-remain", entry.totalRemain);
 
         $("<td>").addClass("audit-check-date")
             .text(formattedDate)
             .appendTo($row);
-        $("<td>").addClass("audit-check-value")
-            .attr("title", "BudgetUpdate total out")
+        $("<td>").appendTo($row);
+        $("<td>").addClass("audit-check-value audit-check-total-out")
+            .attr("title", "BudgetUpdate total out (MonthBeginning - bank total)")
             .text(amountFormat.format(entry.totalOut))
             .appendTo($row);
-        $("<td>").addClass("audit-check-value")
-            .attr("title", "BudgetUpdate total remaining balance")
-            .text(amountFormat.format(entry.totalRemain))
-            .appendTo($row);
-
-        for (var i = 0; i < 3; i++) {
-            $("<td>").appendTo($row);
-        }
         $("<td>").addClass("audit-check-description")
             .text("BudgetUpdate totals")
+            .appendTo($row);
+        $("<td>").addClass("audit-check-value audit-check-total-remain")
+            .attr("title", "BudgetUpdate remain (Salary - total out)")
+            .text(amountFormat.format(entry.totalRemain))
             .appendTo($row);
         for (var j = 0; j < 5; j++) {
             $("<td>").appendTo($row);
@@ -638,21 +740,76 @@
         return $row;
     }
 
-    $(document).on('click', '.budget-eye', function () {
-        var $row = $(this).closest('tr');
-        var referenceId = $(this).data('id');
-        var waste = wasteByReference[referenceId] || {};
-        $('#wasteTrackerId').val(waste.Id || '');
-        $('#wasteReferenceId').val(referenceId);
-        $('#wasteBudgetDate').text($row.find('td').eq(0).text().trim());
-        $('#wasteBudgetAmount').text($row.find('td').eq(5).text().trim());
-        $('#wasteBudgetDetails').text($row.find('td').eq(6).text().trim());
-        $('#wasteAmount').val(waste.WasteAmount == null ? '' : waste.WasteAmount);
-        $('#wasteReason').val(waste.ReasonForWaste || '');
-        $('#btnSaveWaste').text(waste.Id ? 'Update' : 'Insert');
-        $('#btnDeleteWaste').toggle(!!waste.Id);
-        bootstrap.Modal.getOrCreateInstance(document.getElementById('wasteTrackerModal')).show();
-    });
+    // Why compare failed before:
+    // - Budget rows #: salary +/- each Amt (ledger)
+    // - BudgetUpdate rows #: Salary - (MonthBeginning - bankSum) (bank snapshot)
+    // Different formulas → different #. After each BudgetUpdate checkpoint,
+    // sync following ledger rows from that verified remain so compare aligns.
+    function resyncAuditCheckRunningBalance() {
+        var amountFormat = new Intl.NumberFormat("en-IN", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        });
+        var runningBalance = parseFloat(crntMonthSalary) || 0;
+        var $rows = $("#gridTableBudget tbody tr");
+
+        $rows.each(function () {
+            var $row = $(this);
+
+            if ($row.hasClass("budget-no-records-row")) {
+                return;
+            }
+
+            if ($row.hasClass("audit-check-row")) {
+                var bankRemain = parseFloat($row.attr("data-total-remain"));
+                if (!Number.isFinite(bankRemain)) {
+                    bankRemain = parseFloat(String($row.find(".audit-check-total-remain").text()).replace(/,/g, ""));
+                }
+                var ledgerBeforeCheckpoint = runningBalance;
+                var diff = Number.isFinite(bankRemain)
+                    ? Number((bankRemain - ledgerBeforeCheckpoint).toFixed(2))
+                    : 0;
+                var diffText = (diff > 0 ? "+" : "") + amountFormat.format(diff);
+
+                $row.find(".audit-check-description").text(
+                    "BudgetUpdate totals | ledger " + amountFormat.format(ledgerBeforeCheckpoint) +
+                    " | diff " + diffText
+                );
+                $row.find(".audit-check-total-remain")
+                    .attr("title", "Bank remain. Ledger before checkpoint: " +
+                        amountFormat.format(ledgerBeforeCheckpoint) + ", diff: " + diffText)
+                    .text(amountFormat.format(bankRemain));
+
+                // Sync next budget rows from verified BudgetUpdate remain
+                if (Number.isFinite(bankRemain)) {
+                    runningBalance = bankRemain;
+                }
+                return;
+            }
+
+            if (!$row.hasClass("no-css")) {
+                return;
+            }
+
+            var sign = $.trim($row.find(".budget-sign").text());
+            var isPlus = sign === "+";
+            var amountText = $.trim($row.find("td").eq(2).text()).replace(/,/g, "");
+            var amount = parseFloat(amountText);
+            if (!Number.isFinite(amount)) {
+                amount = 0;
+            }
+
+            if (isPlus || amount < 0) {
+                runningBalance += Math.abs(amount);
+            } else {
+                runningBalance -= amount;
+            }
+
+            $row.find(".txt-remain").text(" " + amountFormat.format(runningBalance) + " ");
+        });
+
+        $('#tdRemain').html(amountFormat.format(runningBalance));
+    }
 
     $(document).on('dblclick', '.bank-name-placeholder', function () {
         var $cell = $(this).closest('.bank-name-cell');
@@ -741,48 +898,6 @@
     $(document).on('click', '#gridTableBudget tbody tr.no-css', function () {
         $('#gridTableBudget tbody tr.no-css').removeClass('dynamic-bg-tr');
         $(this).addClass('dynamic-bg-tr');
-    });
-
-    $('#btnSaveWaste').click(function () {
-        
-        var wasteAmount = parseFloat($('#wasteAmount').val());
-        var reason = $('#wasteReason').val().trim();
-        if (isNaN(wasteAmount) || wasteAmount < 0 || !reason) {
-            alert('Enter a waste amount and reason.');
-            return;
-        }
-        var id = parseInt($('#wasteTrackerId').val(), 10) || 0;
-        var payload = { Id: id, ReferenceID: parseInt($('#wasteReferenceId').val(), 10), WasteAmount: wasteAmount, ReasonForWaste: reason };
-        $.ajax({
-            url: id ? '/Budget/UpdateWasteTracker' : '/Budget/InsertWasteTracker',
-            type: 'POST',
-            contentType: 'application/json; charset=utf-8',
-            data: JSON.stringify(payload),
-            dataType: 'json',
-            success: function () {
-                
-                bootstrap.Modal.getOrCreateInstance(document.getElementById('wasteTrackerModal')).hide();
-                bindData();
-            },
-            error: function () { alert('Failed to save waste budget.'); }
-        });
-    });
-
-    $('#btnDeleteWaste').click(function () {
-        var id = parseInt($('#wasteTrackerId').val(), 10) || 0;
-        if (!id || !confirm('Delete this waste entry?')) return;
-        $.post('/Budget/DeleteWasteTracker', { id: id }, function () {
-            bootstrap.Modal.getOrCreateInstance(document.getElementById('wasteTrackerModal')).hide();
-            bindData();
-        }).fail(function () { alert('Failed to delete waste budget.'); });
-    });
-
-    // Bootstrap sets aria-hidden while closing; release focus first.
-    document.getElementById('wasteTrackerModal').addEventListener('hide.bs.modal', function () {
-        var activeElement = document.activeElement;
-        if (activeElement && this.contains(activeElement)) {
-            activeElement.blur();
-        }
     });
 
     function escapeHtml(value) {

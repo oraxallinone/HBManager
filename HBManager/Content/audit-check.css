@@ -3,10 +3,35 @@
    --------------------------------------------------------------------- */
 .txt-remain {
     color: green;
+    display: block;
+    width: 100%;
+    text-align: left;
 }
 
-.txt-spend {
-    color: red;
+.budget-salary-summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 34px;
+    padding: 0 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #1769a3, #159aa6);
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(24, 52, 79, .2);
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.budget-salary-summary-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#tdSalary {
+    font-size: 15px;
+    font-weight: 700;
 }
 
 
@@ -46,30 +71,6 @@
         white-space: nowrap;
     }
 
-.budget-waste-summary {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    min-height: 34px;
-    padding: 0 12px;
-    color: #fff;
-    background: linear-gradient(135deg, #1769a3, #159aa6);
-    border: 1px solid rgba(255, 255, 255, .75);
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(24, 52, 79, .2);
-    white-space: nowrap;
-    margin-top: -1.7%;
-}
-
-    .budget-waste-summary-label {
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    #tdWasteTotal {
-        font-size: 15px;
-    }
 /* optional: ensure cells maintain alignment with header during horizontal scroll */
 #gridTableGroup {
     width: 100%;
@@ -218,53 +219,50 @@
 }
 
 
-/* 2nd column #1*/
+/* 2nd column - / + */
 #gridTableBudget th:nth-child(2) {
-    width: 5%;
+    width: 4%;
     text-align: center;
     background-color: #1d68a0;
     color: white;
 }
-/* 3rd column #2*/
+/* 3rd column Amt*/
 #gridTableBudget th:nth-child(3) {
-    width: 5%;
-    text-align: center;
-    background-color: #1d68a0;
-    color: white;
-}
-/* 4th column #3*/
-#gridTableBudget th:nth-child(4) {
-    width: 5%;
-    text-align: center;
-    background-color: #1d68a0;
-    color: white;
-}
-
-
-
-/* 5th column Amt*/
-#gridTableBudget th:nth-child(5) {
     width: 8%;
-    background-color: #1d68a0;
     text-align: right;
+    background-color: #1d68a0;
     color: white;
 }
-/* 6th column Details*/
-#gridTableBudget th:nth-child(6) {
-    background-color: #1d68a0;
+/* 4th column Details*/
+#gridTableBudget th:nth-child(4) {
     width: 25%;
+    background-color: #1d68a0;
+    color: white;
+}
+/* 5th column # */
+#gridTableBudget th:nth-child(5) {
+    width: 5%;
+    text-align: left;
+    background-color: #1d68a0;
+    color: white;
+}
+/* 6th Bank column ----*/
+#gridTableBudget th:nth-child(6) {
+    width: 10%;
+    background-color: #1d68a0;
+    text-align: center;
     color: white;
 }
 /* 7th G1 column ----*/
 #gridTableBudget th:nth-child(7) {
-    width: 10%;
+    width: 12%;
     background-color: #1d68a0;
     text-align: center;
     color: white;
 }
 /* 8th G2 column ----*/
 #gridTableBudget th:nth-child(8) {
-    width: 12%;
+    width: 10%;
     background-color: #1d68a0;
     text-align: center;
     color: white;
@@ -278,21 +276,6 @@
 }
 /* 10th G4 column ----*/
 #gridTableBudget th:nth-child(10) {
-    width: 10%;
-    background-color: #1d68a0;
-    text-align: center;
-    color: white;
-}
-
-
-/* 11th column ----*/
-#gridTableBudget th:nth-child(11) {
-    background-color: #1d68a0;
-    text-align: center;
-    color: white;
-}
-/* 12th column ----*/
-#gridTableBudget th:nth-child(12) {
     background-color: #1d68a0;
     text-align: center;
     color: white;
@@ -305,28 +288,25 @@
     text-align: center;
 }
 
-/* 2.#*/
+/* 2. - / + */
 #gridTableBudget td:nth-child(2) {
-    text-align: right;
+    text-align: center;
 }
-/* 3.#*/
+/* 3.Amt*/
 #gridTableBudget td:nth-child(3) {
     text-align: right;
 }
-/* 4.#*/
+/* 4.Details*/
 #gridTableBudget td:nth-child(4) {
-    text-align: right;
-}
-
-
-/* 5.Amt*/
-#gridTableBudget td:nth-child(5) {
-    text-align: right;
-}
-
-/* 6.Details*/
-#gridTableBudget td:nth-child(6) {
     text-align: left;
+}
+/* 5.#*/
+#gridTableBudget td:nth-child(5) {
+    text-align: left;
+}
+/* 6.Bank*/
+#gridTableBudget td:nth-child(6) {
+    text-align: center;
 }
 /* 7.G1*/
 #gridTableBudget td:nth-child(7) {
@@ -343,6 +323,25 @@
 /* 10.G4*/
 #gridTableBudget td:nth-child(10) {
     text-align: center;
+}
+
+.budget-sign-cell {
+    font-weight: 900;
+    font-size: 16px;
+}
+
+.budget-sign-minus {
+    color: #d32f2f;
+}
+
+.budget-sign-plus {
+    color: #2e7d32;
+}
+
+.budget-amt-in,
+.budget-details-in {
+    color: #2e7d32;
+    font-weight: 700;
 }
 
 .bank-name-cell {
@@ -578,11 +577,17 @@
 }
 
 .card-body > .row:first-child > .col-md-1 { flex: 0 0 8%; max-width: 8%; }
-.card-body > .row:first-child > .col-md-2:not(.salary-summary-column) { flex: 0 0 13%; max-width: 13%; }
-.card-body > .row:first-child > .col-md-2:nth-child(3),
-.card-body > .row:first-child > .col-md-2:nth-child(4),
-.card-body > .row:first-child > .col-md-2:nth-child(5),
-.card-body > .row:first-child > .col-md-2:nth-child(6) { flex: 0 0 4%; max-width: 4%; }
+.card-body > .row:first-child > .col-md-2:not(.salary-summary-column):not(.budget-salary-summary) { flex: 0 0 13%; max-width: 13%; }
+.card-body > .row:first-child > .budget-salary-summary {
+    flex: 0 0 auto;
+    max-width: none;
+    width: auto;
+    min-width: 160px;
+}
+.card-body > .row:first-child > .col-md-2:nth-child(3):not(.budget-salary-summary),
+.card-body > .row:first-child > .col-md-2:nth-child(4):not(.budget-salary-summary),
+.card-body > .row:first-child > .col-md-2:nth-child(5):not(.budget-salary-summary),
+.card-body > .row:first-child > .col-md-2:nth-child(6):not(.budget-salary-summary) { flex: 0 0 4%; max-width: 4%; }
 
 @media (max-width: 767.98px) {
     .salary-summary-column {
@@ -628,29 +633,15 @@
 }
 
 #gridTableBudget th:nth-child(1), #gridTableBudget td:nth-child(1) { width: 13%; text-align: center; }
-#gridTableBudget th:nth-child(2), #gridTableBudget td:nth-child(2),
-#gridTableBudget th:nth-child(3), #gridTableBudget td:nth-child(3) { width: 6%; text-align: right; }
-#gridTableBudget th:nth-child(4), #gridTableBudget td:nth-child(4) { width: 8%; text-align: center; }
-#gridTableBudget th:nth-child(5), #gridTableBudget td:nth-child(5) { width: 5%; text-align: center; }
-#gridTableBudget th:nth-child(6), #gridTableBudget td:nth-child(6) { width: 8%; text-align: right; }
-#gridTableBudget th:nth-child(7), #gridTableBudget td:nth-child(7) { width: 25%; text-align: left; }
+#gridTableBudget th:nth-child(2), #gridTableBudget td:nth-child(2) { width: 4%; text-align: center; }
+#gridTableBudget th:nth-child(3), #gridTableBudget td:nth-child(3) { width: 8%; text-align: right; }
+#gridTableBudget th:nth-child(4), #gridTableBudget td:nth-child(4) { width: 25%; text-align: left; }
+#gridTableBudget th:nth-child(5), #gridTableBudget td:nth-child(5) { width: 6%; text-align: left; }
+#gridTableBudget th:nth-child(6), #gridTableBudget td:nth-child(6) { width: 10%; text-align: center; }
+#gridTableBudget th:nth-child(7), #gridTableBudget td:nth-child(7) { width: 12%; text-align: center; }
 #gridTableBudget th:nth-child(8), #gridTableBudget td:nth-child(8) { width: 10%; text-align: center; }
-#gridTableBudget th:nth-child(9), #gridTableBudget td:nth-child(9) { width: 12%; text-align: center; }
+#gridTableBudget th:nth-child(9), #gridTableBudget td:nth-child(9) { width: 10%; text-align: center; }
 #gridTableBudget th:nth-child(10), #gridTableBudget td:nth-child(10) { width: 10%; text-align: center; }
-#gridTableBudget th:nth-child(11), #gridTableBudget td:nth-child(11) { width: 10%; text-align: center; }
-
-.budget-eye {
-    border: 0;
-    background: transparent;
-    color: #1d68a0;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.waste-budget-cell {
-    color: #b628ce;
-    font-weight: 700;
-}
 
 #gridTableBudget tbody tr.dynamic-bg-tr,
 #gridTableBudget tbody tr.dynamic-bg-tr > td {
@@ -673,125 +664,6 @@
     color: inherit;
 }
 
-.waste-tracker-modal {
-    background: rgba(15, 31, 52, .42);
-    backdrop-filter: blur(8px);
-}
-
-.waste-tracker-modal .modal-dialog {
-    max-width: 620px;
-    margin: 7vh auto;
-}
-
-.waste-tracker-modal .modal-content {
-    overflow: hidden;
-    color: #18344f;
-    border: 1px solid rgba(255, 255, 255, .75);
-    border-radius: 22px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(226, 241, 249, .72));
-    box-shadow: 0 24px 70px rgba(8, 31, 52, .35), inset 0 1px 0 rgba(255, 255, 255, .85);
-    backdrop-filter: blur(22px) saturate(130%);
-}
-
-.waste-tracker-modal .modal-header,
-.waste-tracker-modal .modal-footer {
-    border-color: rgba(46, 102, 139, .16);
-}
-
-.waste-tracker-modal .modal-header {
-    padding: 22px 26px 18px;
-    background: linear-gradient(100deg, rgba(29, 104, 160, .95), rgba(22, 158, 166, .82));
-    color: white;
-}
-
-.waste-tracker-modal .modal-title {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 1.45rem;
-    letter-spacing: .02em;
-}
-
-.waste-modal-close {
-    filter: brightness(0) invert(1);
-    opacity: .9;
-}
-
-.waste-tracker-modal .modal-body {
-    padding: 24px 26px 20px;
-}
-
-.waste-tracker-modal dl {
-    padding: 16px 18px;
-    border: 1px solid rgba(29, 104, 160, .15);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .5);
-}
-
-.waste-tracker-modal dt {
-    color: #587086;
-    font-size: .8rem;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-}
-
-.waste-tracker-modal dd {
-    font-weight: 700;
-}
-
-.waste-tracker-modal label {
-    color: #31546d;
-    font-weight: 700;
-}
-
-.waste-tracker-modal .form-control {
-    border: 1px solid rgba(29, 104, 160, .25);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, .66);
-    box-shadow: inset 0 1px 3px rgba(24, 52, 79, .06);
-}
-
-.waste-tracker-modal .form-control:focus {
-    border-color: #159aa6;
-    box-shadow: 0 0 0 3px rgba(21, 154, 166, .16);
-}
-
-.waste-tracker-modal .modal-footer {
-    padding: 16px 26px 22px;
-}
-
-.waste-tracker-modal .btn {
-    border: 0;
-    border-radius: 10px;
-    padding: 9px 18px;
-    font-weight: 700;
-    box-shadow: 0 5px 12px rgba(20, 53, 78, .16);
-}
-
-.waste-tracker-modal .btn-primary {
-    background: linear-gradient(100deg, #1769a3, #159aa6);
-}
-
-.waste-tracker-modal .btn-secondary {
-    background: #647586;
-}
-
-.waste-tracker-modal .btn-danger {
-    margin-right: auto;
-    background: #bf4d5c;
-}
-
-@media (max-width: 575.98px) {
-    .waste-tracker-modal .modal-dialog {
-        margin: 4vh 12px;
-    }
-
-    .waste-tracker-modal .modal-header,
-    .waste-tracker-modal .modal-body,
-    .waste-tracker-modal .modal-footer {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-}
-
 /* Match the grouping page's row palette and boxed group values. */
 #gridTableBudget {
     width: 100%;
@@ -800,17 +672,15 @@
 }
 
 #gridTableBudget th:nth-child(1), #gridTableBudget td:nth-child(1) { width: 14%; }
-#gridTableBudget th:nth-child(2), #gridTableBudget td:nth-child(2) { width: 5%; }
-#gridTableBudget th:nth-child(3), #gridTableBudget td:nth-child(3) { width: 5%; }
-#gridTableBudget th:nth-child(4), #gridTableBudget td:nth-child(4) { width: 7%; }
-#gridTableBudget th:nth-child(5), #gridTableBudget td:nth-child(5) { width: 4%; }
-#gridTableBudget th:nth-child(6), #gridTableBudget td:nth-child(6) { width: 7%; }
-#gridTableBudget th:nth-child(7), #gridTableBudget td:nth-child(7) { width: 21%; }
-#gridTableBudget th:nth-child(8), #gridTableBudget td:nth-child(8) { width: 6%; }
-#gridTableBudget th:nth-child(9), #gridTableBudget td:nth-child(9) { width: 8%; }
+#gridTableBudget th:nth-child(2), #gridTableBudget td:nth-child(2) { width: 4%; }
+#gridTableBudget th:nth-child(3), #gridTableBudget td:nth-child(3) { width: 7%; }
+#gridTableBudget th:nth-child(4), #gridTableBudget td:nth-child(4) { width: 21%; }
+#gridTableBudget th:nth-child(5), #gridTableBudget td:nth-child(5) { width: 5%; text-align: left; }
+#gridTableBudget th:nth-child(6), #gridTableBudget td:nth-child(6) { width: 6%; }
+#gridTableBudget th:nth-child(7), #gridTableBudget td:nth-child(7) { width: 8%; }
+#gridTableBudget th:nth-child(8), #gridTableBudget td:nth-child(8) { width: 8%; }
+#gridTableBudget th:nth-child(9), #gridTableBudget td:nth-child(9) { width: 7%; }
 #gridTableBudget th:nth-child(10), #gridTableBudget td:nth-child(10) { width: 8%; }
-#gridTableBudget th:nth-child(11), #gridTableBudget td:nth-child(11) { width: 7%; }
-#gridTableBudget th:nth-child(12), #gridTableBudget td:nth-child(12) { width: 8%; }
 
 .salary-summary-container {
     width: 100%;
@@ -899,14 +769,21 @@
     max-width: 16.666667% !important;
 }
 
+.card-body > .row:first-child > .budget-salary-summary {
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    width: auto !important;
+    min-width: 160px !important;
+}
+
 .card-body > .row:first-child > .col-md-1:nth-child(3) {
     flex: 0 0 8.333333% !important;
     max-width: 8.333333% !important;
 }
 
-.card-body > .row:first-child > .col-md-2:nth-child(4),
-.card-body > .row:first-child > .col-md-2:nth-child(5),
-.card-body > .row:first-child > .col-md-2:nth-child(6),
+.card-body > .row:first-child > .col-md-2:nth-child(4):not(.budget-salary-summary),
+.card-body > .row:first-child > .col-md-2:nth-child(5):not(.budget-salary-summary),
+.card-body > .row:first-child > .col-md-2:nth-child(6):not(.budget-salary-summary),
 .card-body > .row:first-child > .salary-summary-column {
     flex: 0 0 16.666667% !important;
     max-width: 16.666667% !important;
@@ -1013,6 +890,16 @@
     text-align: right;
     color: #075b31;
     white-space: nowrap;
+}
+
+.audit-check-row .audit-check-total-remain,
+#gridTableBudget td:nth-child(5) .txt-remain {
+    text-align: left !important;
+}
+
+.audit-check-row .audit-check-description {
+    font-size: 12px;
+    white-space: normal;
 }
 
 /* ------------------ topic ------------------

@@ -92,6 +92,21 @@ namespace HBManager.Controllers
             return Json(list, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Month-in amounts keyed by Budget Id (tblMonthIn.ReferenceId) for AuditCheck +/- calc.
+        /// </summary>
+        [HttpGet]
+        public JsonResult GetMonthInAmountsByYearMonth(int year, int month)
+        {
+            var map = _svc.GetMonthInAmountsByYearMonth(year, month);
+            var list = map.Select(pair => new
+            {
+                ReferenceId = pair.Key,
+                AmountIn = pair.Value
+            }).ToList();
+            return Json(list, JsonRequestBehavior.AllowGet);
+        }
+
         [HttpPost]
         public JsonResult InsertBudget(Budget model)
         {

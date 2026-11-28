@@ -11,6 +11,7 @@ namespace HBManager.Service
         int UpdateBankName(int id, string bankName);
         List<Budget> GetBudgetByFromToDate(int year, int month);
         List<Budget> GetBudgetByFromToDateWithGroup(int year, int month, int g1, int g2, int g3, int g4, bool isAll, string searchText);
+        Dictionary<int, decimal> GetMonthInAmountsByYearMonth(int year, int month);
         Budget GetBudgetById(int id);
         int DeleteBudgetById(int id);
         int MoveBudgetToMonthIn(MoveBudgetToMonthInModel model);

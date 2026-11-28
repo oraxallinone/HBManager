@@ -13,6 +13,12 @@ var selectedRowId = null;
 
             loadBankNames();
 
+            $("#imageImportModal").on("show.bs.modal", function () {
+                var selectedBank = $("#ddlbyBank").val();
+                if (selectedBank) {
+                    $("#defaultImageBankName").val(selectedBank);
+                }
+            });
 
             // Year & Month filter change
             $("#ddlYear, #ddlMonth").change(function () {
@@ -67,6 +73,123 @@ var selectedRowId = null;
                         $("#summaryPanel").removeClass("alert-success alert-info").addClass("alert-danger").show();
                         $("#summaryStatus").text("Processing Interrupted");
                         $("#summaryMessage").text("The import request failed. Please try again.");
+                    }
+                });
+            });
+
+            $("#imageOcrForm").submit(function (event) {
+                event.preventDefault();
+                var fileInput = document.getElementById("budgetTableImage");
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    showImageOcrMessage("Please select a transaction table image.", true);
+                    return;
+                }
+                if (fileInput.files[0].size > 5 * 1024 * 1024) {
+                    showImageOcrMessage("The image must be 5 MB or smaller.", true);
+                    return;
+                }
+
+                var button = $("#btnReadBudgetImage").prop("disabled", true);
+                showImageOcrMessage("Reading transaction rows from the photo...", false);
+                $("#imageOcrPreviewContainer").hide();
+                $("#imageOcrPreview tbody").empty();
+                $("#btnInsertImageRows").prop("disabled", true);
+
+                $.ajax({
+                    url: document.getElementById("importInitiateConfig").dataset.readBudgetImageUrl,
+                    type: "POST",
+                    data: new FormData(this),
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (!response.success) {
+                            showImageOcrMessage(response.message, true);
+                            return;
+                        }
+
+                        renderImageOcrRows(response.rows || []);
+                        var status = response.rows.length + " row(s) recognized.";
+                        if (response.skippedRows > 0) {
+                            status += " " + response.skippedRows + " row-like line(s) could not be read.";
+                        }
+                        var periodMismatchCount = 0;
+                        $.each(response.rows, function (index, row) {
+                            var dateParts = (row.TransactionDate || "").split("T")[0].split("-");
+                            if (dateParts.length !== 3
+                                || parseInt(row.Year, 10) !== parseInt(dateParts[0], 10)
+                                || parseInt(row.Month, 10) !== parseInt(dateParts[1], 10)) {
+                                periodMismatchCount++;
+                            }
+                        });
+                        if (periodMismatchCount > 0) {
+                            status += " Check the Year/Month on " + periodMismatchCount + " row(s); each must match its transaction date.";
+                        }
+                        var missingBankCount = 0;
+                        $.each(response.rows, function (index, row) {
+                            if (!row.BankName) {
+                                missingBankCount++;
+                            }
+                        });
+                        if (missingBankCount > 0) {
+                            status += " Enter a Bank name for the " + missingBankCount + " row(s) without one.";
+                        }
+                        showImageOcrMessage(status, response.rows.length === 0);
+                    },
+                    error: function () {
+                        showImageOcrMessage("The image processing request failed. Please try again.", true);
+                    },
+                    complete: function () {
+                        button.prop("disabled", false);
+                    }
+                });
+            });
+
+            $("#btnInsertImageRows").click(function () {
+                var payload = {
+                    "__RequestVerificationToken": $("#imageOcrForm input[name='__RequestVerificationToken']").val()
+                };
+                var rowIndex = 0;
+
+                $("#imageOcrPreview tbody tr").each(function () {
+                    var row = $(this);
+                    row.find("[data-field]").each(function () {
+                        var field = $(this).data("field");
+                        var value = $(this).is(":checkbox") ? ($(this).is(":checked") ? "true" : "false") : $(this).val();
+                        payload["rows[" + rowIndex + "]." + field] = value;
+                    });
+                    rowIndex++;
+                });
+
+                if (rowIndex === 0) {
+                    showImageOcrMessage("There are no rows to insert.", true);
+                    return;
+                }
+
+                var button = $(this).prop("disabled", true);
+                $.ajax({
+                    url: document.getElementById("importInitiateConfig").dataset.importBudgetImageRowsUrl,
+                    type: "POST",
+                    data: payload,
+                    success: function (response) {
+                        if (!response.success) {
+                            showImageOcrMessage(response.message, true);
+                            return;
+                        }
+                        $("#summaryPanel").removeClass("alert-danger alert-info alert-success")
+                            .addClass(response.inserted > 0 ? "alert-success" : "alert-info");
+                        $("#summaryStatus").text("Photo Import Completed");
+                        $("#statInserted").text(response.inserted);
+                        $("#statDuplicates").text(response.duplicates);
+                        $("#summaryMessage").text(response.message);
+                        $("#summaryPanel").show();
+                        bootstrap.Modal.getOrCreateInstance(document.getElementById("imageImportModal")).hide();
+                        loadBankNames();
+                    },
+                    error: function () {
+                        showImageOcrMessage("The insert request failed. Please review the rows and try again.", true);
+                    },
+                    complete: function () {
+                        button.prop("disabled", false);
                     }
                 });
             });
@@ -374,4 +497,69 @@ var selectedRowId = null;
 
         function escapeHtml(value) {
             return $('<div>').text(value).html();
+        }
+
+        function renderImageOcrRows(rows) {
+            var tbody = $("#imageOcrPreview tbody").empty();
+            $.each(rows, function (index, row) {
+                var tr = $("<tr>");
+                appendImageOcrInput(tr, "BankName", row.BankName, "text", 150);
+                appendImageOcrInput(tr, "Year", row.Year, "number");
+                appendImageOcrInput(tr, "Month", row.Month, "number");
+                appendImageOcrInput(tr, "TransactionType", row.TransactionType, "text", 20);
+                appendImageOcrInput(tr, "Amount", row.Amount, "number", null, "0.01");
+                appendImageOcrInput(tr, "TransactionDate", row.TransactionDate, "datetime-local", null, null, 1);
+                appendImageOcrInput(tr, "Details", row.Details, "text");
+
+                var transferCell = $("<td>");
+                var transferSelect = $("<select>", {
+                    class: "form-select form-select-sm",
+                    "data-field": "IsTransfer"
+                });
+                $("<option>", { value: "", text: "Pending" }).appendTo(transferSelect);
+                $("<option>", { value: "true", text: "Transferred" }).appendTo(transferSelect);
+                $("<option>", { value: "false", text: "Skipped" }).appendTo(transferSelect);
+                transferSelect.val(row.IsTransfer == null ? "" : String(row.IsTransfer).toLowerCase());
+                transferSelect.appendTo(transferCell);
+                tr.append(transferCell);
+
+                var actionCell = $("<td>");
+                $("<button>", {
+                    type: "button",
+                    class: "btn btn-sm btn-outline-danger",
+                    text: "Remove",
+                    click: function () {
+                        tr.remove();
+                        $("#btnInsertImageRows").prop("disabled", $("#imageOcrPreview tbody tr").length === 0);
+                    }
+                }).appendTo(actionCell);
+                tr.append(actionCell);
+                tbody.append(tr);
+            });
+
+            $("#imageOcrPreviewContainer").toggle(rows.length > 0);
+            $("#btnInsertImageRows").prop("disabled", rows.length === 0);
+        }
+
+        function appendImageOcrInput(row, field, value, type, maxLength, step, inputStep) {
+            var cell = $("<td>");
+            var input = $("<input>", {
+                type: type,
+                class: "form-control form-control-sm",
+                "data-field": field,
+                value: value == null ? "" : value
+            });
+            if (maxLength) input.attr("maxlength", maxLength);
+            if (step) input.attr("step", step);
+            if (inputStep) input.attr("step", inputStep);
+            cell.append(input);
+            row.append(cell);
+        }
+
+        function showImageOcrMessage(message, isError) {
+            $("#imageOcrMessage")
+                .removeClass("alert-success alert-info alert-danger")
+                .addClass(isError ? "alert-danger" : "alert-info")
+                .text(message)
+                .show();
         }

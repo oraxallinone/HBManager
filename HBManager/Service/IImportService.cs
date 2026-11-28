@@ -19,5 +19,7 @@ namespace HBManager.Service
         object UpdateDetails(int id, string details);
         object ImportInitiate(string sqlScript);
         object DeleteBudgetInitiate(int id);
+        List<BudgetImageImportRow> ReadBudgetImage(byte[] imageBytes, string tessDataPath, string defaultBankName, out int skippedRows);
+        object ImportBudgetImageRows(List<BudgetImageImportRow> rows);
     }
 }

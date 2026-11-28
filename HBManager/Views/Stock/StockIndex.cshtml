@@ -1,0 +1,112 @@
+@{
+    ViewBag.Title = "Stock Search";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<link href='@Url.Content("~/Content/stock-index.css")?v=20261127-design-v2' rel="stylesheet" />
+
+<div id="stockConfig" hidden
+     data-search-url="@Url.Action("Search", "Stock")"
+     data-listing-url="@Url.Action("Listing", "Stock")"
+     data-details-url="@Url.Action("Details", "Stock")"
+     data-candles-url="@Url.Action("Candles", "Stock")"
+     data-fundamentals-url="@Url.Action("Fundamentals", "Stock")"
+     data-provider-url="@Url.Action("ProviderStatus", "Stock")"></div>
+
+<main class="stock-page">
+    <section id="stockSearchPanel" class="stock-search-panel stock-search-shell" aria-label="Stock search">
+        <div class="stock-hero">
+            <header class="stock-header">
+                <div>
+                    <p class="stock-kicker">Investment desk</p>
+                    <h1 class="stock-title">Stock Search</h1>
+                    <p class="stock-subtitle">Search Indian equities, confirm NSE and BSE listings, then open exchange-specific charts and research.</p>
+                </div>
+                <p id="providerBadge" class="stock-provider-badge" aria-live="polite">Checking providers…</p>
+            </header>
+
+            <form id="stockSearchForm" class="stock-search-form" autocomplete="off">
+                <label class="stock-search-label" for="stockQuery">
+                    <span class="visually-hidden">Company name or stock symbol</span>
+                    <input id="stockQuery" name="q" type="search" maxlength="64"
+                           placeholder="Search company or symbol — e.g. TCS, Reliance, NTPC"
+                           aria-label="Enter company name or stock symbol" required />
+                </label>
+                <button type="submit" id="btnStockSearch" class="stock-btn stock-btn-primary">Search</button>
+                <button type="button" id="btnStockClear" class="stock-btn stock-btn-secondary">Clear</button>
+            </form>
+
+            <p id="stockStatus" class="stock-status" role="status" aria-live="polite"></p>
+            <div id="stockError" class="stock-error" hidden>
+                <span id="stockErrorText"></span>
+                <button type="button" id="btnStockRetry" class="stock-btn stock-btn-secondary">Retry</button>
+            </div>
+        </div>
+
+        <div id="stockEmptyState" class="stock-empty-state">
+            <h2>Start with a name or symbol</h2>
+            <p>Try a quick search, then choose NSE or BSE to open the candlestick chart and company research snapshot.</p>
+            <div class="stock-chip-row" aria-label="Suggested searches">
+                <button type="button" class="stock-chip" data-suggest="NTPC">NTPC</button>
+                <button type="button" class="stock-chip" data-suggest="TCS">TCS</button>
+                <button type="button" class="stock-chip" data-suggest="Reliance">Reliance</button>
+                <button type="button" class="stock-chip" data-suggest="Infosys">Infosys</button>
+                <button type="button" class="stock-chip" data-suggest="HDFC Bank">HDFC Bank</button>
+            </div>
+        </div>
+
+        <section id="stockResults" class="stock-results" aria-live="polite"></section>
+    </section>
+
+    <section id="stockDetailPanel" class="stock-detail-panel stock-detail-shell" hidden aria-label="Stock details and chart">
+        <div class="stock-detail-toolbar">
+            <button type="button" id="btnBackToResults" class="stock-btn stock-btn-secondary">Back to results</button>
+            <div class="stock-detail-heading">
+                <h2 id="detailCompanyName">—</h2>
+                <div class="stock-detail-meta">
+                    <span id="detailExchange" class="stock-exchange-badge"></span>
+                    <span id="detailSymbol"></span>
+                    <span id="detailTimestamp"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="detailSummary" class="stock-summary-grid" aria-live="polite"></div>
+
+        <div class="stock-chart-panel">
+            <div class="stock-chart-controls">
+                <div class="stock-interval-group" role="group" aria-label="Chart interval">
+                    <button type="button" class="stock-interval-btn is-active" data-interval="1d">1 Day</button>
+                    <button type="button" class="stock-interval-btn" data-interval="1w">1 Week</button>
+                    <button type="button" class="stock-interval-btn" data-interval="1mo">1 Month</button>
+                </div>
+                <div class="stock-range-group">
+                    <label for="candleFrom">From <input id="candleFrom" type="date" /></label>
+                    <label for="candleTo">To <input id="candleTo" type="date" /></label>
+                    <button type="button" id="btnReloadCandles" class="stock-btn stock-btn-primary">Load</button>
+                </div>
+            </div>
+
+            <p id="chartMeta" class="stock-chart-meta" aria-live="polite"></p>
+            <p id="chartStatus" class="stock-status" role="status" aria-live="polite"></p>
+            <div id="stockChartContainer" class="stock-chart-container"></div>
+            <div id="stockVolumeContainer" class="stock-volume-container"></div>
+        </div>
+
+        <section id="stockResearchPanel" class="stock-research-panel" aria-label="Company research snapshot">
+            <div class="stock-research-header">
+                <h3>Company research snapshot</h3>
+                <p class="stock-research-note">Key facts to help you assess the company. Informational only - not buy/sell advice.</p>
+            </div>
+            <p id="fundamentalsStatus" class="stock-status" role="status" aria-live="polite"></p>
+            <div id="fundamentalsError" class="stock-error" hidden>
+                <span id="fundamentalsErrorText"></span>
+                <button type="button" id="btnFundamentalsRetry" class="stock-btn stock-btn-secondary">Retry</button>
+            </div>
+            <div id="fundamentalsContent" class="stock-fundamentals-content"></div>
+        </section>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src='@Url.Content("~/Scripts/stock-index.js")?v=20261127-design-v2'></script>

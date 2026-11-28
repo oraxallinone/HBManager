@@ -1,5 +1,13 @@
 ﻿$(document).ready(function () {
 
+    // Ensure edit popups are not trapped under summary-card stacking contexts.
+    ['#editMinModal', '#editNowModal'].forEach(function (selector) {
+        var modal = document.querySelector(selector);
+        if (modal && modal.parentElement !== document.body) {
+            document.body.appendChild(modal);
+        }
+    });
+
     $('#searchDDlG1').hide();
     $('#searchDDlG2').hide();
     $('#searchDDlG3').hide();

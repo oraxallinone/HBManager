@@ -30,6 +30,7 @@ namespace HBManager
                 { typeof(SalaryController), () => new SalaryController(new SalaryService()) },
                 { typeof(UpdateDateTimeController), () => new UpdateDateTimeController(new UpdateDateTimeService()) },
                 { typeof(UploadController), () => new UploadController(new UploadService()) },
+                { typeof(StockController), () => new StockController(new StockService()) },
                 { typeof(ClientErrorController), () => new ClientErrorController(new ApplicationErrorLogService()) },
                 { typeof(IBirthdayService), () => new BirthdayService() },
                 { typeof(IBudgetService), () => new BudgetService() },
@@ -46,7 +47,8 @@ namespace HBManager
                 { typeof(IRepeatStatusService), () => new RepeatStatusService() },
                 { typeof(ISalaryService), () => new SalaryService() },
                 { typeof(IUpdateDateTimeService), () => new UpdateDateTimeService() },
-                { typeof(IUploadService), () => new UploadService() }
+                { typeof(IUploadService), () => new UploadService() },
+                { typeof(IStockService), () => new StockService() }
             };
         }
 

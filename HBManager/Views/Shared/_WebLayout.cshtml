@@ -82,12 +82,14 @@
         var quickBudgtQcActive = (curController == "BudgetUpdate" && curAction == "Index") ? "active" : "";
 
         // Investment tree check
-        var investmentIs = (curController == "Default" &&
-                   (curAction == "StockCandle" || curAction == "StockTechData" || curAction == "PurchaseStockTracker")) ||
+        var investmentIs = (curController == "Stock" && curAction == "StockIndex") ||
+                           (curController == "Default" &&
+                           (curAction == "StockCandle" || curAction == "StockTechData" || curAction == "PurchaseStockTracker")) ||
                            (curController == "StockTracker" &&
                            (curAction == "AddToWatchlist" || curAction == "Watchlist" || curAction == "PurchaseStockTrackerAdd"));
         var investmentOpen = investmentIs ? "menu-open" : "";
         var investmentActive = investmentIs ? "active" : "";
+        var investmentStockSearchActive = (curController == "Stock" && curAction == "StockIndex") ? "active" : "";
         var investmentStockCandleActive = (curController == "Default" && curAction == "StockCandle") ? "active" : "";
         var investmentStockTechDataActive = (curController == "Default" && curAction == "StockTechData") ? "active" : "";
         var investmentPurchaseStockActive = (curController == "Default" && curAction == "PurchaseStockTracker") ? "active" : "";
@@ -231,7 +233,20 @@
 
                         
                         <!-- Investment Menu -->
-
+                        <li class="nav-item @investmentOpen">
+                            <a href="#" class="nav-link @investmentActive">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p style="color:#0dcaf0; font-family: Calibri, 'Candara', 'Segoe UI', Optima, Arial, sans-serif; font-size: 15px !important; font-weight: 600; "> Investment <i class="nav-arrow bi bi-chevron-right"></i> </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="@Url.Action("StockIndex", "Stock")" class="nav-link @investmentStockSearchActive">
+                                        <i class="nav-icon bi bi-search"></i>
+                                        <p>Stock Search</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
 
                         <!-- Master Menu -->
                         <li class="nav-item @masterOpen">

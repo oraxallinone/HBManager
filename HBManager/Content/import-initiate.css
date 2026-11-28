@@ -67,6 +67,24 @@
             background-color: #fcfcfc;
         }
 
+        .image-ocr-preview {
+            max-height: 55vh;
+            overflow: auto;
+        }
+
+        #imageOcrPreview {
+            min-width: 1050px;
+            font-size: 12px;
+        }
+
+        #imageOcrPreview input[type="datetime-local"] {
+            min-width: 185px;
+        }
+
+        #imageOcrPreview select[data-field="IsTransfer"] {
+            min-width: 105px;
+        }
+
         .grid-container {
             width: 100%;
             height: calc(100vh - 185px);

@@ -13,12 +13,15 @@
     <script src="~/Scripts/import-initiate.js"></script>
 }
 
-    <div id="importInitiateConfig" hidden data-move-data-url="@Url.Action("MoveData", "Import")" data-revert-transfer-url="@Url.Action("RevertTransfer", "Import")" data-delete-budget-initiate-url="@Url.Action("DeleteBudgetInitiate", "Import")" data-update-details-url="@Url.Action("UpdateDetails", "Import")" data-get-bank-names-url="@Url.Action("GetBankNames", "Import")" data-get-budget-data-url="@Url.Action("GetBudgetData", "Import")"></div>
+    <div id="importInitiateConfig" hidden data-move-data-url="@Url.Action("MoveData", "Import")" data-revert-transfer-url="@Url.Action("RevertTransfer", "Import")" data-delete-budget-initiate-url="@Url.Action("DeleteBudgetInitiate", "Import")" data-update-details-url="@Url.Action("UpdateDetails", "Import")" data-get-bank-names-url="@Url.Action("GetBankNames", "Import")" data-get-budget-data-url="@Url.Action("GetBudgetData", "Import")" data-read-budget-image-url="@Url.Action("ReadBudgetImage", "Import")" data-import-budget-image-rows-url="@Url.Action("ImportBudgetImageRows", "Import")"></div>
     <div class="container-fluid import-initiate-page">
         <div class="main-card">
             <div class="import-toolbar">
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importQueryModal">
                     <i class="bi bi-plus-lg" aria-hidden="true"></i> Add
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#imageImportModal">
+                    <i class="bi bi-image" aria-hidden="true"></i> Import from Photo
                 </button>
                 <div class="import-filters">
                     <div class="filter-field">
@@ -122,6 +125,55 @@
                     <button type="submit" form="sqlScriptForm" class="btn btn-primary">
                         <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Execute Import
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="imageImportModal" tabindex="-1" aria-labelledby="imageImportModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageImportModalTitle">Import Budget Rows from Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="imageOcrForm" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label for="defaultImageBankName" class="form-label">Bank name (used if the photo does not show it)</label>
+                            <input type="text" id="defaultImageBankName" name="bankName" class="form-control mb-2" maxlength="150" />
+                            <label for="budgetTableImage" class="form-label">Transaction table screenshot or bank-app transaction photo (maximum 5 MB)</label>
+                            <input type="file" id="budgetTableImage" name="image" class="form-control" accept="image/*" required />
+                        </div>
+                        <button type="submit" id="btnReadBudgetImage" class="btn btn-primary">Read Photo</button>
+                    </form>
+                    <div id="imageOcrMessage" class="alert mt-3" style="display:none;" role="status"></div>
+                    <div id="imageOcrPreviewContainer" class="image-ocr-preview mt-3" style="display:none;">
+                        <p>Review and correct the recognized values before inserting. Positive amounts are credits, negative amounts are debits. Bank-app photos default to a pending transfer status.</p>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered align-middle" id="imageOcrPreview">
+                                <thead>
+                                    <tr>
+                                        <th>Bank</th>
+                                        <th>Year</th>
+                                        <th>Month</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Transaction Date</th>
+                                        <th>Details</th>
+                                        <th>Is Transfer</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnInsertImageRows" class="btn btn-success" disabled>Insert Reviewed Rows</button>
                 </div>
             </div>
         </div>

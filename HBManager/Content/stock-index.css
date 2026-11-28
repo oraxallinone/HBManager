@@ -1,0 +1,749 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+    --stock-ink: #0b1f33;
+    --stock-ink-soft: #243b53;
+    --stock-muted: #5b7085;
+    --stock-line: #d5dde6;
+    --stock-paper: #f4f7fa;
+    --stock-surface: rgba(255, 255, 255, 0.88);
+    --stock-teal: #0f766e;
+    --stock-teal-deep: #115e59;
+    --stock-gain: #0f7a4c;
+    --stock-loss: #b42318;
+    --stock-shadow: 0 18px 40px rgba(11, 31, 51, 0.08);
+    --stock-radius: 14px;
+}
+
+.stock-page {
+    --stock-page-pad: 18px;
+    width: 100%;
+    margin: 0;
+    padding: 12px var(--stock-page-pad) 48px;
+    box-sizing: border-box;
+    color: var(--stock-ink);
+    font-family: "Manrope", Candara, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(1200px 420px at 8% -10%, rgba(15, 118, 110, 0.12), transparent 55%),
+        radial-gradient(900px 360px at 100% 0%, rgba(36, 59, 83, 0.10), transparent 50%),
+        linear-gradient(180deg, #eef3f7 0%, var(--stock-paper) 42%, #eef2f6 100%);
+    min-height: calc(100vh - 24px);
+}
+
+.stock-search-shell,
+.stock-detail-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.stock-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 28px 24px;
+    border: 1px solid rgba(213, 221, 230, 0.9);
+    border-radius: calc(var(--stock-radius) + 4px);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(244, 250, 249, 0.92)),
+        repeating-linear-gradient(
+            -18deg,
+            rgba(15, 118, 110, 0.035) 0 12px,
+            transparent 12px 24px
+        );
+    box-shadow: var(--stock-shadow);
+}
+
+.stock-hero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15, 118, 110, 0.18), transparent 70%);
+    pointer-events: none;
+}
+
+.stock-kicker {
+    margin: 0 0 8px;
+    color: var(--stock-teal);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.stock-title {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(2rem, 3vw, 2.55rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--stock-ink);
+    line-height: 1.1;
+}
+
+.stock-subtitle {
+    margin: 10px 0 0;
+    max-width: 46ch;
+    color: var(--stock-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.stock-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.stock-provider-badge {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    max-width: 280px;
+    padding: 10px 12px;
+    border: 1px solid rgba(15, 118, 110, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--stock-ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.stock-search-form {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.stock-search-label {
+    display: block;
+}
+
+#stockQuery {
+    width: 100%;
+    height: 52px;
+    padding: 0 18px 0 44px;
+    border: 1px solid var(--stock-line);
+    border-radius: 12px;
+    background:
+        #fff
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235b7085' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12.5 12.5 16 16'/%3E%3C/svg%3E")
+        16px center / 18px no-repeat;
+    color: var(--stock-ink);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#stockQuery:focus {
+    outline: none;
+    border-color: var(--stock-teal);
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+.stock-btn {
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stock-btn:hover {
+    transform: translateY(-1px);
+}
+
+.stock-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18);
+}
+
+.stock-btn-primary {
+    background: linear-gradient(180deg, #149287, var(--stock-teal-deep));
+    color: #fff;
+    border-color: var(--stock-teal-deep);
+    box-shadow: 0 10px 20px rgba(15, 118, 110, 0.22);
+}
+
+.stock-btn-primary:hover {
+    background: linear-gradient(180deg, #0f766e, #0f4f4a);
+}
+
+.stock-btn-secondary {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--stock-ink-soft);
+    border-color: var(--stock-line);
+}
+
+.stock-btn-secondary:hover {
+    background: #fff;
+    border-color: #9fb3c8;
+}
+
+.stock-status {
+    min-height: 1.25rem;
+    margin: 14px 0 0;
+    color: var(--stock-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stock-error {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #f3c1c1;
+    border-radius: 12px;
+    background: #fff5f5;
+    color: var(--stock-loss);
+    font-weight: 600;
+}
+
+.stock-empty-state {
+    margin-top: 22px;
+    padding: 28px;
+    border: 1px dashed rgba(15, 118, 110, 0.35);
+    border-radius: var(--stock-radius);
+    background: rgba(255, 255, 255, 0.55);
+    text-align: left;
+}
+
+.stock-empty-state h2 {
+    margin: 0 0 8px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.35rem;
+    color: var(--stock-ink);
+}
+
+.stock-empty-state p {
+    margin: 0 0 14px;
+    color: var(--stock-muted);
+}
+
+.stock-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stock-chip {
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--stock-teal-deep);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.stock-chip:hover,
+.stock-chip:focus {
+    background: rgba(15, 118, 110, 0.08);
+    outline: none;
+}
+
+.stock-results {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.stock-result-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.35fr) minmax(180px, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 18px;
+    border: 1px solid rgba(213, 221, 230, 0.95);
+    border-radius: var(--stock-radius);
+    background: var(--stock-surface);
+    box-shadow: 0 10px 24px rgba(11, 31, 51, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.stock-result-row:hover {
+    transform: translateY(-2px);
+    border-color: rgba(15, 118, 110, 0.35);
+    box-shadow: 0 16px 28px rgba(11, 31, 51, 0.08);
+}
+
+.stock-result-name {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--stock-ink);
+}
+
+.stock-result-id {
+    margin: 4px 0 0;
+    color: var(--stock-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.stock-listing-status {
+    margin: 0;
+    font-weight: 800;
+    color: var(--stock-teal-deep);
+}
+
+.stock-exchange-lines {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--stock-muted);
+    font-size: 0.86rem;
+}
+
+.stock-exchange-lines li + li {
+    margin-top: 4px;
+}
+
+.stock-exchange-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.stock-exchange-btn {
+    min-width: 104px;
+    height: 40px;
+    border: 1px solid var(--stock-teal);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--stock-teal-deep);
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.stock-exchange-btn:hover,
+.stock-exchange-btn:focus {
+    background: var(--stock-teal);
+    color: #fff;
+    outline: none;
+}
+
+.stock-detail-panel {
+    animation: stockFadeUp 0.35s ease;
+}
+
+@keyframes stockFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stock-detail-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.stock-detail-heading h2 {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    color: var(--stock-ink);
+    letter-spacing: -0.02em;
+}
+
+.stock-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+    color: var(--stock-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stock-exchange-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--stock-ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+}
+
+.stock-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.stock-summary-item {
+    padding: 14px 14px 12px;
+    border: 1px solid var(--stock-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 18px rgba(11, 31, 51, 0.03);
+}
+
+.stock-summary-item .label {
+    display: block;
+    color: var(--stock-muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stock-summary-item .value {
+    display: block;
+    margin-top: 8px;
+    color: var(--stock-ink);
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.stock-summary-item.is-gain .value {
+    color: var(--stock-gain);
+}
+
+.stock-summary-item.is-loss .value {
+    color: var(--stock-loss);
+}
+
+.stock-summary-item.is-hero {
+    grid-column: span 1;
+    background: linear-gradient(180deg, #ffffff, #f2fbf9);
+    border-color: rgba(15, 118, 110, 0.28);
+}
+
+.stock-chart-panel {
+    padding: 16px;
+    border: 1px solid var(--stock-line);
+    border-radius: var(--stock-radius);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--stock-shadow);
+}
+
+.stock-chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.stock-interval-group {
+    display: inline-flex;
+    gap: 0;
+    padding: 4px;
+    border-radius: 12px;
+    background: #e8eef4;
+}
+
+.stock-interval-btn {
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--stock-ink-soft);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.stock-interval-btn.is-active,
+.stock-interval-btn:hover {
+    background: #fff;
+    color: var(--stock-teal-deep);
+    box-shadow: 0 4px 10px rgba(11, 31, 51, 0.08);
+}
+
+.stock-range-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    color: var(--stock-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.stock-range-group input[type="date"] {
+    height: 36px;
+    margin-left: 4px;
+    border: 1px solid var(--stock-line);
+    border-radius: 8px;
+    padding: 0 8px;
+    background: #fff;
+}
+
+.stock-range-group .stock-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+}
+
+.stock-chart-meta {
+    margin: 0 0 10px;
+    color: var(--stock-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.stock-chart-container,
+.stock-volume-container {
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid #e6edf4;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fbfdff, #f7fafc);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.stock-chart-container {
+    min-height: 430px;
+}
+
+.stock-empty {
+    padding: 28px 14px;
+    color: var(--stock-muted);
+    text-align: center;
+    font-weight: 600;
+}
+
+.stock-research-panel {
+    margin-top: 22px;
+}
+
+.stock-research-header {
+    margin-bottom: 12px;
+}
+
+.stock-research-header h3 {
+    margin: 0 0 6px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.45rem;
+    color: var(--stock-ink);
+}
+
+.stock-research-note {
+    margin: 0;
+    color: var(--stock-muted);
+    font-size: 0.9rem;
+}
+
+.stock-fundamentals-content {
+    display: grid;
+    gap: 12px;
+}
+
+.stock-fund-section {
+    border: 1px solid var(--stock-line);
+    border-radius: var(--stock-radius);
+    background: rgba(255, 255, 255, 0.94);
+    padding: 16px 16px 14px;
+    box-shadow: 0 10px 22px rgba(11, 31, 51, 0.04);
+}
+
+.stock-fund-section h4 {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--stock-ink-soft);
+    letter-spacing: 0.02em;
+}
+
+.stock-fund-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.stock-fund-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f5f8fb;
+}
+
+.stock-fund-item .label {
+    display: block;
+    color: var(--stock-muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.stock-fund-item .value {
+    display: block;
+    margin-top: 5px;
+    color: var(--stock-ink);
+    font-size: 0.98rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.stock-fund-summary {
+    margin: 0;
+    color: var(--stock-ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.stock-fund-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-bottom: 10px;
+}
+
+.stock-fund-profile-meta span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eef6f5;
+    color: var(--stock-teal-deep);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.stock-fund-profile-meta a {
+    color: inherit;
+}
+
+.stock-actions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.stock-actions-table th,
+.stock-actions-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e8eef4;
+    vertical-align: top;
+}
+
+.stock-actions-table th {
+    color: var(--stock-muted);
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.stock-actions-table tr:hover td {
+    background: #f8fbfd;
+}
+
+.stock-type-pill {
+    display: inline-flex;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #e7f6ef;
+    color: var(--stock-gain);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.stock-disclaimer {
+    margin: 6px 0 0;
+    color: var(--stock-loss);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 1100px) {
+    .stock-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .stock-header,
+    .stock-detail-toolbar {
+        flex-direction: column;
+    }
+
+    .stock-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-result-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-exchange-actions {
+        justify-content: flex-start;
+    }
+
+    .stock-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stock-provider-badge {
+        max-width: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .stock-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .stock-hero,
+    .stock-chart-panel,
+    .stock-empty-state {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .stock-summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

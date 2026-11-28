@@ -66,38 +66,186 @@
     font-weight: 700;
 }
 
-.verification-edit-modal .modal-content {
-    color: #f4f8ff;
-    background: rgba(18, 42, 68, .86);
-    border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: 14px;
-    box-shadow: 0 18px 50px rgba(4, 20, 35, .5);
-    backdrop-filter: blur(16px);
+/* Must sit above summary cards, sticky headers, and AdminLTE chrome */
+.verification-edit-modal {
+    z-index: 2000 !important;
 }
 
-.verification-edit-modal .modal-header,
+.modal-backdrop.show {
+    z-index: 1990 !important;
+}
+
+.verification-edit-modal .modal-dialog {
+    z-index: 2001;
+    max-width: 440px;
+}
+
+/* Indigo dusk + saffron — unique vs pearl/crimson and ghee/red */
+.verification-edit-modal .modal-content {
+    position: relative;
+    overflow: hidden;
+    color: #1e1b3a;
+    background:
+        radial-gradient(520px 220px at 100% 0%, rgba(245, 158, 11, 0.08), transparent 55%),
+        radial-gradient(420px 180px at 0% 100%, rgba(67, 56, 202, 0.07), transparent 50%),
+        #f4f2ff;
+    border: 1px solid #c9c4e8;
+    border-radius: 20px;
+    box-shadow:
+        0 22px 48px rgba(30, 27, 75, 0.22),
+        0 0 0 1px rgba(245, 158, 11, 0.12);
+}
+
+.verification-edit-modal .modal-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #f59e0b 0%, #4338ca 55%, #1e1b4b 100%);
+    z-index: 1;
+}
+
+.verification-edit-modal .modal-content::after {
+    content: none;
+}
+
+.verification-edit-modal .modal-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 18px 16px 22px;
+    border-bottom: 0;
+    background:
+        radial-gradient(280px 100px at 88% 0%, rgba(245, 158, 11, 0.28), transparent 65%),
+        linear-gradient(125deg, #1e1b4b 0%, #3730a3 46%, #312e81 100%);
+}
+
+.verification-edit-modal .modal-header::after {
+    content: "";
+    position: absolute;
+    left: 22px;
+    right: 18px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24 45%, transparent 100%);
+}
+
+.verification-edit-modal .modal-title {
+    margin: 0;
+    color: #fff7ed;
+    font-family: "Segoe UI", Candara, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.verification-edit-modal .btn-close {
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0.35rem;
+    margin: 0;
+    border-radius: 999px;
+    opacity: 1;
+    filter: invert(1) grayscale(1) brightness(1.8);
+    background-color: rgba(255, 247, 237, 0.14);
+}
+
+.verification-edit-modal .btn-close:hover {
+    background-color: rgba(245, 158, 11, 0.35);
+}
+
+.verification-edit-modal .modal-body {
+    padding: 18px 18px 10px 22px;
+    background: transparent;
+}
+
 .verification-edit-modal .modal-footer {
-    border-color: rgba(255, 255, 255, .2);
+    padding: 12px 18px 16px 22px;
+    border-top: 1px solid #ddd6fe;
+    background: linear-gradient(180deg, rgba(237, 233, 254, 0.55), #ebe6ff);
+    gap: 10px;
 }
 
 .verification-edit-modal label {
     display: block;
-    margin: 10px 0 5px;
-    font-size: 12px;
-    font-weight: 700;
+    margin: 12px 0 6px;
+    color: #5b4f8c;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .verification-edit-modal .form-control {
-    color: #172b3d;
-    background: rgba(255, 255, 255, .94);
+    min-height: 42px;
+    color: #1e1b4b;
+    background: #fffcf7;
+    border: 1px solid #c4b5fd;
+    border-radius: 12px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.verification-edit-modal .form-control:focus {
+    color: #1e1b4b;
+    background: #fff;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+}
+
+.verification-edit-modal .modal-footer .btn {
+    min-width: 100px;
+    min-height: 40px;
+    border-radius: 999px;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+}
+
+.verification-edit-modal .modal-footer .btn-secondary {
+    color: #4338ca;
+    background: #fffcf7;
+    border: 1px solid #a5b4fc;
+}
+
+.verification-edit-modal .modal-footer .btn-secondary:hover {
+    color: #1e1b4b;
+    background: #ede9fe;
+    border-color: #818cf8;
+}
+
+.verification-edit-modal .modal-footer .btn-success {
+    color: #1e1b4b;
+    background: linear-gradient(180deg, #fbbf24, #f59e0b 55%, #d97706);
+    border: 1px solid #b45309;
+    box-shadow: 0 10px 18px rgba(217, 119, 6, 0.28);
+}
+
+.verification-edit-modal .modal-footer .btn-success:hover {
+    color: #1e1b4b;
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+    border-color: #92400e;
+}
+
+.verification-edit-modal .modal-date-editor > span {
+    color: #7c6fb0;
 }
 
 .modal-date-editor {
     display: grid;
     grid-template-columns: minmax(130px, 1.6fr) 58px 8px 58px 62px;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
+}
+
+.modal-date-editor > span {
+    color: #7b8ea3;
+    font-weight: 800;
+    text-align: center;
 }
 
 

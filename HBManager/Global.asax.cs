@@ -1,7 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
@@ -14,6 +13,9 @@ namespace HBManager
     {
         protected void Application_Start()
         {
+            // Outbound HTTPS to Yahoo/TejHQ (and similar) needs modern TLS on .NET Framework.
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+
             AreaRegistration.RegisterAllAreas();
             DependencyResolver.SetResolver(new HBManagerDependencyResolver());
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);

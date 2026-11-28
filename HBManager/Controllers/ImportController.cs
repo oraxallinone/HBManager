@@ -2,6 +2,8 @@ using HBManager.Models;
 using HBManager.Service;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Web;
 using System.Web.Mvc;
 
 namespace HBManager.Controllers
@@ -121,6 +123,68 @@ namespace HBManager.Controllers
         public JsonResult ImportInitiate(string sqlScript)
         {
             return Json(_importService.ImportInitiate(sqlScript));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public JsonResult ReadBudgetImage(HttpPostedFileBase image, string bankName)
+        {
+            if (image == null || image.ContentLength <= 0)
+                return Json(new { success = false, message = "Please select a transaction table image." });
+            if (image.ContentLength > 5 * 1024 * 1024)
+                return Json(new { success = false, message = "The image must be 5 MB or smaller." });
+            if (string.IsNullOrWhiteSpace(image.ContentType) || !image.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+                return Json(new { success = false, message = "The selected file must be an image." });
+
+            try
+            {
+                byte[] imageBytes;
+                using (var memoryStream = new MemoryStream())
+                {
+                    image.InputStream.CopyTo(memoryStream);
+                    imageBytes = memoryStream.ToArray();
+                }
+
+                var tessDataPath = Server.MapPath("~/App_Data/tessdata");
+                var rows = _importService.ReadBudgetImage(imageBytes, tessDataPath, bankName, out var skippedRows);
+                var responseRows = new List<object>();
+                foreach (var row in rows)
+                {
+                    responseRows.Add(new
+                    {
+                        row.BankName,
+                        row.Year,
+                        row.Month,
+                        row.TransactionType,
+                        row.Amount,
+                        TransactionDate = row.TransactionDate.ToString("yyyy-MM-ddTHH:mm:ss", System.Globalization.CultureInfo.InvariantCulture),
+                        row.Details,
+                        row.IsTransfer
+                    });
+                }
+
+                return Json(new { success = true, rows = responseRows, skippedRows });
+            }
+            catch (Exception ex)
+            {
+                this.LogExceptionToDatabase(ex);
+                return Json(new { success = false, message = "The local OCR engine could not process this image. Verify that it is a valid image and check the application error log for details." });
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public JsonResult ImportBudgetImageRows(List<BudgetImageImportRow> rows)
+        {
+            try
+            {
+                return Json(_importService.ImportBudgetImageRows(rows));
+            }
+            catch (Exception ex)
+            {
+                this.LogExceptionToDatabase(ex);
+                return Json(new { success = false, message = "The image rows could not be inserted. Please check the server error log." });
+            }
         }
 
         [HttpPost]

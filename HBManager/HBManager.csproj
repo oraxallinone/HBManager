@@ -110,6 +110,10 @@
     <Reference Include="System.Net.Http.WebRequest">
     </Reference>
     <Reference Include="System.Xml.Linq" />
+    <Reference Include="Tesseract">
+      <HintPath>..\packages\Tesseract.5.2.0\lib\net48\Tesseract.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
       <Private>True</Private>
@@ -175,6 +179,7 @@
     <Compile Include="Controllers\ImportController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\NotesController.cs" />
+    <Compile Include="Controllers\StockController.cs" />
     <Compile Include="Controllers\SalaryController.cs" />
     <Compile Include="Controllers\UpdateDateTimeController.cs" />
     <Compile Include="Controllers\UploadController.cs" />
@@ -182,11 +187,13 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\BarGraphData.cs" />
+    <Compile Include="Models\StockModels.cs" />
     <Compile Include="Models\ClientErrorReport.cs" />
     <Compile Include="Models\BirthdayModel.cs" />
     <Compile Include="Models\Budget.cs" />
     <Compile Include="Models\WasteTracker.cs" />
     <Compile Include="Models\BudgetImportViewModel.cs" />
+    <Compile Include="Models\BudgetImageImportRow.cs" />
     <Compile Include="Models\BudgetVerificationModels.cs" />
     <Compile Include="Models\BudgetUpdateModels.cs" />
     <Compile Include="Models\CalenderDataViewModel.cs" />
@@ -233,6 +240,12 @@
     <Compile Include="Service\LoginService.cs" />
     <Compile Include="Service\INotesService.cs" />
     <Compile Include="Service\NotesService.cs" />
+    <Compile Include="Service\IStockService.cs" />
+    <Compile Include="Service\StockService.cs" />
+    <Compile Include="Service\YahooFinanceStockProvider.cs" />
+    <Compile Include="Service\TejHqCandleProvider.cs" />
+    <Compile Include="Service\DownstoxFundamentalsProvider.cs" />
+    <Compile Include="Service\GrowwCandleProvider.cs" />
     <Compile Include="Service\IRepeatStatusService.cs" />
     <Compile Include="Service\ISalaryService.cs" />
     <Compile Include="Service\SalaryService.cs" />
@@ -244,6 +257,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="App_Data\ErrorLogs\ErrorLogs.txt" />
+    <Content Include="App_Data\tessdata\eng.traineddata" />
+    <Content Include="App_Data\tessdata\hin.traineddata" />
     <Content Include="Areas\GstBill\Models\Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -287,6 +302,7 @@
     <Content Include="Content\img\stats.png" />
     <Content Include="Content\login.css" />
     <Content Include="Content\note-index.css" />
+    <Content Include="Content\stock-index.css" />
     <Content Include="Content\report-index.css" />
     <Content Include="ErrorLogs\ErrorLogs.txt" />
     <Content Include="Scripts\error-logs.js" />
@@ -368,6 +384,7 @@
     <Content Include="Scripts\application-js\gst-invoice-create.js" />
     <Content Include="Scripts\about.js" />
     <Content Include="Scripts\bar-chart.js" />
+    <Content Include="Scripts\stock-index.js" />
     <Content Include="Scripts\birthday.js" />
     <Content Include="Scripts\birthday-index.js" />
     <Content Include="Scripts\bootstrap.js" />
@@ -404,6 +421,8 @@
     <Content Include="Scripts\web-layout.js" />
     <Content Include="MDFiles\project_refactoring_guidelines.md" />
     <Content Include="MDFiles\sql_server_session_state_setup_guide.md" />
+    <Content Include="MDFiles\asp_net_mvc_4_8_image_to_insert_query_guide.md" />
+    <Content Include="MDFiles\application_error_log_table_requirements.md" />
     <None Include="Scripts\jquery-1.9.0.intellisense.js" />
     <Content Include="Scripts\jquery-1.9.0.js" />
     <Content Include="Scripts\jquery-1.9.0.min.js" />
@@ -484,6 +503,7 @@
     <Content Include="Views\Default\Dashboard.cshtml" />
     <Content Include="Views\Shared\_GstLayout.cshtml" />
     <Content Include="Views\Default\BarChart.cshtml" />
+    <Content Include="Views\Stock\StockIndex.cshtml" />
     <Content Include="Views\Birthday\BirthdayIndex.cshtml" />
     <Content Include="Views\Birthday\ShowBirthday.cshtml" />
     <Content Include="Views\Budget\BudgetIndex.cshtml" />
@@ -556,4 +576,5 @@
   <Target Name="AfterBuild">
   </Target> -->
   <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Tesseract.5.2.0\build\Tesseract.targets" Condition="Exists('..\packages\Tesseract.5.2.0\build\Tesseract.targets')" />
 </Project>

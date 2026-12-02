@@ -2,6 +2,11 @@ $('.app-content-header').hide();
 
 $(function () {
     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var repeatSwalGlass = {
+        popup: 'repeat-swal-glass',
+        container: 'repeat-swal-glass-container'
+    };
+
     function loadRepeatStatus() {
         $.getJSON('/RepeatStatus/GetRepeatStatus').done(function (result) {
             var columns = result.columns || [], header = '<tr><th>G1</th><th>G2</th><th>G3</th><th>G4</th>';
@@ -26,6 +31,42 @@ $(function () {
         var parts = column.split('-'), year = parts[0], month = parseInt(parts[1], 10);
         return year.substring(2) + '/ ' + ('0' + month).slice(-2) + '/ ' + monthNames[month - 1];
     }
+    function showRepeatToast(icon, title) {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: icon,
+            title: title,
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true,
+            customClass: { popup: 'repeat-swal-toast-glass' }
+        });
+    }
+    function saveRepeatStatus(cell, completed) {
+        var request = {
+            year: parseInt(cell.data('year'), 10),
+            month: parseInt(cell.data('month'), 10),
+            g1: nullableInt(cell.data('g1')),
+            g2: nullableInt(cell.data('g2')),
+            g3: nullableInt(cell.data('g3')),
+            g4: nullableInt(cell.data('g4')),
+            completed: !completed
+        };
+        $.post('/RepeatStatus/SetRepeatStatus', request).done(function () {
+            cell.toggleClass('repeat-status-completed', !completed);
+            showRepeatToast('success', completed ? 'Status removed' : 'Status marked');
+        }).fail(function () {
+            Swal.fire({
+                icon: 'error',
+                title: 'Save failed',
+                text: 'Unable to save repeat status.',
+                confirmButtonColor: '#175787',
+                customClass: repeatSwalGlass,
+                buttonsStyling: true
+            });
+        });
+    }
     $('#reloadRepeatStatus').on('click', loadRepeatStatus);
     $('#repeatStatusBody').on('click', 'tr', function () {
         $(this).addClass('repeat-status-selected').siblings().removeClass('repeat-status-selected');
@@ -39,16 +80,29 @@ $(function () {
     });
     $('#repeatStatusBody').on('dblclick', 'td.repeat-status-amount-cell', function (event) {
         event.stopPropagation();
-        var cell = $(this), completed = cell.hasClass('repeat-status-completed');
-        if (completed && !window.confirm('Are you sure you want to remove this status?')) return;
-        var request = {
-            year: parseInt(cell.data('year'), 10), month: parseInt(cell.data('month'), 10),
-            g1: nullableInt(cell.data('g1')), g2: nullableInt(cell.data('g2')), g3: nullableInt(cell.data('g3')), g4: nullableInt(cell.data('g4')),
-            completed: !completed
-        };
-        $.post('/RepeatStatus/SetRepeatStatus', request).done(function () {
-            cell.toggleClass('repeat-status-completed', !completed);
-        }).fail(function () { window.alert('Unable to save repeat status.'); });
+        var cell = $(this);
+        var completed = cell.hasClass('repeat-status-completed');
+
+        if (!completed) {
+            saveRepeatStatus(cell, completed);
+            return;
+        }
+
+        Swal.fire({
+            title: 'Remove this status?',
+            text: 'Are you sure you want to remove this status?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, remove it',
+            customClass: repeatSwalGlass,
+            buttonsStyling: true
+        }).then(function (result) {
+            if (result.isConfirmed) {
+                saveRepeatStatus(cell, completed);
+            }
+        });
     });
     function nullableInt(value) { return value === '' || value === undefined || value === null ? null : parseInt(value, 10); }
     loadRepeatStatus();

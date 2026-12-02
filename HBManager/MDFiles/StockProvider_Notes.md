@@ -56,6 +56,10 @@ Name→symbol resolve on TejHQ (`/v1/resolve`) is not used (paid/retail). Search
 | Company research / fundamentals | `GET /Stock/Fundamentals?stockId=&exchange=` |
 | Provider status | `GET /Stock/ProviderStatus` |
 | Page | `GET /Stock/StockIndex` |
+| Indian Market API page | `GET /Stock/IndianMarket` |
+| ISM search | `GET /Stock/IsmSearch?q=` |
+| ISM details | `GET /Stock/IsmDetails?stockId=&exchange=` |
+| ISM provider status | `GET /Stock/IsmProviderStatus` |
 
 ### Fundamentals source (recommended free API)
 
@@ -84,7 +88,7 @@ This is decision-support data only — the UI does not issue buy/sell recommenda
 | Downstox `/api/stocks/{symbol}` | **Use** — best keyless fundamentals for India |
 | TejHQ open OHLCV | Excellent for candles/EOD, not full fundamentals |
 | Yahoo quoteSummary | Rich when crumb works; brittle auth in-app |
-| Indian Stock Market API (`65.0.104.9`) | Timed out / unreliable community host |
+| Indian Stock Market API (`nse-api-ruby.vercel.app`) | Dedicated page at `/Stock/IndianMarket`. Public host often disabled; app falls back to Yahoo (same upstream). No API key. |
 | Screener.in via API.SH | Not fully free (credits/key) |
 | Tapetide | Requires bearer auth |
 

@@ -19,5 +19,6 @@ namespace HBManager.Models
         public int? OrderRowAll { get; set; }
         public int? OrderRowYear { get; set; }
         public decimal? SalaryTillNow { get; set; }
+        public bool IsQuaterly { get; set; }
     }
 }

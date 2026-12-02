@@ -1,0 +1,83 @@
+@{
+    ViewBag.Title = "Indian Stock Market API";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<link href='@Url.Content("~/Content/stock-index.css")?v=20261201-ism-v1' rel="stylesheet" />
+
+<div id="ismConfig" hidden
+     data-search-url="@Url.Action("IsmSearch", "Stock")"
+     data-details-url="@Url.Action("IsmDetails", "Stock")"
+     data-provider-url="@Url.Action("IsmProviderStatus", "Stock")"></div>
+
+<main class="stock-page">
+    <section id="ismSearchPanel" class="stock-search-panel stock-search-shell" aria-label="Indian Stock Market API search">
+        <div class="stock-hero">
+            <header class="stock-header">
+                <div>
+                    <p class="stock-kicker">Indian Stock Market API</p>
+                    <h1 class="stock-title">NSE / BSE Lookup</h1>
+                    <p class="stock-subtitle">Enter a company name, confirm NSE and BSE listings, choose a verified exchange link, then load quote and research fields. No API key required.</p>
+                </div>
+                <p id="ismProviderBadge" class="stock-provider-badge" aria-live="polite">Checking provider…</p>
+            </header>
+
+            <form id="ismSearchForm" class="stock-search-form" autocomplete="off">
+                <label class="stock-search-label" for="ismQuery">
+                    <span class="visually-hidden">Company name or stock symbol</span>
+                    <input id="ismQuery" name="q" type="search" maxlength="64"
+                           placeholder="Search company or symbol — e.g. TCS, Reliance, NTPC"
+                           aria-label="Enter company name or stock symbol" required />
+                </label>
+                <button type="submit" id="btnIsmSearch" class="stock-btn stock-btn-primary">Search</button>
+                <button type="button" id="btnIsmClear" class="stock-btn stock-btn-secondary">Clear</button>
+            </form>
+
+            <p id="ismStatus" class="stock-status" role="status" aria-live="polite"></p>
+            <div id="ismError" class="stock-error" hidden>
+                <span id="ismErrorText"></span>
+                <button type="button" id="btnIsmRetry" class="stock-btn stock-btn-secondary">Retry</button>
+            </div>
+        </div>
+
+        <div id="ismEmptyState" class="stock-empty-state">
+            <h2>Start with a name or symbol</h2>
+            <p>Results show verified NSE and BSE links. Pick one to open the full detail snapshot from Indian Stock Market API.</p>
+            <div class="stock-chip-row" aria-label="Suggested searches">
+                <button type="button" class="stock-chip" data-suggest="NTPC">NTPC</button>
+                <button type="button" class="stock-chip" data-suggest="TCS">TCS</button>
+                <button type="button" class="stock-chip" data-suggest="Reliance">Reliance</button>
+                <button type="button" class="stock-chip" data-suggest="Infosys">Infosys</button>
+                <button type="button" class="stock-chip" data-suggest="HDFC Bank">HDFC Bank</button>
+            </div>
+        </div>
+
+        <section id="ismResults" class="stock-results" aria-live="polite"></section>
+    </section>
+
+    <section id="ismDetailPanel" class="stock-detail-panel stock-detail-shell" hidden aria-label="Verified stock details">
+        <div class="stock-detail-toolbar">
+            <button type="button" id="btnIsmBack" class="stock-btn stock-btn-secondary">Back to results</button>
+            <div class="stock-detail-heading">
+                <h2 id="ismDetailCompanyName">—</h2>
+                <div class="stock-detail-meta">
+                    <span id="ismDetailExchange" class="stock-exchange-badge"></span>
+                    <span id="ismDetailSymbol"></span>
+                    <span id="ismDetailTimestamp"></span>
+                </div>
+            </div>
+        </div>
+
+        <p id="ismDetailStatus" class="stock-status" role="status" aria-live="polite"></p>
+        <div id="ismDetailError" class="stock-error" hidden>
+            <span id="ismDetailErrorText"></span>
+            <button type="button" id="btnIsmDetailRetry" class="stock-btn stock-btn-secondary">Retry</button>
+        </div>
+
+        <div id="ismDetailSummary" class="stock-summary-grid" aria-live="polite"></div>
+        <div id="ismDetailExtras" class="stock-fundamentals-content"></div>
+        <p id="ismDisclaimer" class="stock-research-note"></p>
+    </section>
+</main>
+
+<script src='@Url.Content("~/Scripts/indian-stock-market.js")?v=20261201-ism-v1'></script>

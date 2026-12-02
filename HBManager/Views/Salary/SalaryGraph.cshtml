@@ -1,0 +1,91 @@
+@*|| salary-graph.css || salary-graph.js ||*@
+@{
+    ViewBag.Title = "SalaryGraph";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<link href="~/Content/salary-graph.css?v=20261130p" rel="stylesheet" />
+<div id="salaryGraphConfig" hidden
+     data-chart-url="@Url.Action("GetSalaryBarGraph", "Salary")"></div>
+
+<div class="app-content salary-graph-page">
+    <div class="container-fluid">
+        <div class="row g-4">
+            <div class="col-md-12">
+                <div class="card card-primary card-outline mb-0">
+                    <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <h3 class="card-title mb-0">Salary Graph</h3>
+                        <div class="salary-graph-legend" aria-label="Color legend">
+                            <span class="salary-graph-legend-item"><i class="salary-graph-swatch salary-graph-swatch-normal"></i> Normal</span>
+                            <span class="salary-graph-legend-item"><i class="salary-graph-swatch salary-graph-swatch-quaterly"></i> Is Quaterly</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="salaryGraphScroll" class="salary-graph-scroll" role="region" aria-label="Salary graphs">
+                            <div class="salary-graph-panel" data-chart-id="chartGrossSalary">
+                                <div class="salary-graph-panel-header">
+                                    <div class="salary-graph-heading">Gross Salary</div>
+                                    <div class="salary-graph-panel-actions">
+                                        <button type="button" class="salary-graph-btn salary-graph-minimize" title="Minimize" aria-label="Minimize Gross Salary"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                                        <button type="button" class="salary-graph-btn salary-graph-maximize" title="Maximize" aria-label="Maximize Gross Salary"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="salary-graph-panel-body">
+                                    <div class="salary-graph-chart-wrap">
+                                        <div id="chartGrossSalary" class="salary-graph-chart"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="salary-graph-panel" data-chart-id="chartTotalExpenses">
+                                <div class="salary-graph-panel-header">
+                                    <div class="salary-graph-heading">Total Expenses</div>
+                                    <div class="salary-graph-panel-actions">
+                                        <button type="button" class="salary-graph-btn salary-graph-minimize" title="Minimize" aria-label="Minimize Total Expenses"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                                        <button type="button" class="salary-graph-btn salary-graph-maximize" title="Maximize" aria-label="Maximize Total Expenses"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="salary-graph-panel-body">
+                                    <div class="salary-graph-chart-wrap">
+                                        <div id="chartTotalExpenses" class="salary-graph-chart"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="salary-graph-panel" data-chart-id="chartNonSavingExpn">
+                                <div class="salary-graph-panel-header">
+                                    <div class="salary-graph-heading">Non-Saving Expenses</div>
+                                    <div class="salary-graph-panel-actions">
+                                        <button type="button" class="salary-graph-btn salary-graph-minimize" title="Minimize" aria-label="Minimize Non-Saving Expenses"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                                        <button type="button" class="salary-graph-btn salary-graph-maximize" title="Maximize" aria-label="Maximize Non-Saving Expenses"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="salary-graph-panel-body">
+                                    <div class="salary-graph-chart-wrap">
+                                        <div id="chartNonSavingExpn" class="salary-graph-chart"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="salary-graph-panel" data-chart-id="chartTotalSavings">
+                                <div class="salary-graph-panel-header">
+                                    <div class="salary-graph-heading">Total Savings</div>
+                                    <div class="salary-graph-panel-actions">
+                                        <button type="button" class="salary-graph-btn salary-graph-minimize" title="Minimize" aria-label="Minimize Total Savings"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                                        <button type="button" class="salary-graph-btn salary-graph-maximize" title="Maximize" aria-label="Maximize Total Savings"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                                <div class="salary-graph-panel-body">
+                                    <div class="salary-graph-chart-wrap">
+                                        <div id="chartTotalSavings" class="salary-graph-chart"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="salaryGraphMaximizeBackdrop" class="salary-graph-maximize-backdrop" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="~/Scripts/salary-graph.js?v=20261130r"></script>

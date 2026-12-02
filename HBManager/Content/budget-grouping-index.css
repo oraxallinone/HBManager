@@ -5,10 +5,65 @@
        - Ensure this style block is included after Bootstrap CSS (it is, in the view).
     --------------------------------------------------------------------- */
 
+/* Filter bar + table as one block (no white gap between them) */
+.budget-grouping-grid-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.budget-grouping-filter-bar {
+    height: 32px;
+    margin: 0 !important;
+    padding: 2px !important;
+    overflow: hidden;
+    background-color: #1d68a0 !important;
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+}
+
+#divDDLSingle,
+#divDDLMulti {
+    display: none;
+}
+
 /* make the responsive wrapper scrollable (use the same height you had) */
+.budget-grouping-grid-block .div-responsive,
 .div-responsive {
     /*max-height: 69vh;*/ /* same as current inline value; move here if preferred 69vh*/
     overflow: auto;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff #1d68a0;
+}
+
+.div-responsive::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.div-responsive::-webkit-scrollbar-track {
+    background: #d6e8f2;
+    border: 1px solid #a9c8da;
+    border-radius: 10px;
+}
+
+.div-responsive::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6eb4d6, #2f6f96);
+    border: 2px solid #d6e8f2;
+    border-radius: 10px;
+}
+
+.div-responsive::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #5aa4c8, #245a7a);
+}
+
+.div-responsive::-webkit-scrollbar-corner {
+    background: #d6e8f2;
 }
 
     /* Generic: stick the header to top of the scrollable area for ANY table inside .div-responsive */
@@ -16,10 +71,22 @@
         position: sticky;
         top: 0;
         z-index: 6;
-        background: #ffffff; /* set header background to override table rows */
-        box-shadow: 0 2px 3px rgba(0,0,0,.08);
+        background: #1d68a0;
+        box-shadow: none;
+        border-top: 0 !important;
         white-space: nowrap; /* keep header text readable and prevent wrapping */
     }
+
+#gridTableBudget {
+    margin: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border: 0 !important;
+}
+
+#gridTableBudget thead tr {
+    border-top: 0 !important;
+}
 
     /* Backwards-compatible specific rule (if needed elsewhere) */
     .div-responsive #gridTableGroup thead th {

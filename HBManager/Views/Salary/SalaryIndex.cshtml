@@ -4,7 +4,7 @@
     Layout = "~/Views/Shared/_WebLayout.cshtml";
 }
 
-<link href="~/Content/salary-index.css" rel="stylesheet" />
+<link href="~/Content/salary-index.css?v=20261130a" rel="stylesheet" />
 
 <div class="app-content">
     <div class="container-fluid">
@@ -87,8 +87,12 @@
                                     <label for="txtOrderRowYear">Order Row Year</label>
                                 </div>
                             </div>
-
-
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                                <div class="salary-quaterly-check">
+                                    <input type="checkbox" id="chkIsQuaterly" />
+                                    <label for="chkIsQuaterly">Is Quaterly</label>
+                                </div>
+                            </div>
 
                             <div class="col-12 col-sm-6 col-md-4 col-lg-2" style="text-align:right">
                                 <button id="btnClearPage" class="btn btn-sm btn-outline-danger wd-btn" type="button">Clear</button>
@@ -129,4 +133,5 @@
     </div>
 </div>
 
-<script src="~/Scripts/salary-index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/Scripts/salary-index.js?v=20261130b"></script>

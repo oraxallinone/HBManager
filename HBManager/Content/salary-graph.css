@@ -1,0 +1,319 @@
+/* Salary Graph — palette locked to provided swatches only
+   Light Blue #66A3FF | Very Light Blue #D1E6FA
+   Purple #6C63FF / #F0EFFF | Blue #6190E8 / #E8F0FE
+   Cyan #4DD0E1 / #E0F7FA | Green #9CCC65 / #F1F8E9
+*/
+
+.salary-graph-page .card.card-primary {
+    border: 1px solid #D1E6FA;
+    background: rgba(232, 240, 254, 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+        0 12px 30px rgba(97, 144, 232, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.salary-graph-page .card-header {
+    background: linear-gradient(90deg, #E8F0FE, #D1E6FA) !important;
+    border-bottom: 1px solid #D1E6FA;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.salary-graph-page .card-title {
+    color: #6190E8;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+    font-size: 1.15rem;
+}
+
+.salary-graph-legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6190E8;
+    padding: 7px 14px;
+    border-radius: 12px;
+    background: #D1E6FA;
+    border: 1px solid #66A3FF;
+}
+
+.salary-graph-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.salary-graph-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1px solid #ffffff;
+}
+
+.salary-graph-swatch-normal {
+    background: #2F6FD6;
+}
+
+.salary-graph-swatch-quaterly {
+    background: #4A3FD1;
+}
+
+.salary-graph-scroll {
+    max-height: 78vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px 18px 28px;
+    background:
+        radial-gradient(ellipse at 10% 0%, #D1E6FA, transparent 48%),
+        radial-gradient(ellipse at 90% 10%, #F0EFFF, transparent 44%),
+        radial-gradient(ellipse at 50% 100%, #E0F7FA, transparent 50%),
+        linear-gradient(165deg, #E8F0FE 0%, #F1F8E9 55%, #D1E6FA 100%);
+}
+
+.salary-graph-panel {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 18px 18px 12px 22px;
+    border-radius: 16px;
+    border: 1px solid #D1E6FA;
+    background: rgba(232, 240, 254, 0.62);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    box-shadow:
+        0 10px 24px rgba(97, 144, 232, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+}
+
+.salary-graph-panel:nth-child(1) {
+    background: rgba(232, 240, 254, 0.7);
+    border-color: #66A3FF;
+}
+
+.salary-graph-panel:nth-child(2) {
+    background: rgba(240, 239, 255, 0.72);
+    border-color: #6C63FF;
+}
+
+.salary-graph-panel:nth-child(3) {
+    background: rgba(224, 247, 250, 0.72);
+    border-color: #4DD0E1;
+}
+
+.salary-graph-panel:nth-child(4) {
+    background: rgba(241, 248, 233, 0.72);
+    border-color: #9CCC65;
+}
+
+.salary-graph-panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #66A3FF;
+}
+
+.salary-graph-panel:nth-child(2)::before {
+    background: #6C63FF;
+}
+
+.salary-graph-panel:nth-child(3)::before {
+    background: #4DD0E1;
+}
+
+.salary-graph-panel:nth-child(4)::before {
+    background: #9CCC65;
+}
+
+.salary-graph-panel:last-child {
+    margin-bottom: 0;
+}
+
+.salary-graph-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.salary-graph-heading {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6190E8;
+    margin: 0;
+}
+
+.salary-graph-panel:nth-child(2) .salary-graph-heading {
+    color: #6C63FF;
+}
+
+.salary-graph-panel:nth-child(3) .salary-graph-heading {
+    color: #4DD0E1;
+}
+
+.salary-graph-panel:nth-child(4) .salary-graph-heading {
+    color: #9CCC65;
+}
+
+.salary-graph-panel-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.salary-graph-btn {
+    width: 30px;
+    height: 28px;
+    border: 1px solid #66A3FF;
+    border-radius: 8px;
+    background: #D1E6FA;
+    color: #2F6FD6;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.salary-graph-btn .bi {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.salary-graph-btn:hover {
+    background: #66A3FF;
+    color: #ffffff;
+}
+
+.salary-graph-panel.is-minimized .salary-graph-panel-body {
+    display: none;
+}
+
+.salary-graph-panel.is-minimized {
+    padding-bottom: 14px;
+}
+
+.salary-graph-panel.is-minimized .salary-graph-panel-header {
+    margin-bottom: 0;
+}
+
+.salary-graph-panel.is-minimized .salary-graph-minimize {
+    content: "+";
+}
+
+.salary-graph-maximize-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(30, 50, 90, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.salary-graph-panel.is-maximized {
+    position: fixed;
+    z-index: 1050;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    margin: 0;
+    width: auto;
+    max-width: none;
+    height: auto;
+    overflow: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(30, 50, 90, 0.35);
+}
+
+.salary-graph-panel.is-maximized .salary-graph-panel-body {
+    display: block;
+}
+
+.salary-graph-panel.is-maximized .salary-graph-chart {
+    min-height: calc(100vh - 140px);
+}
+
+.salary-graph-panel.is-maximized .salary-graph-maximize {
+    background: #6C63FF;
+    border-color: #6C63FF;
+    color: #ffffff;
+}
+
+body.salary-graph-has-maximized {
+    overflow: hidden;
+}
+
+.salary-graph-chart-wrap {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+}
+
+.salary-graph-crosshair {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-top: 2px solid #2F6FD6;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+    display: none;
+    z-index: 6;
+}
+
+.salary-graph-chart {
+    width: 100%;
+    min-height: 460px;
+}
+
+.salary-graph-chart .apexcharts-bar-series .apexcharts-series path {
+    filter: drop-shadow(0 4px 8px rgba(97, 144, 232, 0.16));
+}
+
+.salary-graph-chart-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+
+.salary-graph-chart-wrap::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #66A3FF, #6C63FF);
+    border-radius: 8px;
+}
+
+.salary-graph-chart-wrap::-webkit-scrollbar-track {
+    background: #E8F0FE;
+    border-radius: 8px;
+}
+
+.salary-graph-scroll::-webkit-scrollbar {
+    width: 9px;
+}
+
+.salary-graph-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #66A3FF, #6C63FF);
+    border-radius: 8px;
+    border: 2px solid #D1E6FA;
+}
+
+.salary-graph-scroll::-webkit-scrollbar-track {
+    background: #E8F0FE;
+    border-radius: 8px;
+}

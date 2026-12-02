@@ -22,10 +22,22 @@ namespace HBManager.Controllers
             return View();
         }
 
+        public ActionResult SalaryGraph()
+        {
+            return View();
+        }
+
         [HttpGet]
         public JsonResult GetAllSalary()
         {
             var list = _svc.GetAllSalaryMaster();
+            return Json(list, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        public JsonResult GetSalaryBarGraph()
+        {
+            var list = _svc.GetSalaryBarGraphService();
             return Json(list, JsonRequestBehavior.AllowGet);
         }
 

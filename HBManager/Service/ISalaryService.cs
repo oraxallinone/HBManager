@@ -11,5 +11,6 @@ namespace HBManager.Service
         SalaryMaster GetSalaryMasterById(int id);
         int DeleteSalaryMasterById(int id);
         List<SalaryMaster> GetSalaryByMonthYearService(int monthName, int yearName);
+        List<SalaryGraphData> GetSalaryBarGraphService();
     }
 }

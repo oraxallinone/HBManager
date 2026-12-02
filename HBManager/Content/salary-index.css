@@ -53,6 +53,27 @@
     background-color: yellow; /* Set header background to yellow */
 }
 
+.salary-quaterly-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 31px;
+    margin-bottom: 25px;
+    padding: 0 4px;
+}
+
+.salary-quaterly-check label {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
+}
+
+#gridTableSalary tbody tr.salary-row-quaterly td {
+    background-color: #fff3cd !important;
+}
+
 
 /* Ensure thead uses th (not td) and apply header color + sticky */
 #gridTableSalary thead th {

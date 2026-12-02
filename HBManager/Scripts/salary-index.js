@@ -74,7 +74,8 @@ $(document).ready(function () {
                     let toDate = item.ToDate ? anyToDate(formatDate(item.ToDate)) : '';
                     let numberOfDays = calculateTheDays(fromDate, toDate) ;
                     totalSalary = totalSalary + item.SalaryAmount;
-                    html += '<tr>';
+                    var isQuaterly = item.IsQuaterly === true || item.IsQuaterly === 1 || item.IsQuaterly === "true";
+                    html += '<tr' + (isQuaterly ? ' class="salary-row-quaterly"' : '') + '>';
                     html += '<td>' + (i++) + '</td>';
                     html += '<td>' + (numberToMonth(item.MonthName) || '') + '</td>';
                     html += '<td>' + (item.YearName || '') + '</td>';
@@ -116,6 +117,28 @@ $(document).ready(function () {
         return diffDays;
     }
 
+    function showSalaryToast(icon, title, text) {
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: icon,
+            title: title,
+            text: text || "",
+            showConfirmButton: false,
+            timer: 2200,
+            timerProgressBar: true
+        });
+    }
+
+    function showSalaryAlert(icon, title, text) {
+        Swal.fire({
+            icon: icon,
+            title: title,
+            text: text || "",
+            confirmButtonColor: "#175787"
+        });
+    }
+
     function InsertSalary() {
         var obj = getSalaryFromForm();
         
@@ -125,12 +148,15 @@ $(document).ready(function () {
             data: obj,
             success: function (res) {
                 if (res && res.Success) {
-                    alert('Inserted. ID = ' + res.Id);
+                    showSalaryToast("success", "Saved", "Inserted. ID = " + res.Id);
                     GetAllSalary();
                     fnClearSalary();
                 } else {
-                    alert('Insert failed');
+                    showSalaryAlert("error", "Insert failed", "Could not save the salary record.");
                 }
+            },
+            error: function () {
+                showSalaryAlert("error", "Insert failed", "Server error while saving.");
             }
         });
     }
@@ -146,30 +172,47 @@ $(document).ready(function () {
             success: function (res) {
                 
                 if (res && res.Success) {
-                    alert('Updated');
+                    showSalaryToast("success", "Updated", "Salary record updated successfully.");
                     GetAllSalary();
                     fnClearSalary();
                 } else {
-                    alert('Update failed');
+                    showSalaryAlert("error", "Update failed", "Could not update the salary record.");
                 }
+            },
+            error: function () {
+                showSalaryAlert("error", "Update failed", "Server error while updating.");
             }
         });
     }
 
     function DeleteSalaryById(id) {
-        if (!confirm('Delete this record?')) return;
-        $.ajax({
-            url: '/Salary/DeleteSalaryById',
-            type: 'POST',
-            data: { id: id },
-            success: function (res) {
-                if (res && res.Success) {
-                    alert('Deleted');
-                    GetAllSalary();
-                } else {
-                    alert('Delete failed');
+        Swal.fire({
+            title: "Delete this record?",
+            text: "This salary entry will be removed permanently.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Yes, delete it"
+        }).then(function (result) {
+            if (!result.isConfirmed) return;
+
+            $.ajax({
+                url: '/Salary/DeleteSalaryById',
+                type: 'POST',
+                data: { id: id },
+                success: function (res) {
+                    if (res && res.Success) {
+                        showSalaryToast("success", "Deleted", "Salary record deleted.");
+                        GetAllSalary();
+                    } else {
+                        showSalaryAlert("error", "Delete failed", "Could not delete the salary record.");
+                    }
+                },
+                error: function () {
+                    showSalaryAlert("error", "Delete failed", "Server error while deleting.");
                 }
-            }
+            });
         });
     }
 
@@ -204,6 +247,7 @@ $(document).ready(function () {
                 }
                 $("#txtOrderRowAll").val(item.OrderRowAll);
                 $("#txtOrderRowYear").val(item.OrderRowYear);
+                $("#chkIsQuaterly").prop("checked", item.IsQuaterly === true || item.IsQuaterly === 1 || item.IsQuaterly === "true");
 
                 $("#btnSaveSalary").hide();
                 $("#btnUpdateSalary").show();
@@ -223,6 +267,7 @@ $(document).ready(function () {
         $("#txtToDate").val('');
         $("#txtOrderRowAll").val('');
         $("#txtOrderRowYear").val('');
+        $("#chkIsQuaterly").prop("checked", false);
         $("#btnSaveSalary").show();
         $("#btnUpdateSalary").hide();
     }
@@ -238,24 +283,25 @@ $(document).ready(function () {
             FromData: $("#txtFromData").val(),
             ToDate: $("#txtToDate").val(),
             OrderRowAll: $("#txtOrderRowAll").val(),
-            OrderRowYear: $("#txtOrderRowYear").val()
+            OrderRowYear: $("#txtOrderRowYear").val(),
+            IsQuaterly: $("#chkIsQuaterly").is(":checked")
         };
     }
 
     function validateSalary() {
-        
-        if ($("#txtMonthName").val().trim() === "") {
-            alert("Month Name is required");
+        var monthVal = ($("#txtMonthName").val() || "").trim();
+        if (monthVal === "" || monthVal === "0") {
+            showSalaryAlert("warning", "Validation", "Month Name is required");
             $("#txtMonthName").focus();
             return false;
         }
         if ($("#txtYearName").val().trim() === "") {
-            alert("Year Name is required");
+            showSalaryAlert("warning", "Validation", "Year Name is required");
             $("#txtYearName").focus();
             return false;
         }
         if ($("#txtSalaryAmount").val().trim() === "") {
-            alert("Salary Amount is required");
+            showSalaryAlert("warning", "Validation", "Salary Amount is required");
             $("#txtSalaryAmount").focus();
             return false;
         }
@@ -408,7 +454,7 @@ $(document).ready(function () {
 
     function assignSum() {
         $('.salary').each(function () {
-            alert('oo');
+            // no-op placeholder
         });
     }
 });

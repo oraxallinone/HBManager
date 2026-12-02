@@ -82,7 +82,7 @@
         var quickBudgtQcActive = (curController == "BudgetUpdate" && curAction == "Index") ? "active" : "";
 
         // Investment tree check
-        var investmentIs = (curController == "Stock" && curAction == "StockIndex") ||
+        var investmentIs = (curController == "Stock" && (curAction == "StockIndex" || curAction == "IndianMarket")) ||
                            (curController == "Default" &&
                            (curAction == "StockCandle" || curAction == "StockTechData" || curAction == "PurchaseStockTracker")) ||
                            (curController == "StockTracker" &&
@@ -90,6 +90,7 @@
         var investmentOpen = investmentIs ? "menu-open" : "";
         var investmentActive = investmentIs ? "active" : "";
         var investmentStockSearchActive = (curController == "Stock" && curAction == "StockIndex") ? "active" : "";
+        var investmentIndianMarketActive = (curController == "Stock" && curAction == "IndianMarket") ? "active" : "";
         var investmentStockCandleActive = (curController == "Default" && curAction == "StockCandle") ? "active" : "";
         var investmentStockTechDataActive = (curController == "Default" && curAction == "StockTechData") ? "active" : "";
         var investmentPurchaseStockActive = (curController == "Default" && curAction == "PurchaseStockTracker") ? "active" : "";
@@ -102,6 +103,7 @@
         var masterOpen = masterIs ? "menu-open" : "";
         var masterActive = masterIs ? "active" : "";
         var masterSalaryActive = (curController == "Salary" && curAction == "SalaryIndex") ? "active" : "";
+        var masterSalaryGraphActive = (curController == "Salary" && curAction == "SalaryGraph") ? "active" : "";
         var masterGroupActive = (curController == "Group" && curAction == "GroupIndex") ? "active" : "";
         var masterUpdateDatetimeActive = (curController == "UpdateDateTime" && curAction == "Index") ? "active" : "";
     }
@@ -121,6 +123,10 @@
                             <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
                             Clear Cache
                         </button>
+                        <label class="keep-maximize-toggle ms-2 mb-0" for="chkKeepMaximized" title="Keep page maximized across refresh and navigation">
+                            <input type="checkbox" id="chkKeepMaximized" />
+                            <span>Maximize</span>
+                        </label>
                         <span id="clearPageCacheStatus" class="ms-2" role="status" aria-live="polite"></span>
                     </li>
                 </ul>
@@ -245,6 +251,12 @@
                                         <p>Stock Search</p>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="@Url.Action("IndianMarket", "Stock")" class="nav-link @investmentIndianMarketActive">
+                                        <i class="nav-icon bi bi-building"></i>
+                                        <p>Indian Market API</p>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
 
@@ -256,6 +268,7 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item"> <a href="@Url.Action("SalaryIndex", "Salary")" class="nav-link @masterSalaryActive"> <i class="nav-icon bi bi-currency-dollar"></i> <p>Salary</p> </a> </li>
+                                <li class="nav-item"> <a href="@Url.Action("SalaryGraph", "Salary")" class="nav-link @masterSalaryGraphActive"> <i class="nav-icon bi bi-bar-chart"></i> <p>Salary Graph</p> </a> </li>
                                 <li class="nav-item"> <a href="@Url.Action("GroupIndex", "Group")" class="nav-link @masterGroupActive"> <i class="nav-icon bi bi-people-fill"></i> <p>Group</p> </a> </li>
                             </ul>
                         </li>
@@ -296,7 +309,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
     <script src="~/Content/theme/js/adminlte.js"></script>
     <script src="~/Content/theme/js/SidebarWrapper.js"></script>
-    <script src="~/Scripts/web-layout.js?v=20261102"></script>
+    <script src="~/Scripts/web-layout.js?v=20261202-max-nav"></script>
     @RenderSection("scripts", required: false)
     <script>
         (function () {

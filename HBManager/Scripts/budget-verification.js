@@ -264,37 +264,71 @@
             $.each(data.NowList, function (i, item) {
                 nowRows += `<tr data-id="${item.IdNow}" data-date="${item.DateNow || ''}"><td>${item.DateNow ? formatDateForDisplay(item.DateNow) : ''}</td><td>${item.AmountNow.toLocaleString()}</td><td>${item.DetailsNow || ''}</td><td><button class="btn btn-primary btn-xs edit-now new-edit-btn"  title="Edit"><i class="fa fa-pencil"></i></button> <button class="btn btn-danger btn-xs delete-now new-delete-btn" title="Delete"><i class="fa fa-trash"></i></button></td></tr>`;
             });
-            // Delete for M IN
-            $('#tblMin').on('click', '.delete-in', function () {
-                var $tr = $(this).closest('tr');
-                var id = $tr.data('id');
-                if (confirm('Are you sure you want to delete this M IN entry?')) {
-                    $.post('/Budget/DeleteBudgetVerificationIn', { idIn: id }, function (resp) {
-                        loadData();
-                    });
-                }
-            });
-
-            // Delete for M Now
-            $('#tblMnow').on('click', '.delete-now', function () {
-                var $tr = $(this).closest('tr');
-                var id = $tr.data('id');
-                if (confirm('Are you sure you want to delete this M Now entry?')) {
-                    $.post('/Budget/DeleteBudgetVerificationNow', { idNow: id }, function (resp) {
-                        loadData();
-                    });
-                }
-            });
-            // Cancel for M Now (delegated, like M IN)
-            $('#tblMnow').on('click', '.cancel-edit', function () {
-                loadData();
-            });
             $('#tblMnow tbody').html(nowRows);
         });
     }
 
+    var budgetSwalGlass = {
+        popup: "budget-swal-glass",
+        container: "budget-swal-glass-container"
+    };
+
+    function showBudgetValidation(message, $focusField) {
+        Swal.fire({
+            icon: "warning",
+            title: "Validation",
+            text: message,
+            confirmButtonColor: "#175787",
+            customClass: budgetSwalGlass,
+            buttonsStyling: true
+        }).then(function () {
+            if ($focusField && $focusField.length) $focusField.focus();
+        });
+    }
+
+    function validateBudgetAddFields(dateSelector, amountSelector, detailsSelector, sectionName) {
+        var yearVal = ($("#ddlYear").val() || "").trim();
+        var monthVal = ($("#ddlMonth").val() || "").trim();
+        if (!yearVal || yearVal === "0") {
+            showBudgetValidation("Please select Year first.", $("#ddlYear"));
+            return false;
+        }
+        if (!monthVal || monthVal === "0") {
+            showBudgetValidation("Please select Month first.", $("#ddlMonth"));
+            return false;
+        }
+
+        var $date = $(dateSelector);
+        var $amount = $(amountSelector);
+        var $details = $(detailsSelector);
+        var dateVal = ($date.val() || "").trim();
+        var amountRaw = ($amount.val() || "").trim();
+        var amountVal = parseFloat(amountRaw);
+        var detailsVal = ($details.val() || "").trim();
+
+        if (!dateVal) {
+            showBudgetValidation(sectionName + ": Date is required.", $date);
+            return false;
+        }
+        if (!amountRaw || !Number.isFinite(amountVal)) {
+            showBudgetValidation(sectionName + ": Amount is required.", $amount);
+            return false;
+        }
+        if (amountVal <= 0) {
+            showBudgetValidation(sectionName + ": Amount must be greater than 0.", $amount);
+            return false;
+        }
+        if (!detailsVal) {
+            showBudgetValidation(sectionName + ": Details is required.", $details);
+            return false;
+        }
+        return true;
+    }
+
     // Handle add for M IN
     $('#addInBtn').on('click', function () {
+        if (!validateBudgetAddFields("#inDateAdd", "#inAmountAdd", "#inDetailsAdd", "M IN")) return;
+
         var model = {
             DateIn: $('#inDateAdd').val() || null,
             AmountIn: parseFloat($('#inAmountAdd').val()) || 0,
@@ -307,13 +341,20 @@
                 $('#inDateAdd').val('');
                 $('#inAmountAdd').val('');
                 $('#inDetailsAdd').val('');
+                showBudgetToast("success", "M IN entry added");
                 loadData();
+            } else {
+                showBudgetAlert("Add failed", "Could not save M IN entry.", "error");
             }
+        }).fail(function () {
+            showBudgetAlert("Add failed", "Server error while saving M IN.", "error");
         });
     });
 
     // Handle add for M Now
     $('#addNowBtn').on('click', function () {
+        if (!validateBudgetAddFields("#nowDateAdd", "#nowAmountAdd", "#nowDetailsAdd", "M Now")) return;
+
         var model = {
             DateNow: $('#nowDateAdd').val() || null,
             AmountNow: parseFloat($('#nowAmountAdd').val()) || 0,
@@ -326,8 +367,13 @@
                 $('#nowDateAdd').val('');
                 $('#nowAmountAdd').val('');
                 $('#nowDetailsAdd').val('');
+                showBudgetToast("success", "M Now entry added");
                 loadData();
+            } else {
+                showBudgetAlert("Add failed", "Could not save M Now entry.", "error");
             }
+        }).fail(function () {
+            showBudgetAlert("Add failed", "Server error while saving M Now.", "error");
         });
     });
 
@@ -364,6 +410,93 @@
             var minuteText = String(minute).padStart(2, '0');
             $('#' + prefix + 'Minute').append($('<option>').val(minuteText).text(minuteText));
         }
+    });
+
+    function showBudgetToast(icon, title) {
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: icon,
+            title: title,
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true,
+            customClass: {
+                popup: "budget-swal-toast-glass"
+            }
+        });
+    }
+
+    function confirmBudgetDelete(message, onConfirm) {
+        Swal.fire({
+            title: "Delete this entry?",
+            text: message,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Yes, delete it",
+            customClass: budgetSwalGlass,
+            buttonsStyling: true
+        }).then(function (result) {
+            if (result.isConfirmed) onConfirm();
+        });
+    }
+
+    function showBudgetAlert(title, text, icon) {
+        Swal.fire({
+            title: title,
+            text: text || "",
+            icon: icon || "error",
+            confirmButtonColor: "#175787",
+            customClass: budgetSwalGlass,
+            buttonsStyling: true
+        });
+    }
+
+    // Bind once (not inside loadData) so confirm shows only one time.
+    $('#tblMin').on('click', '.delete-in', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $btn = $(this);
+        if ($btn.data('deleting')) return;
+        var id = $btn.closest('tr').data('id');
+        confirmBudgetDelete("Are you sure you want to delete this M IN entry?", function () {
+            $btn.data('deleting', true);
+            $.post('/Budget/DeleteBudgetVerificationIn', { idIn: id })
+                .always(function () { $btn.data('deleting', false); })
+                .done(function () {
+                    showBudgetToast("success", "M IN entry deleted");
+                    loadData();
+                })
+                .fail(function () {
+                    showBudgetAlert("Delete failed", "Could not delete M IN entry.", "error");
+                });
+        });
+    });
+
+    $('#tblMnow').on('click', '.delete-now', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $btn = $(this);
+        if ($btn.data('deleting')) return;
+        var id = $btn.closest('tr').data('id');
+        confirmBudgetDelete("Are you sure you want to delete this M Now entry?", function () {
+            $btn.data('deleting', true);
+            $.post('/Budget/DeleteBudgetVerificationNow', { idNow: id })
+                .always(function () { $btn.data('deleting', false); })
+                .done(function () {
+                    showBudgetToast("success", "M Now entry deleted");
+                    loadData();
+                })
+                .fail(function () {
+                    showBudgetAlert("Delete failed", "Could not delete M Now entry.", "error");
+                });
+        });
+    });
+
+    $('#tblMnow').on('click', '.cancel-edit', function () {
+        loadData();
     });
 
     $('#tblMin').on('click', '.edit-in', function () {

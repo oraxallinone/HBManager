@@ -187,6 +187,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\BarGraphData.cs" />
+    <Compile Include="Models\SalaryGraphData.cs" />
     <Compile Include="Models\StockModels.cs" />
     <Compile Include="Models\ClientErrorReport.cs" />
     <Compile Include="Models\BirthdayModel.cs" />
@@ -243,6 +244,7 @@
     <Compile Include="Service\IStockService.cs" />
     <Compile Include="Service\StockService.cs" />
     <Compile Include="Service\YahooFinanceStockProvider.cs" />
+    <Compile Include="Service\IndianStockMarketProvider.cs" />
     <Compile Include="Service\TejHqCandleProvider.cs" />
     <Compile Include="Service\DownstoxFundamentalsProvider.cs" />
     <Compile Include="Service\GrowwCandleProvider.cs" />
@@ -385,6 +387,7 @@
     <Content Include="Scripts\about.js" />
     <Content Include="Scripts\bar-chart.js" />
     <Content Include="Scripts\stock-index.js" />
+    <Content Include="Scripts\indian-stock-market.js" />
     <Content Include="Scripts\birthday.js" />
     <Content Include="Scripts\birthday-index.js" />
     <Content Include="Scripts\bootstrap.js" />
@@ -504,6 +507,7 @@
     <Content Include="Views\Shared\_GstLayout.cshtml" />
     <Content Include="Views\Default\BarChart.cshtml" />
     <Content Include="Views\Stock\StockIndex.cshtml" />
+    <Content Include="Views\Stock\IndianMarket.cshtml" />
     <Content Include="Views\Birthday\BirthdayIndex.cshtml" />
     <Content Include="Views\Birthday\ShowBirthday.cshtml" />
     <Content Include="Views\Budget\BudgetIndex.cshtml" />
@@ -521,6 +525,7 @@
     <Content Include="Views\Import\ErrorLogs.cshtml" />
     <Content Include="Views\BudgetUpdate\Index.cshtml" />
     <Content Include="Views\BudgetUpdate\AuditCheck.cshtml" />
+    <Content Include="Views\Salary\SalaryGraph.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Areas\GstBill\Views\Shared\" />

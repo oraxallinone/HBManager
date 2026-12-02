@@ -269,4 +269,44 @@ namespace HBManager.Models
         public decimal? CashAmount { get; set; }
         public string Subject { get; set; }
     }
+
+    /// <summary>
+    /// Detail payload aligned with Indian Stock Market API /stock fields.
+    /// </summary>
+    public class IndianStockMarketDetailResponse
+    {
+        public string Id { get; set; }
+        public string Symbol { get; set; }
+        public string Exchange { get; set; }
+        public string Ticker { get; set; }
+        public string CompanyName { get; set; }
+        public string Provider { get; set; }
+        public string Freshness { get; set; }
+        public string SourceMode { get; set; }
+        public string Currency { get; set; }
+        public string DataTimestamp { get; set; }
+        public decimal? LatestPrice { get; set; }
+        public decimal? Change { get; set; }
+        public decimal? ChangePercent { get; set; }
+        public decimal? PreviousClose { get; set; }
+        public decimal? Open { get; set; }
+        public decimal? High { get; set; }
+        public decimal? Low { get; set; }
+        public decimal? Close { get; set; }
+        public decimal? YearHigh { get; set; }
+        public decimal? YearLow { get; set; }
+        public long? Volume { get; set; }
+        public decimal? MarketCap { get; set; }
+        public decimal? PeRatio { get; set; }
+        public decimal? DividendYield { get; set; }
+        public decimal? BookValue { get; set; }
+        public decimal? EarningsPerShare { get; set; }
+        public string Sector { get; set; }
+        public string Industry { get; set; }
+        public string VerifiedLink { get; set; }
+        public string AlternateExchange { get; set; }
+        public string AlternateTicker { get; set; }
+        public string AlternateApiUrl { get; set; }
+        public string Disclaimer { get; set; }
+    }
 }

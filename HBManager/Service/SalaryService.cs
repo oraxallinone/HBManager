@@ -32,6 +32,7 @@ namespace HBManager.Service
                 cmd.Parameters.AddWithValue("@ToDate", (object)model.ToDate ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@OrderRowAll", (object)model.OrderRowAll ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@OrderRowYear", (object)model.OrderRowYear ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@IsQuaterly", model.IsQuaterly);
 
                 conn.Open();
                 var obj = cmd.ExecuteScalar();
@@ -56,6 +57,7 @@ namespace HBManager.Service
                 cmd.Parameters.AddWithValue("@ToDate", (object)model.ToDate ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@OrderRowAll", (object)model.OrderRowAll ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@OrderRowYear", (object)model.OrderRowYear ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@IsQuaterly", model.IsQuaterly);
 
                 conn.Open();
                 var obj = cmd.ExecuteScalar();
@@ -161,6 +163,11 @@ namespace HBManager.Service
                 model.SalaryTillNow = Convert.ToDecimal(r["SalaryTillNow"]);
             }
 
+            if (HasColumn(r, "IsQuaterly") && r["IsQuaterly"] != DBNull.Value)
+            {
+                model.IsQuaterly = Convert.ToBoolean(r["IsQuaterly"]);
+            }
+
             return model;
         }
 
@@ -181,6 +188,39 @@ namespace HBManager.Service
                     while (rdr.Read())
                     {
                         list.Add(Map(rdr)); // existing Map(IDataRecord) in this class
+                    }
+                }
+            }
+            return list;
+        }
+
+        public List<SalaryGraphData> GetSalaryBarGraphService()
+        {
+            var list = new List<SalaryGraphData>();
+            using (var conn = new SqlConnection(_connString))
+            using (var cmd = new SqlCommand("sp_bargraphBySalary", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                conn.Open();
+                using (var rdr = cmd.ExecuteReader())
+                {
+                    while (rdr.Read())
+                    {
+                        var row = new SalaryGraphData
+                        {
+                            SalaryMonth = rdr["SalaryMonth"] == DBNull.Value ? string.Empty : rdr["SalaryMonth"].ToString(),
+                            GrossSalary = rdr["GrossSalary"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(rdr["GrossSalary"]),
+                            TotalExpenses = rdr["TotalExpenses"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(rdr["TotalExpenses"]),
+                            NonSavingExpn = rdr["NonSavingExpn"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(rdr["NonSavingExpn"]),
+                            TotalSavings = rdr["TotalSavings"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(rdr["TotalSavings"])
+                        };
+
+                        if (HasColumn(rdr, "IsQuaterly") && rdr["IsQuaterly"] != DBNull.Value)
+                        {
+                            row.IsQuaterly = Convert.ToBoolean(rdr["IsQuaterly"]);
+                        }
+
+                        list.Add(row);
                     }
                 }
             }

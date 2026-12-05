@@ -132,7 +132,10 @@
                 </ul>
 
                 <ul class="navbar-nav ms-auto">
-                    @if (curController != "RepeatStatus" && !(curController == "Notes" && curAction == "NoteIndex"))
+                    @if (curController != "RepeatStatus"
+                         && curController != "Birthday"
+                         && !(curController == "Budget" && curAction == "BudgetVerification")
+                         && !(curController == "Notes" && curAction == "NoteIndex"))
                     {
                     <li style="margin-top: 9px;">
                         <input type="checkbox" id="checkForAll" style="vertical-align:middle; margin-right:4px;" />
@@ -161,12 +164,16 @@
                     </li>
                     }
 
+                    @if (curController != "Birthday"
+                         && !(curController == "Budget" && curAction == "BudgetVerification"))
+                    {
                     <li class="nav-item">
                         <a class="nav-link" href="#" data-lte-toggle="fullscreen">
                             <i id="lnkMaximize" data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
                             <i id="lnkMinimize" data-lte-icon="minimize" class="bi bi-fullscreen-exit" style="display: none"></i>
                         </a>
                     </li>
+                    }
 
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">

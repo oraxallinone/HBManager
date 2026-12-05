@@ -927,14 +927,589 @@ background: linear-gradient(110deg, #175787, #19468a94 58%, #800fb3bd) !importan
     }
 }
 
-@media (max-width: 767.98px) {
+/* iPad / tablet (portrait ~768–1024, e.g. 820×1180) */
+@media (max-width: 1024px) {
+    .app-content {
+        padding-left: 0.55rem !important;
+        padding-right: 0.55rem !important;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+    }
+
+    .app-content > .container-fluid > .row > .col-md-12 > .card.card-primary.mb-1 > .card-body > .row > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 0.45rem;
+        padding-left: 0.28rem;
+        padding-right: 0.28rem;
+    }
+
     .summary-card {
-        min-height: 124px;
+        min-height: 112px;
+        padding: 12px 14px;
+        border-radius: 16px;
+    }
+
+    .summary-card .summary-value {
+        font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+        margin-top: 8px;
+    }
+
+    .summary-card .summary-title {
+        font-size: 0.64rem;
+    }
+
+    .summary-card:has(#idSpanNVE) table {
+        font-size: 0.6rem;
+    }
+
+    .summary-card:has(#idSpanNVE) td:nth-child(2) {
+        font-size: 0.88rem;
+    }
+
+    /* Stack M IN / M Now — side-by-side too cramped on iPad */
+    .verification-lists-container {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 0.35rem !important;
+    }
+
+    .verification-lists-container > .row {
+        height: auto;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .verification-lists-container > .row > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        height: auto;
+        display: block;
+    }
+
+    .verification-lists-container > .row > [class*="col-"] > .card {
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .verification-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+
+    #tblMin,
+    #tblMnow {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 12px;
+    }
+
+    #tblMin thead,
+    #tblMin tfoot,
+    #tblMnow thead,
+    #tblMnow tfoot,
+    #tblMin tbody tr,
+    #tblMnow tbody tr {
+        width: 100% !important;
+    }
+
+    #tblMin tbody {
+        height: min(42vh, 380px) !important;
+        max-height: 42vh;
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    #tblMin th:nth-child(1),
+    #tblMin td:nth-child(1),
+    #tblMnow th:nth-child(1),
+    #tblMnow td:nth-child(1) { width: 26% !important; }
+
+    #tblMin th:nth-child(2),
+    #tblMin td:nth-child(2),
+    #tblMnow th:nth-child(2),
+    #tblMnow td:nth-child(2) { width: 16% !important; }
+
+    #tblMin th:nth-child(3),
+    #tblMin td:nth-child(3),
+    #tblMnow th:nth-child(3),
+    #tblMnow td:nth-child(3) { width: 36% !important; }
+
+    #tblMin th:nth-child(4),
+    #tblMin td:nth-child(4),
+    #tblMnow th:nth-child(4),
+    #tblMnow td:nth-child(4) {
+        width: 22% !important;
+        min-width: 72px;
+        padding-left: 2px !important;
+        padding-right: 4px !important;
+        text-align: center;
+        white-space: nowrap;
+        overflow: visible;
+    }
+
+    #tblMin td:nth-child(4) .new-edit-btn,
+    #tblMin td:nth-child(4) .new-delete-btn,
+    #tblMnow td:nth-child(4) .new-edit-btn,
+    #tblMnow td:nth-child(4) .new-delete-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px !important;
+        min-width: 30px;
+        max-width: 30px;
+        height: 28px;
+        margin: 0 1px;
+        padding: 0;
+    }
+
+    .card-header {
+        height: auto;
+        min-height: 32px;
+        padding: 6px 10px 6px 14px;
+    }
+
+    .card-header-in small {
+        display: block;
+        margin-left: 0 !important;
+        margin-top: 2px;
+        font-size: 10px !important;
+        line-height: 1.3;
+        opacity: 0.9;
+    }
+
+    #tblMin tfoot .form-control,
+    #tblMnow tfoot .form-control,
+    #addInBtn,
+    #addNowBtn {
+        min-height: 36px;
+        font-size: 12px;
+    }
+}
+
+/* Large phone / small tablet bridge */
+@media (max-width: 767.98px) {
+    .app-content {
+        padding-left: 0.4rem !important;
+        padding-right: 0.4rem !important;
+    }
+
+    .app-content > .container-fluid > .row > .col-md-12 > .card.card-primary.mb-1 > .card-body > .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.4rem;
+    }
+
+    .summary-card {
+        min-height: 118px;
         padding: 12px 14px;
     }
 
     .summary-card .summary-value {
         font-size: clamp(1.15rem, 5vw, 1.45rem);
+    }
+
+    .summary-card:has(#ddlYear) .form-control {
+        min-height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .summary-card:has(#cardRem_remain) .summary-header {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .verification-lists-container {
+        height: auto;
+        overflow: visible;
+    }
+
+    .verification-lists-container .card,
+    .verification-lists-container .card-body {
+        overflow: visible;
+    }
+
+    #tblMin tbody {
+        height: min(48vh, 420px) !important;
+        max-height: 48vh;
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    #tblMin,
+    #tblMnow {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    #tblMin thead,
+    #tblMin tfoot,
+    #tblMnow thead,
+    #tblMnow tfoot,
+    #tblMin tbody tr,
+    #tblMnow tbody tr {
+        width: 100% !important;
+    }
+
+    #tblMin th:nth-child(1),
+    #tblMin td:nth-child(1),
+    #tblMnow th:nth-child(1),
+    #tblMnow td:nth-child(1) { width: 24% !important; }
+
+    #tblMin th:nth-child(2),
+    #tblMin td:nth-child(2),
+    #tblMnow th:nth-child(2),
+    #tblMnow td:nth-child(2) { width: 15% !important; }
+
+    #tblMin th:nth-child(3),
+    #tblMin td:nth-child(3),
+    #tblMnow th:nth-child(3),
+    #tblMnow td:nth-child(3) {
+        width: 36% !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #tblMin th:nth-child(4),
+    #tblMin td:nth-child(4),
+    #tblMnow th:nth-child(4),
+    #tblMnow td:nth-child(4) {
+        width: 25% !important;
+        min-width: 70px;
+        padding-left: 2px !important;
+        padding-right: 6px !important;
+        text-align: center;
+        white-space: nowrap;
+        overflow: visible !important;
+    }
+
+    .new-edit-btn,
+    .new-delete-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 30px !important;
+        min-width: 30px !important;
+        max-width: 30px;
+        height: 28px;
+        margin: 0 1px;
+        padding: 0 !important;
+    }
+}
+
+/* Mi / Motorola phone (~360–480 × tall) */
+@media (max-width: 480px) {
+    .app-content {
+        padding-left: 0.28rem !important;
+        padding-right: 0.28rem !important;
+        padding-top: 0.35rem !important;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.15rem;
+        padding-right: 0.15rem;
+    }
+
+    .app-content > .container-fluid > .row > .col-md-12 > .card.card-primary.mb-1 {
+        margin-bottom: 0.35rem !important;
+    }
+
+    .app-content > .container-fluid > .row > .col-md-12 > .card.card-primary.mb-1 > .card-body > .row {
+        --bs-gutter-x: 0;
+    }
+
+    .app-content > .container-fluid > .row > .col-md-12 > .card.card-primary.mb-1 > .card-body > .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.35rem;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .summary-card {
+        min-height: 108px;
+        padding: 12px 12px 12px 14px;
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(17, 35, 57, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .summary-card .summary-header {
+        gap: 6px 8px;
+    }
+
+    .summary-card .summary-title {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+    }
+
+    .summary-card .summary-header > span[style*="font-family"] {
+        flex: 1 1 100%;
+        font-size: 0.58rem !important;
+    }
+
+    .summary-card .summary-value {
+        font-size: clamp(1.2rem, 6.2vw, 1.5rem);
+        margin-top: 8px;
+    }
+
+    .summary-card:has(#ddlYear) {
+        min-height: 0;
+        padding: 10px;
+    }
+
+    .summary-card:has(#ddlYear) .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.35rem;
+    }
+
+    .summary-card:has(#ddlYear) .col-md-6:last-child {
+        margin-bottom: 0;
+    }
+
+    .summary-card:has(#ddlYear) .form-control {
+        min-height: 42px;
+        font-size: 0.92rem;
+        border-radius: 10px;
+    }
+
+    .summary-card:has(#idSpanNVE) {
+        min-height: 0;
+        padding: 10px 12px;
+    }
+
+    .summary-card:has(#idSpanNVE) .summary-header {
+        display: block;
+    }
+
+    .summary-card:has(#idSpanNVE) table {
+        font-size: 0.58rem;
+    }
+
+    .summary-card:has(#idSpanNVE) td {
+        padding: 4px 2px;
+    }
+
+    .summary-card:has(#idSpanNVE) td:first-child {
+        width: 18% !important;
+    }
+
+    .summary-card:has(#idSpanNVE) td:nth-child(2) {
+        width: 16% !important;
+        font-size: 0.85rem;
+    }
+
+    .summary-card:has(#idSpanNVE) td:last-child {
+        width: 66% !important;
+        font-size: 0.55rem;
+        line-height: 1.25;
+    }
+
+    .summary-card:has(#cardRem_remain) .summary-header {
+        flex-wrap: wrap;
+    }
+
+    .summary-card #cardRem_salary,
+    .summary-card #cardRem_speand {
+        font-size: 0.6rem;
+        padding: 3px 5px !important;
+    }
+
+    .summary-card.bg-success-cstm #totalCompareIn,
+    .summary-card.bg-success-cstm #totalCompare {
+        font-size: 0.72rem !important;
+        word-break: break-word;
+    }
+
+    .verification-lists-container {
+        height: auto !important;
+        overflow: visible;
+        padding: 0.25rem !important;
+    }
+
+    .verification-lists-container > .row {
+        gap: 0.65rem;
+    }
+
+    .card-header {
+        height: auto;
+        min-height: 36px;
+        padding: 8px 10px 8px 12px;
+    }
+
+    .card-header-in .card-title,
+    .card-header-now .card-title {
+        font-size: 13px;
+    }
+
+    .card-header-in small {
+        display: none;
+    }
+
+    .verification-lists-container .card,
+    .verification-lists-container .card-body,
+    .verification-lists-container .table-responsive {
+        overflow: visible !important;
+    }
+
+    .verification-table-wrapper {
+        overflow-x: visible !important;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #tblMin,
+    #tblMnow {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 11px;
+        table-layout: fixed !important;
+    }
+
+    #tblMin th,
+    #tblMnow th,
+    #tblMin .form-control,
+    #tblMnow .form-control,
+    #tblMin .btn,
+    #tblMnow .btn {
+        font-size: 11px;
+    }
+
+    #tblMin thead,
+    #tblMin tfoot,
+    #tblMnow thead,
+    #tblMnow tfoot,
+    #tblMin tbody tr,
+    #tblMnow tbody tr {
+        width: 100% !important;
+    }
+
+    /* Keep Edit/Delete fully on-screen (moto/mi) */
+    #tblMin th:nth-child(1),
+    #tblMin td:nth-child(1),
+    #tblMnow th:nth-child(1),
+    #tblMnow td:nth-child(1) { width: 27% !important; }
+
+    #tblMin th:nth-child(2),
+    #tblMin td:nth-child(2),
+    #tblMnow th:nth-child(2),
+    #tblMnow td:nth-child(2) { width: 15% !important; }
+
+    #tblMin th:nth-child(3),
+    #tblMin td:nth-child(3),
+    #tblMnow th:nth-child(3),
+    #tblMnow td:nth-child(3) {
+        width: 30% !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #tblMin th:nth-child(4),
+    #tblMin td:nth-child(4),
+    #tblMnow th:nth-child(4),
+    #tblMnow td:nth-child(4) {
+        width: 28% !important;
+        min-width: 68px;
+        padding: 4px 4px 4px 2px !important;
+        text-align: center;
+        white-space: nowrap;
+        overflow: visible !important;
+        vertical-align: middle;
+    }
+
+    #tblMin tbody {
+        height: min(46vh, 360px) !important;
+        max-height: 46vh;
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    #tblMin tfoot td,
+    #tblMnow tfoot td {
+        padding: 6px 3px;
+        vertical-align: middle;
+    }
+
+    #tblMin tfoot .form-control,
+    #tblMnow tfoot .form-control {
+        min-height: 38px;
+        font-size: 11px;
+        border-radius: 8px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    #addInBtn,
+    #addNowBtn {
+        min-height: 38px;
+        width: 100%;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 8px;
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .new-edit-btn,
+    .new-delete-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        height: 28px !important;
+        min-height: 28px;
+        margin: 0 1px !important;
+        padding: 0 !important;
+        vertical-align: middle;
+    }
+
+    .new-edit-btn i,
+    .new-delete-btn i {
+        font-size: 11px;
+        line-height: 1;
+    }
+
+    .verification-edit-modal .modal-dialog {
+        margin: 0.6rem;
+        max-width: calc(100% - 1.2rem);
+    }
+
+    /* Date full width; hour : minute am/pm on one line */
+    .modal-date-editor {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) 12px minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 6px;
+    }
+
+    .modal-date-editor input[type="date"] {
+        grid-column: 1 / -1;
+    }
+
+    .modal-date-editor > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        color: #7c6fb0;
+        font-weight: 800;
+    }
+
+    .modal-date-editor select.form-control {
+        min-width: 0;
+        padding-left: 4px;
+        padding-right: 4px;
+        text-align: center;
     }
 }
 

@@ -2,9 +2,11 @@
 <html>
     <head>
         <title>@Page.Title</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="application-error-endpoint" content="@Url.Action("Report", "ClientError")" />
         <script src="~/Scripts/application-error-logger.js"></script>
-        <link rel="stylesheet" href="~/Content/login.css?v=20260901" />
+        <link rel="stylesheet" href="~/Content/login.css?v=20260305-match" />
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="~/Scripts/login.js"></script>
         @RenderSection("head", required: false)

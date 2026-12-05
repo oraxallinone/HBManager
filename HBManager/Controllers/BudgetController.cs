@@ -248,5 +248,12 @@ namespace HBManager.Controllers
             var rowIffected = _svc.UpdateBudgetVerificationById(model);
             return Json(rowIffected);
         }
+
+        [HttpPost]
+        public JsonResult UpdateBudgetVerificationByIds(List<int> budgetIds, bool isVerified)
+        {
+            var rowIffected = _svc.UpdateBudgetVerificationByIds(budgetIds, isVerified);
+            return Json(rowIffected);
+        }
     }
 }

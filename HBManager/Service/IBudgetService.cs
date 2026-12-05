@@ -30,5 +30,6 @@ namespace HBManager.Service
         int DeleteBudgetVerificationNow(int idNow);
         bool UpdateText(int id, string details);
         int UpdateBudgetVerificationById(Budget model);
+        int UpdateBudgetVerificationByIds(List<int> budgetIds, bool isVerified);
     }
 }

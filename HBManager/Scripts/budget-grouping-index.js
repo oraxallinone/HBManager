@@ -379,6 +379,55 @@ $(document).ready(function () {
         }
     });
 
+    function syncBudgetGroupSelectionUI() {
+        if (selectedBudgetIds.length > 0) {
+            hideSaveButton();
+            $("#btnsingleSearch").hide();
+            $("#btnUpdateBudgetGroupSingle").hide();
+            $("#btnUpdateBudgetGroup").show();
+
+            $("#divdllOnRender").hide();
+            $("#divDDLSingle").hide();
+            $("#divDDLMulti").show();
+        }
+        else {
+            showSaveButton();
+            $('#btnsingleSearch').show();
+            $('#btnUpdateBudgetGroupSingle').hide();
+            $('#btnUpdateBudgetGroup').hide();
+            $('#divdllOnRender').show();
+            $('#divDDLSingle').hide();
+            $('#divDDLMulti').hide();
+            $("#chkUpdateVedify").prop('checked', false);
+        }
+    }
+
+    function syncSelectAllVedifyCheckbox() {
+        var total = $(".budget-checkbox").length;
+        var checked = $(".budget-checkbox:checked").length;
+        $("#chkUpdateVedify").prop('checked', total > 0 && total === checked);
+    }
+
+    $(document).on('change', '#chkUpdateVedify', function () {
+        var isChecked = $(this).is(':checked');
+        selectedBudgetIds = [];
+
+        if (isChecked) {
+            $(".budget-checkbox").each(function () {
+                $(this).prop('checked', true);
+                var id = parseInt($(this).attr('data-id'), 10);
+                if (!isNaN(id) && $.inArray(id, selectedBudgetIds) === -1) {
+                    selectedBudgetIds.push(id);
+                }
+            });
+        } else {
+            $(".budget-checkbox").prop('checked', false);
+        }
+
+        syncBudgetGroupSelectionUI();
+        console.log("Selected Budget IDs:", selectedBudgetIds);
+    });
+
     $(document).on('click', '.budget-checkbox', function () {
         // Show the update button when any checkbox is clicked
         //$("#btnUpdateBudgetGroup").show();
@@ -398,26 +447,8 @@ $(document).ready(function () {
             });
         }
 
-        // Show/hide update button based on selection
-        if (selectedBudgetIds.length > 0) {
-            hideSaveButton();
-            $("#btnsingleSearch").hide();
-            $("#btnUpdateBudgetGroupSingle").hide();
-            $("#btnUpdateBudgetGroup").show();
-
-            $("#divdllOnRender").hide();
-            $("#divDDLSingle").hide();
-            $("#divDDLMulti").show();
-        }
-        else {
-            showSaveButton();
-            $('#btnsingleSearch').show();
-            $('#btnUpdateBudgetGroupSingle').hide();
-            $('#btnUpdateBudgetGroup').hide();
-            $('#divdllOnRender').show();
-            $('#divDDLSingle').hide();
-            $('#divDDLMulti').hide();
-        }
+        syncSelectAllVedifyCheckbox();
+        syncBudgetGroupSelectionUI();
         console.log("Selected Budget IDs:", selectedBudgetIds);
     });
 
@@ -923,6 +954,43 @@ $(document).ready(function () {
         UpdateBudgetGroups();
     });
 
+    $("#btnUpdateVedify").click(function () {
+        if (selectedBudgetIds.length === 0) {
+            alert("Please select at least one budget record");
+            return;
+        }
+
+        var idsToVerify = selectedBudgetIds.slice();
+
+        $.ajax({
+            url: "/Budget/UpdateBudgetVerificationByIds",
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({ budgetIds: idsToVerify, isVerified: true }),
+            dataType: "json",
+            success: function (rowIffected) {
+                if (rowIffected > 0) {
+                    $.each(idsToVerify, function (_, id) {
+                        $("#" + id).find(".not-validated-row, .validated-row")
+                            .replaceWith("<i class='fa-solid fa-lock validated-row'></i>");
+                    });
+
+                    showMessage(rowIffected);
+                    selectedBudgetIds = [];
+                    $(".budget-checkbox").prop('checked', false);
+                    $("#chkUpdateVedify").prop('checked', false);
+                    syncBudgetGroupSelectionUI();
+                    showSaveButton();
+                } else {
+                    showMessageError();
+                }
+            },
+            error: function () {
+                showMessageError();
+            }
+        });
+    });
+
 
 
     // Double-click to toggle IsVerified
@@ -1039,6 +1107,7 @@ $(document).ready(function () {
                     // Clear selections
                     selectedBudgetIds = [];
                     $(".budget-checkbox").prop('checked', false);
+                    $("#chkUpdateVedify").prop('checked', false);
                     showBudgetSearchControls();
                     showSaveButton();
 

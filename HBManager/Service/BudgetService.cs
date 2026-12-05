@@ -697,5 +697,24 @@ WHERE YearIn = @Year
                 return obj != null ? Convert.ToInt32(obj) : 0;
             }
         }
+
+        public int UpdateBudgetVerificationByIds(List<int> budgetIds, bool isVerified)
+        {
+            if (budgetIds == null || budgetIds.Count == 0)
+            {
+                return 0;
+            }
+
+            var total = 0;
+            foreach (var id in budgetIds)
+            {
+                total += UpdateBudgetVerificationById(new Budget
+                {
+                    Id = id,
+                    IsVerified = isVerified
+                });
+            }
+            return total;
+        }
     }
 }

@@ -202,3 +202,109 @@
 .mobile-table .details {
     text-align: left !important;
 }
+
+/* ==================================================================
+   Responsive only ? laptop (?1025) unchanged
+   Targets: iPad ~820, Mi ~424, Motorola ~432
+   ================================================================== */
+
+/* iPad / tablet (?1024) ? keep usable touch targets */
+@media (max-width: 1024px) {
+    .app-content {
+        padding: 0.4rem 0.35rem;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        max-width: 100%;
+    }
+
+    .form-control {
+        min-height: 38px;
+    }
+
+    #btnSaveBudget {
+        min-height: 38px;
+        width: 100%;
+    }
+
+    .div-responsive-mobile {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: 65vh;
+    }
+
+    .custom-tbl-mobile,
+    .mobile-table {
+        font-size: 13px;
+    }
+}
+
+/* Mi / Motorola (~360?480) ? tighten spacing */
+@media (max-width: 480px) {
+    .app-content {
+        padding: 0.15rem 0.08rem;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.05rem;
+        padding-right: 0.05rem;
+    }
+
+    .row.g-2 {
+        --bs-gutter-x: 0.35rem;
+        --bs-gutter-y: 0.35rem;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .row.g-2 > [class^='col-'] {
+        margin-bottom: 0.25rem;
+    }
+
+    .form-control,
+    .form-control-sm {
+        min-height: 42px;
+        font-size: 0.95rem;
+        border-radius: 8px;
+    }
+
+    #btnSaveBudget {
+        width: 100%;
+        min-height: 42px;
+        font-size: 0.95rem;
+        border-radius: 8px;
+        padding: 6px 0;
+    }
+
+    .div-responsive-mobile {
+        max-height: 58vh;
+        border-radius: 6px;
+        margin-bottom: 0.65rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .custom-tbl-mobile th,
+    .custom-tbl-mobile td,
+    .mobile-table thead th,
+    .mobile-table tbody td {
+        font-size: 11px;
+        padding: 5px 3px;
+    }
+
+    .mobile-table .btn,
+    .btn-edit,
+    .btn-delete {
+        font-size: 10px;
+        padding: 3px 6px;
+        min-height: 28px;
+    }
+
+    #tempMessage {
+        font-size: 0.95em;
+        padding: 10px 16px;
+        max-width: calc(100% - 24px);
+    }
+}
+

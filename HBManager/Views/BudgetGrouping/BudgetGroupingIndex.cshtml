@@ -4,16 +4,17 @@
     Layout = "~/Views/Shared/_WebLayout.cshtml";
 }
 
-<link href="~/Content/budget-grouping-index.css?v=20261203-vedify" rel="stylesheet" />
+<link href="~/Content/budget-grouping-index.css?v=20261205-filter-grid2" rel="stylesheet" />
 
-<div class="app-content">
+<div class="app-content budget-grouping-page">
     <div class="container-fluid">
         <div class="row g-4">
 
             <div class="col-md-12">
                 <div class="card card-primary card-outline mb-4">
                     <div class="card-body">
-                        <div class="row">
+                        <div id="budgetGroupingEntryHost" class="budget-grouping-entry-host">
+                        <div class="row budget-grouping-entry-row">
                             <div class="col-md-1">
                                 <div class="floating-label-group">
                                     <select class="form-control form-control-sm" id="ddlYear">
@@ -68,11 +69,13 @@
                                 <button id="btnSaveBudget" class="btn btn-sm btn-info wd-btn" style="width:100%" type="button">Save</button>
                                 <input id="hidenBudgetID" type="hidden" />
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-2 budget-grouping-entry-spacer">
                             </div>
 
                         </div>
+                        </div>
                         <div class="budget-grouping-grid-block">
+                        <div id="budgetGroupingFilterHost" class="budget-grouping-filter-host">
                         <div class="row budget-grouping-filter-bar g-0">
                             <div class="col-md-8">
                                 <div id="divdllOnRender">
@@ -124,6 +127,7 @@
 
                                 <span id="spanTotal">0</span> || <span id="spanTotalSave">0</span> || <span id="spanTotalSpend">0</span>
                             </div>
+                        </div>
                         </div>
 
                         <div class="div-responsive">
@@ -232,5 +236,35 @@
     </div>
 </div>
 
+<button type="button" id="btnBudgetGroupingMobileTools" class="budget-grouping-mobile-tools-btn" aria-label="Open entry and filters">
+    <i class="bi bi-sliders" aria-hidden="true"></i>
+    <span>Entry &amp; Filters</span>
+</button>
+
+<div class="modal fade budget-grouping-mobile-tools-modal" id="budgetGroupingMobileToolsModal" tabindex="-1" aria-labelledby="budgetGroupingMobileToolsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="budgetGroupingMobileToolsTitle">Entry &amp; Filters</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="budgetGroupingMobileToolsBody">
+                <div class="budget-grouping-mobile-section" data-section="entry">
+                    <div class="budget-grouping-mobile-section-title">Add / edit entry</div>
+                    <div id="budgetGroupingEntrySlot" class="budget-grouping-mobile-slot"></div>
+                </div>
+                <div class="budget-grouping-mobile-section" data-section="filter-bar">
+                    <div class="budget-grouping-mobile-section-title">Filters</div>
+                    <div id="budgetGroupingHeaderFiltersSlot" class="budget-grouping-mobile-slot budget-grouping-mobile-slot-header-filters"></div>
+                    <div id="budgetGroupingFilterSlot" class="budget-grouping-mobile-slot"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="~/Scripts/year-month-filter.js?v=20260827"></script>
-<script src="~/Scripts/budget-grouping-index.js?v=20261203-vedify2"></script>
+<script src="~/Scripts/budget-grouping-index.js?v=20261205-filter-rows2"></script>

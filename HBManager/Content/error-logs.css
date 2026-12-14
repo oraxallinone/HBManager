@@ -112,3 +112,98 @@
     background: rgba(255, 183, 3, 0.08);
     color: #ffe59a;
 }
+
+/* iPad / tablet */
+@media (max-width: 1024px) {
+    .log-container {
+        padding: 16px 14px;
+        min-height: calc(100vh - 64px);
+    }
+
+    .log-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+    }
+
+    .log-title-area h2 {
+        font-size: 1.3rem;
+    }
+
+    .log-action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .log-action-buttons .btn {
+        margin-left: 0;
+        min-height: 40px;
+        padding: 8px 14px;
+    }
+
+    .log-terminal {
+        padding: 16px;
+        max-height: calc(100vh - 200px);
+        font-size: 0.8rem;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Mi / Motorola phones */
+@media (max-width: 480px) {
+    .log-container {
+        padding: 10px 8px;
+        min-height: calc(100dvh - 56px);
+    }
+
+    .log-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .log-title-area h2 {
+        font-size: 1.15rem;
+    }
+
+    .log-title-area .subtitle {
+        font-size: 0.8rem;
+    }
+
+    .log-action-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .log-action-buttons .btn {
+        width: 100%;
+        margin-left: 0;
+        min-height: 44px;
+        font-size: 0.95rem;
+    }
+
+    .log-viewer-wrapper {
+        border-radius: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .log-terminal {
+        padding: 12px 10px;
+        max-height: calc(100dvh - 220px);
+        font-size: 0.75rem;
+        line-height: 1.45;
+    }
+
+    .log-terminal .log-error-row,
+    .log-terminal .log-message-row {
+        padding: 8px;
+        margin: 6px 0;
+    }
+}

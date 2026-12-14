@@ -25,7 +25,7 @@
 
 
 
-    <link rel="stylesheet" href="~/Content/web-layout.css" />
+    <link rel="stylesheet" href="~/Content/web-layout.css?v=20261205-rwd" />
 </head>
 <body class="layout-fixed sidebar-expand-lg sidebar-mini sidebar-collapse bg-body-tertiary">
     @{
@@ -44,6 +44,7 @@
         var dashBudgetVerificationActive = (curController == "Budget" && curAction == "BudgetVerification") ? "active" : "";
         //var dashBudgetMobileActive = (curController == "Budget" && curAction == "BudgeMobileIndex") ? "active" : "";
         var dashBudgetGroupingActive = (curController == "BudgetGrouping" && curAction == "BudgetGroupingIndex") ? "active" : "";
+        var isBudgetGroupingIndex = curController == "BudgetGrouping" && curAction == "BudgetGroupingIndex";
         var dashBudgetIndexActive = (curController == "Budget" && curAction == "BudgetIndex") ? "active" : "";
         var dashImportByQueryActive = (curController == "Import" && curAction == "ImportInitiate") ? "active" : "";
         var dashImportErrorLogsActive = (curController == "Import" && curAction == "ErrorLogs") ? "active" : "";
@@ -137,10 +138,14 @@
                          && !(curController == "Budget" && curAction == "BudgetVerification")
                          && !(curController == "Notes" && curAction == "NoteIndex"))
                     {
-                    <li style="margin-top: 9px;">
+                    <li style="margin-top: 9px;"
+                        @if (isBudgetGroupingIndex)
+                        {
+                            @:id="budgetGroupingHeaderFilters" class="budget-grouping-header-filters"
+                        }>
                         <input type="checkbox" id="checkForAll" style="vertical-align:middle; margin-right:4px;" />
                         <label for="checkForAll" style="margin-right:10px; font-weight:normal; vertical-align:middle;">All</label>
-                        @if (curController == "BudgetGrouping" && curAction == "BudgetGroupingIndex")
+                        @if (isBudgetGroupingIndex)
                         {
                             <button type="button" id="budgetGroupingHelpIcon" class="btn btn-link p-0" title="Open grouping help" aria-label="Open grouping help" style="vertical-align:middle; margin-right:10px;">
                                 <i class="bi bi-info-circle" aria-hidden="true"></i>
@@ -166,6 +171,7 @@
 
                     @if (curController != "Birthday"
                          && curController != "RepeatStatus"
+                         && !isBudgetGroupingIndex
                          && !(curController == "Budget" && curAction == "BudgetVerification"))
                     {
                     <li class="nav-item">

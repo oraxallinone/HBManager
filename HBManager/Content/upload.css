@@ -250,3 +250,96 @@
         font-size: 0.85rem;
     }
 }
+
+/* Tablet / iPad — upload controls stack, table scroll */
+@media (max-width: 1024px) {
+    .file-upload-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    #filesTable {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #filesTable thead,
+    #filesTable tbody tr {
+        grid-template-columns: 2fr 1fr 1fr 2fr;
+        min-width: 560px;
+    }
+
+    #filesTable thead th,
+    #filesTable tbody td {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+
+    #excelPreview {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #excelPreview table {
+        min-width: 640px;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .file-upload-container {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .card-body {
+        padding: 10px 8px;
+    }
+
+    #fileInput,
+    #btnUpload {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    #filesTable thead,
+    #filesTable tbody tr {
+        grid-template-columns: 1fr;
+        min-width: 0;
+    }
+
+    #filesTable thead th,
+    #filesTable tbody td {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .btn-view,
+    .btn-delete,
+    #filesTable .btn-secondary {
+        display: inline-block;
+        margin: 2px 0;
+        width: auto;
+    }
+
+    #excelPreview table {
+        min-width: 480px;
+        font-size: 0.6rem;
+    }
+
+    #excelPreview table th,
+    #excelPreview table td {
+        padding: 6px 6px;
+    }
+
+    #excelModal .modal-header,
+    #excelModal .modal-body {
+        padding: 10px 12px;
+    }
+}

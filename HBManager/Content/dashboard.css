@@ -316,6 +316,62 @@ Specificity: (0,1,0)
     }
 }
 
+/* Mi / Motorola phones */
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-card {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .dashboard-card .card-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+    }
+
+    .dashboard-card .card-value,
+    .dashboard-card .card-percentage {
+        font-size: 16px;
+    }
+
+    .dashboard-card .card-label {
+        font-size: 10px;
+        margin-bottom: 4px;
+    }
+
+    .div-responsive-dash {
+        max-height: 280px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-dashboard {
+        min-width: 640px;
+        font-size: 11px;
+        table-layout: auto;
+    }
+
+    .table-dashboard thead th,
+    .table-dashboard tbody td {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .progress-bar-container {
+        height: 20px;
+        min-width: 72px;
+    }
+}
+
 /* Utility Classes */
 .text-center {
     text-align: center;

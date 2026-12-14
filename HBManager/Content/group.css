@@ -445,3 +445,167 @@ body:has(#gridTableGroup) #gridTableGroup tbody tr.row-g3 td {
 body:has(#gridTableGroup) #gridTableGroup tbody tr.row-g4 td {
     background: rgba(246, 235, 210, .84) !important;
 }
+
+/* ==================================================================
+   Responsive only — laptop (≥1025) unchanged
+   Targets: iPad ~820, Mi ~424, Motorola ~432
+   ================================================================== */
+
+/* iPad / tablet (≤1024) */
+@media (max-width: 1024px) {
+    body:has(#gridTableGroup) .app-content {
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+    }
+
+    body:has(#gridTableGroup) .app-content > .container-fluid {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        max-width: 100%;
+    }
+
+    body:has(#gridTableGroup) .card.card-outline {
+        margin-bottom: 0.75rem !important;
+    }
+
+    body:has(#gridTableGroup) .card-body {
+        padding: 0.75rem 0.65rem;
+    }
+
+    /* Form fields: 2-column on tablet */
+    body:has(#gridTableGroup) .card-body > .row {
+        --bs-gutter-x: 0.55rem;
+        --bs-gutter-y: 0.55rem;
+    }
+
+    body:has(#gridTableGroup) .card-body > .row > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 0.35rem;
+    }
+
+    body:has(#gridTableGroup) .card-body > .row > [class*="col-"][style*="text-align:right"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        text-align: left !important;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    body:has(#gridTableGroup) .floating-label-group .form-control {
+        min-height: 38px;
+    }
+
+    body:has(#gridTableGroup) .wd-btn {
+        min-height: 38px;
+        width: auto;
+        min-width: 75px;
+    }
+
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        max-height: 62vh;
+    }
+
+    #gridTableGroup {
+        min-width: 720px;
+        width: 100%;
+    }
+
+    .custom-tbl {
+        font-size: 12px;
+    }
+
+    .dataTables_wrapper {
+        padding: 12px 6px 8px;
+    }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        float: none;
+        display: flex;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    body:has(#gridTableGroup) .app-content {
+        padding-left: 0.2rem;
+        padding-right: 0.2rem;
+        padding-top: 0.25rem;
+    }
+
+    body:has(#gridTableGroup) .app-content > .container-fluid {
+        padding-left: 0.1rem;
+        padding-right: 0.1rem;
+    }
+
+    body:has(#gridTableGroup) .card.card-outline {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+    }
+
+    body:has(#gridTableGroup) .card-body {
+        padding: 0.45rem 0.3rem;
+    }
+
+    body:has(#gridTableGroup) .card-body > .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    body:has(#gridTableGroup) .floating-label-group .form-control {
+        min-height: 44px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    body:has(#gridTableGroup) .wd-btn {
+        flex: 1 1 auto;
+        width: auto;
+        min-height: 44px;
+        border-radius: 8px;
+    }
+
+    body:has(#gridTableGroup) .card-body > .row > [class*="col-"][style*="text-align:right"] {
+        display: flex;
+        gap: 6px;
+    }
+
+    .table-responsive {
+        max-height: 58vh;
+        overflow-x: auto !important;
+    }
+
+    #gridTableGroup {
+        min-width: 640px;
+        font-size: 11px;
+    }
+
+    .custom-tbl {
+        font-size: 11px;
+        border-radius: 10px;
+    }
+
+    .dataTables_wrapper > .dataTables_info,
+    .dataTables_wrapper > .dataTables_paginate {
+        float: none;
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding-top: 8px;
+    }
+}
+

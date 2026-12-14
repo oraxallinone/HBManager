@@ -151,3 +151,111 @@
         font-size: 12px;
     }
 }
+
+/* iPad / tablet */
+@media (max-width: 1024px) {
+    .page-title {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    #chartContainerTrend {
+        padding: 8px;
+    }
+
+    .chart-heading {
+        font-size: 15px;
+    }
+
+    .chart-toggles {
+        gap: 8px 14px;
+        justify-content: flex-start;
+    }
+
+    .chart-toggle {
+        min-height: 36px;
+        font-size: 12px;
+    }
+
+    .chart-toggle input {
+        width: 16px;
+        height: 16px;
+    }
+
+    .div-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: 380px;
+    }
+
+    .table-chart-stats {
+        min-width: 720px;
+    }
+
+    .table-chart-stats thead th,
+    .table-chart-stats tbody td {
+        padding: 10px 8px;
+    }
+
+    .form-label {
+        margin-bottom: 4px;
+    }
+}
+
+/* Mi / Motorola phones */
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    #chartContainerTrend {
+        height: 240px !important;
+        padding: 6px;
+        border-radius: 6px;
+    }
+
+    #trendChartCard.trend-chart-maximized #chartContainerTrend {
+        height: calc(100dvh - 120px) !important;
+    }
+
+    .chart-heading {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .chart-toggles {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .chart-toggle {
+        min-height: 40px;
+        padding: 4px 0;
+        font-size: 13px;
+    }
+
+    .chart-toggle input {
+        width: 18px;
+        height: 18px;
+    }
+
+    .div-responsive {
+        max-height: 280px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-chart-stats {
+        min-width: 560px;
+        font-size: 11px;
+    }
+
+    .table-chart-stats thead th,
+    .table-chart-stats tbody td {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+}

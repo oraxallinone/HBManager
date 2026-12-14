@@ -317,3 +317,165 @@ body.salary-graph-has-maximized {
     background: #E8F0FE;
     border-radius: 8px;
 }
+
+/* ==================================================================
+   Responsive only — laptop (≥1025) unchanged
+   Targets: iPad ~820, Mi ~424, Motorola ~432
+   ================================================================== */
+
+/* iPad / tablet (≤1024) */
+@media (max-width: 1024px) {
+    .salary-graph-page .app-content,
+    .salary-graph-page {
+        max-width: 100%;
+    }
+
+    .salary-graph-page > .container-fluid {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+        max-width: 100%;
+    }
+
+    .salary-graph-page .card.card-primary {
+        border-radius: 12px;
+    }
+
+    .salary-graph-page .card-header {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 8px;
+    }
+
+    .salary-graph-page .card-title {
+        font-size: 1.05rem;
+    }
+
+    .salary-graph-legend {
+        font-size: 11px;
+        padding: 6px 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .salary-graph-scroll {
+        max-height: 72vh;
+        padding: 14px 12px 20px;
+        overflow-x: hidden;
+    }
+
+    .salary-graph-panel {
+        padding: 14px 12px 10px 16px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    .salary-graph-heading {
+        font-size: 12px;
+        letter-spacing: 0.05em;
+    }
+
+    .salary-graph-chart-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .salary-graph-chart {
+        width: 100% !important;
+        max-width: 100%;
+        min-height: 360px;
+    }
+
+    .salary-graph-panel.is-maximized {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        border-radius: 12px;
+    }
+
+    .salary-graph-panel.is-maximized .salary-graph-chart {
+        min-height: calc(100vh - 120px);
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .salary-graph-page > .container-fluid {
+        padding-left: 0.15rem;
+        padding-right: 0.15rem;
+    }
+
+    .salary-graph-page .card.card-primary {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .salary-graph-page .card-header {
+        padding: 8px 10px;
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .salary-graph-page .card-title {
+        font-size: 1rem;
+    }
+
+    .salary-graph-legend {
+        width: 100%;
+        justify-content: flex-start;
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    .salary-graph-scroll {
+        max-height: 70vh;
+        padding: 10px 8px 16px;
+    }
+
+    .salary-graph-panel {
+        padding: 12px 8px 8px 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+    }
+
+    .salary-graph-panel-header {
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .salary-graph-heading {
+        font-size: 11px;
+    }
+
+    .salary-graph-btn {
+        width: 34px;
+        height: 32px;
+    }
+
+    .salary-graph-chart-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .salary-graph-chart {
+        width: 100% !important;
+        min-height: 280px;
+    }
+
+    .salary-graph-panel.is-maximized {
+        top: 4px;
+        left: 4px;
+        right: 4px;
+        bottom: 4px;
+        border-radius: 8px;
+    }
+
+    .salary-graph-panel.is-maximized .salary-graph-chart {
+        min-height: calc(100vh - 100px);
+    }
+}
+

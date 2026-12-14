@@ -187,3 +187,129 @@
         width: min(500px, 100%);
     }
 }
+
+/* Tablet / iPad — filter row wraps, calendars stack, padding */
+@media (max-width: 1024px) {
+    .calendar-page {
+        padding: 14px 10px;
+        min-height: calc(100vh - 64px);
+    }
+
+    .calendar-page .card-header {
+        padding: 12px 14px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .calendar-page .card-header table {
+        min-width: 720px;
+    }
+
+    .calendar-page .card-body {
+        height: auto;
+        min-height: 52vh;
+        padding: 12px 10px;
+    }
+
+    .calendar-wrapper {
+        gap: 16px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .calendar-container {
+        width: min(480px, 100%);
+    }
+
+    .calendar {
+        gap: 6px;
+    }
+
+    .day {
+        height: 42px;
+        padding: 4px;
+    }
+
+    .wd-std {
+        width: 130px;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .calendar-page {
+        padding: 8px 4px;
+        min-height: calc(100dvh - 56px);
+    }
+
+    .calendar-page .card.card-outline {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .calendar-page .card-header {
+        padding: 8px 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .calendar-page .card-header table {
+        min-width: 640px;
+    }
+
+    .calendar-page .card-header td {
+        padding: 2px;
+    }
+
+    .calendar-page .card-body {
+        height: auto;
+        min-height: 0;
+        padding: 8px 4px;
+    }
+
+    .calendar-toolbar {
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .calendar-wrapper {
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .calendar-container {
+        width: 100%;
+    }
+
+    .calendar-header {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .calendar {
+        gap: 4px;
+    }
+
+    .day {
+        height: 38px;
+        padding: 3px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+
+    .day-head {
+        height: 22px;
+        font-size: 11px;
+        padding: 2px 0 0;
+    }
+
+    .spending {
+        font-size: 10px;
+    }
+
+    .wd-std {
+        width: 110px;
+    }
+}

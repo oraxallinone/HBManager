@@ -15,3 +15,39 @@
                                 width: 100%;
                                 table-layout: fixed;
                             }
+
+/* ==================================================================
+   Responsive only — laptop (≥1025) unchanged
+   Targets: iPad ~820, Mi ~424, Motorola ~432
+   ================================================================== */
+
+/* iPad / tablet (≤1024) */
+@media (max-width: 1024px) {
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        max-height: 62vh;
+    }
+
+    #gridTableGroup {
+        min-width: 720px;
+        width: 100%;
+        table-layout: auto;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .table-responsive {
+        max-height: 58vh;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #gridTableGroup {
+        min-width: 640px;
+        font-size: 12px;
+    }
+}
+

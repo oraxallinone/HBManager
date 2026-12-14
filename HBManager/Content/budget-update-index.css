@@ -665,3 +665,190 @@ body.bank-tracker-modal-open {
         grid-column: auto;
     }
 }
+
+/* iPad / tablet */
+@media (max-width: 1024px) {
+    .bank-tracker-page {
+        padding: 14px;
+    }
+
+    .bank-tracker-container {
+        padding: 18px;
+        max-width: 100%;
+    }
+
+    .bank-tracker-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 14px;
+    }
+
+    .bank-tracker-period,
+    .bank-tracker-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .bank-tracker-select,
+    .bank-tracker-balance input,
+    .bank-tracker-new-entry,
+    .bank-tracker-button {
+        min-height: 40px;
+    }
+
+    .bank-tracker-table-wrap,
+    .bank-tracker-entry-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .bank-tracker-table {
+        min-width: 780px;
+    }
+
+    .bank-tracker-row-edit,
+    .bank-tracker-row-delete {
+        min-height: 36px;
+        padding: 6px 10px;
+    }
+
+    .bank-tracker-modal {
+        padding: 14px;
+    }
+
+    .bank-tracker-modal-content {
+        max-width: 92vw;
+        padding: 16px 18px;
+    }
+
+    .bank-tracker-entry-table {
+        min-width: 640px;
+    }
+
+    .bank-tracker-entry-table input {
+        min-height: 40px;
+    }
+}
+
+/* Mi / Motorola phones */
+@media (max-width: 480px) {
+    .bank-tracker-page {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .bank-tracker-container {
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    .bank-tracker-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .bank-tracker-period {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .bank-tracker-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .bank-tracker-select,
+    .bank-tracker-balance,
+    .bank-tracker-balance input,
+    .bank-tracker-new-entry,
+    .bank-tracker-button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .bank-tracker-balance input {
+        text-align: left;
+    }
+
+    .bank-tracker-table-wrap,
+    .bank-tracker-entry-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -2px;
+    }
+
+    .bank-tracker-table {
+        min-width: 720px;
+        font-size: 11px;
+    }
+
+    .bank-tracker-table th,
+    .bank-tracker-table td {
+        padding: 8px 8px;
+    }
+
+    .bank-tracker-row-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .bank-tracker-row-edit,
+    .bank-tracker-row-delete {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .bank-tracker-modal {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .bank-tracker-modal-content {
+        max-width: 100%;
+        border-radius: 14px 14px 0 0;
+        padding: 14px 12px;
+    }
+
+    .bank-tracker-month-fields {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .bank-tracker-month-amount {
+        grid-column: auto;
+    }
+
+    .bank-tracker-entry-table {
+        min-width: 560px;
+    }
+
+    .bank-tracker-entry-table input {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .bank-tracker-modal-actions,
+    .bank-tracker-delete-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .bank-tracker-button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .bank-tracker-delete-content {
+        max-width: 100%;
+        margin: 12px;
+    }
+}

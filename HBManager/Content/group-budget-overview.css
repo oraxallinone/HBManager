@@ -86,3 +86,107 @@
     padding: 8px 0;
     color: #0b5ed7;
 }
+
+/* Tablet / iPad — forms stack, table scroll, padding */
+@media (max-width: 1024px) {
+    .app-content {
+        padding-left: 0.55rem !important;
+        padding-right: 0.55rem !important;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+    }
+
+    .app-content .card-body {
+        padding: 0.75rem 0.65rem;
+    }
+
+    .app-content .card-body > .row > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 0.45rem;
+    }
+
+    .app-content .card-body > .row + .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .div-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #gridGroupOverview {
+        min-width: 520px;
+        font-size: 11px;
+    }
+
+    #gridGroupOverview thead th {
+        padding: 8px 10px;
+    }
+
+    #gridGroupOverview tbody td {
+        padding: 5px 10px;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .app-content {
+        padding-left: 0.28rem !important;
+        padding-right: 0.28rem !important;
+        padding-top: 0.35rem !important;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.15rem;
+        padding-right: 0.15rem;
+    }
+
+    .app-content .card.card-outline {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .app-content .card-body {
+        padding: 0.45rem 0.3rem;
+    }
+
+    .app-content .card-body > .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.35rem;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .app-content .card-body .form-control {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .div-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ≤768 already switches rows to stacked cards — keep width fluid */
+    #gridGroupOverview {
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    #gridGroupOverview thead th {
+        padding: 6px 8px;
+    }
+
+    #gridGroupOverview tbody td {
+        padding: 8px 10px;
+    }
+}

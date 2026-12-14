@@ -1758,4 +1758,102 @@ $(document).ready(function () {
             }).fail(function () { alert('Failed to save bank name.'); });
     });
 
+    // Mobile/iPad: move G1–G4 + entry/search into Entry & Filters popup (laptop unchanged)
+    (function setupBudgetGroupingMobileTools() {
+        var compactQuery = window.matchMedia('(max-width: 1024px)');
+        var $page = $('.budget-grouping-page');
+        if (!$page.length) return;
+
+        var $entryHost = $('#budgetGroupingEntryHost');
+        var $filterHost = $('#budgetGroupingFilterHost');
+        var $entryRow = $entryHost.children('.budget-grouping-entry-row');
+        var $filterBar = $filterHost.children('.budget-grouping-filter-bar');
+        var $headerFilters = $('#budgetGroupingHeaderFilters.budget-grouping-header-filters');
+        if (!$headerFilters.length) {
+            $headerFilters = $('li.budget-grouping-header-filters');
+        }
+        var $headerSlot = $('#budgetGroupingHeaderFiltersSlot');
+        var $entrySlot = $('#budgetGroupingEntrySlot');
+        var $filterSlot = $('#budgetGroupingFilterSlot');
+        var $headerHome = $('<li id="budgetGroupingHeaderFiltersHome" class="d-none" aria-hidden="true"></li>');
+        var toolsModalEl = document.getElementById('budgetGroupingMobileToolsModal');
+        var toolsModal = toolsModalEl && window.bootstrap ? bootstrap.Modal.getOrCreateInstance(toolsModalEl) : null;
+        var isCompactMounted = false;
+
+        if ($headerFilters.length) {
+            $headerFilters.after($headerHome);
+        }
+
+        function isCompact() {
+            return compactQuery.matches;
+        }
+
+        function ensureFilterRowBreak() {
+            if (!$headerFilters.length) return;
+            $headerFilters.find('.budget-grouping-filter-row-break').remove();
+            var $help = $headerFilters.find('#budgetGroupingHelpIcon');
+            var $break = $('<span class="budget-grouping-filter-row-break" aria-hidden="true"></span>');
+            if ($help.length) {
+                $help.after($break);
+            } else {
+                $headerFilters.find('label[for="checkForAll"]').after($break);
+            }
+        }
+
+        function mountCompact() {
+            if (isCompactMounted) return;
+            // G1–G4 (highlighted) go into Filters section of popup
+            if ($headerFilters.length) {
+                $headerSlot.append($headerFilters);
+                $headerFilters.css({ display: 'flex', marginTop: '0' });
+                ensureFilterRowBreak();
+            }
+            $entrySlot.append($entryRow);
+            $filterSlot.append($filterBar);
+            $('body').addClass('budget-grouping-compact-tools');
+            isCompactMounted = true;
+        }
+
+        function unmountCompact() {
+            if (!isCompactMounted) return;
+            if (toolsModalEl && $(toolsModalEl).hasClass('show') && toolsModal) {
+                toolsModal.hide();
+            }
+            if ($headerFilters.length) {
+                $headerFilters.find('.budget-grouping-filter-row-break').remove();
+            }
+            $entryHost.append($entryRow);
+            $filterHost.append($filterBar);
+            if ($headerFilters.length && $headerHome.length) {
+                $headerHome.before($headerFilters);
+                $headerFilters.css({ display: '', marginTop: '9px' });
+            }
+            $('body').removeClass('budget-grouping-compact-tools');
+            isCompactMounted = false;
+        }
+
+        function syncToolsLayout() {
+            if (isCompact()) {
+                mountCompact();
+            } else {
+                unmountCompact();
+            }
+        }
+
+        $('#btnBudgetGroupingMobileTools').on('click', function () {
+            mountCompact();
+            if (toolsModal) {
+                toolsModal.show();
+            }
+        });
+
+        syncToolsLayout();
+        if (compactQuery.addEventListener) {
+            compactQuery.addEventListener('change', syncToolsLayout);
+        } else if (compactQuery.addListener) {
+            compactQuery.addListener(syncToolsLayout);
+        }
+        $(window).on('resize.budgetGroupingMobileTools', syncToolsLayout);
+    })();
+
 });

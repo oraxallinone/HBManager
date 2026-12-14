@@ -117,3 +117,131 @@
         .birthday-grid-search { max-width: none; }
         #birthdayTable { font-size: 12px; }
     }
+
+/* ==================================================================
+   Responsive only — laptop (≥1025) unchanged
+   Targets: iPad ~820, Mi ~424, Motorola ~432
+   ================================================================== */
+
+/* iPad / tablet (≤1024) */
+@media (max-width: 1024px) {
+    .birthday-index-page {
+        padding: 0.45rem 0.5rem;
+    }
+
+    .birthday-glass-panel {
+        padding: 0.65rem;
+        max-width: 100%;
+    }
+
+    .birthday-form-row {
+        --bs-gutter-x: 0.55rem;
+        --bs-gutter-y: 0.55rem;
+        padding: 0.6rem;
+    }
+
+    .birthday-form-row > [class*="col-"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 0.35rem;
+    }
+
+    .birthday-form-row > .col-md-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .birthday-form-row > [class*="col-"][style*="text-align:right"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        text-align: left !important;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .birthday-index-page .form-control {
+        min-height: 38px;
+    }
+
+    .birthday-index-page .btn {
+        min-height: 38px;
+    }
+
+    .birthday-grid-toolbar {
+        justify-content: stretch;
+        margin: 0.55rem 0 0.45rem;
+    }
+
+    .birthday-grid-search {
+        max-width: none;
+        width: 100%;
+        min-height: 38px;
+    }
+
+    /* Table: allow horizontal scroll on narrow tablets */
+    .birthday-glass-panel {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #birthdayTable {
+        min-width: 640px;
+        width: 100%;
+        font-size: 12px;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .birthday-index-page {
+        padding: 0.25rem 0.15rem;
+    }
+
+    .birthday-glass-panel {
+        border-radius: 10px;
+        padding: 0.4rem;
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .birthday-form-row {
+        --bs-gutter-x: 0.35rem;
+        --bs-gutter-y: 0.4rem;
+        padding: 0.45rem;
+        border-radius: 10px;
+    }
+
+    .birthday-form-row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .birthday-index-page .form-control {
+        min-height: 44px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .birthday-index-page .btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+        border-radius: 8px;
+    }
+
+    .birthday-grid-search {
+        min-height: 42px;
+        font-size: 14px;
+    }
+
+    #birthdayTable {
+        min-width: 560px;
+        font-size: 11px;
+    }
+
+    #birthdayTable thead th,
+    #birthdayTable tbody td {
+        padding: 0.35rem 0.45rem;
+    }
+}
+

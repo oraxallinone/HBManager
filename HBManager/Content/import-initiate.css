@@ -515,3 +515,150 @@
                 flex: 1 1 100%;
             }
         }
+
+        /* iPad / tablet */
+        @media (max-width: 1024px) {
+            .main-card {
+                padding: 16px;
+            }
+
+            .import-toolbar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .import-filters {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .filter-field {
+                flex: 1 1 140px;
+                min-width: 120px;
+            }
+
+            .filter-field .form-select,
+            #btnMove,
+            .import-toolbar > [data-bs-target="#importQueryModal"] {
+                min-height: 40px;
+                height: 40px;
+                font-size: 13px;
+            }
+
+            .grid-container {
+                height: calc(100vh - 210px);
+                min-height: 220px;
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #auditGrid {
+                min-width: 980px;
+            }
+
+            #auditGrid .btn-delete,
+            #auditGrid .btn-revert {
+                width: 32px;
+                height: 32px;
+            }
+
+            .details-modal-dialog {
+                max-width: 92vw;
+            }
+
+            .details-cancel-button,
+            .details-save-button {
+                min-height: 40px;
+            }
+        }
+
+        /* Mi / Motorola phones */
+        @media (max-width: 480px) {
+            .main-card {
+                padding: 10px;
+                border-radius: 0;
+            }
+
+            .import-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .import-filters {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .filter-field {
+                flex: 1 1 100%;
+                min-width: 0;
+                width: 100%;
+            }
+
+            .filter-field .form-select,
+            #btnMove,
+            .import-toolbar > [data-bs-target="#importQueryModal"] {
+                width: 100%;
+                min-height: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .grid-container {
+                height: calc(100dvh - 260px);
+                min-height: 180px;
+                border-radius: 10px;
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #auditGrid {
+                min-width: 860px;
+                font-size: 12px;
+            }
+
+            #auditGrid thead th,
+            #auditGrid tbody td {
+                padding: 8px 6px;
+            }
+
+            .column-search {
+                min-height: 32px;
+                height: 32px;
+                font-size: 12px;
+            }
+
+            #auditGrid .btn-delete,
+            #auditGrid .btn-revert {
+                width: 36px;
+                height: 36px;
+            }
+
+            #imageOcrPreview {
+                min-width: 720px;
+            }
+
+            .details-modal-header,
+            .details-modal-body,
+            .details-modal-footer {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .details-modal-footer {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .details-cancel-button,
+            .details-save-button {
+                width: 100%;
+                min-height: 44px;
+            }
+
+            .details-modal .details-editor {
+                font-size: 16px;
+            }
+        }

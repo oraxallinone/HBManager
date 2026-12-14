@@ -747,3 +747,195 @@
         grid-template-columns: 1fr 1fr;
     }
 }
+
+/* iPad / tablet */
+@media (max-width: 1024px) {
+    .stock-page {
+        --stock-page-pad: 12px;
+        padding-top: 10px;
+        padding-bottom: 36px;
+    }
+
+    .stock-hero {
+        padding: 20px 18px 18px;
+    }
+
+    .stock-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .stock-search-form {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 8px;
+    }
+
+    #stockQuery,
+    .stock-btn {
+        min-height: 44px;
+        height: 44px;
+    }
+
+    .stock-result-row {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .stock-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stock-chart-controls {
+        gap: 10px;
+    }
+
+    .stock-interval-btn,
+    .stock-range-group input[type="date"],
+    .stock-range-group .stock-btn {
+        min-height: 40px;
+        height: 40px;
+    }
+
+    .stock-chart-container {
+        min-height: 360px;
+    }
+
+    .stock-fund-section {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .stock-actions-table {
+        min-width: 560px;
+    }
+}
+
+/* Mi / Motorola phones */
+@media (max-width: 480px) {
+    .stock-page {
+        --stock-page-pad: 8px;
+        padding: 8px 8px 28px;
+    }
+
+    .stock-hero,
+    .stock-chart-panel,
+    .stock-empty-state,
+    .stock-fund-section {
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .stock-header,
+    .stock-detail-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .stock-provider-badge {
+        max-width: none;
+    }
+
+    .stock-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    #stockQuery,
+    .stock-btn {
+        width: 100%;
+        min-height: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .stock-chip {
+        min-height: 40px;
+        padding: 8px 12px;
+    }
+
+    .stock-result-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .stock-exchange-actions {
+        justify-content: stretch;
+    }
+
+    .stock-exchange-btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+        height: 44px;
+    }
+
+    .stock-summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .stock-summary-item {
+        padding: 12px 10px 10px;
+    }
+
+    .stock-summary-item .value {
+        font-size: 0.95rem;
+    }
+
+    .stock-chart-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stock-interval-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .stock-interval-btn {
+        flex: 1;
+        min-height: 40px;
+        padding: 0 8px;
+        font-size: 0.85rem;
+    }
+
+    .stock-range-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .stock-range-group input[type="date"],
+    .stock-range-group .stock-btn {
+        width: 100%;
+        margin-left: 0;
+        min-height: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .stock-chart-container {
+        min-height: 260px;
+    }
+
+    .stock-fund-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .stock-actions-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        min-width: 0;
+    }
+
+    .stock-actions-table th,
+    .stock-actions-table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+}

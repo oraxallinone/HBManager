@@ -92,7 +92,18 @@
 .repeat-status-grid tbody tr.repeat-status-selected td { background: #be6a6aa6 !important; color: #1d2933; }
 .repeat-status-grid tbody tr.repeat-status-selected td:nth-child(-n+4) { background: #9ed9d2 !important; color: #0f4f4f; }
 .repeat-status-grid tbody tr.repeat-status-selected td.repeat-status-completed { background: #54b879 !important; color: #073b20; }
-.repeat-status-grid td.repeat-status-amount-cell { cursor: pointer; }
+.repeat-status-grid td.repeat-status-amount-cell {
+    cursor: pointer;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.repeat-status-grid td.repeat-status-amount-cell.repeat-status-longpress {
+    outline: 2px solid #1476ad;
+    outline-offset: -2px;
+    background: #cfe8f5 !important;
+}
 .repeat-status-grid td.repeat-status-completed { background: #b7e4c7 !important; color: #124c2d; font-weight: 700; }
 .repeat-status-grid input[type=checkbox] { width: 13px; height: 13px; accent-color: #1476ad; }
 .repeat-status-empty { padding: 32px !important; text-align: center !important; color: #7a8189; }

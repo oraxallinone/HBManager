@@ -1,0 +1,87 @@
+/* Upload Index — tablet / phone layout only (laptop ≥1025 unchanged) */
+
+/* Tablet / iPad — form stack, table scroll, padding */
+@media (max-width: 1024px) {
+    .app-content {
+        padding-left: 0.55rem !important;
+        padding-right: 0.55rem !important;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+    }
+
+    .app-content .card-body {
+        padding: 0.75rem 0.65rem;
+    }
+
+    .app-content .card-body > .row.mb-3 > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .app-content .card-body > .row.mb-3 #btnUpload {
+        width: 100%;
+    }
+
+    .app-content .card-body > .row > .col-md-12 {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #filesTable {
+        min-width: 560px;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .app-content {
+        padding-left: 0.28rem !important;
+        padding-right: 0.28rem !important;
+        padding-top: 0.35rem !important;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.15rem;
+        padding-right: 0.15rem;
+    }
+
+    .app-content .card.card-outline {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .app-content .card-body {
+        padding: 0.45rem 0.3rem;
+    }
+
+    .app-content .card-body > .row.mb-3 > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.4rem;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .app-content .card-body > .row.mb-3 #fileInput,
+    .app-content .card-body > .row.mb-3 #btnUpload {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .app-content .card-body > .row > .col-md-12 {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #filesTable {
+        min-width: 480px;
+    }
+}

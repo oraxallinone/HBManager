@@ -78,9 +78,7 @@ $(function () {
     }).on('mouseleave', function () {
         $('#repeatStatusGrid th, #repeatStatusGrid td').removeClass('repeat-status-column-hover');
     });
-    $('#repeatStatusBody').on('dblclick', 'td.repeat-status-amount-cell', function (event) {
-        event.stopPropagation();
-        var cell = $(this);
+    function toggleRepeatStatusCell(cell) {
         var completed = cell.hasClass('repeat-status-completed');
 
         if (!completed) {
@@ -103,7 +101,61 @@ $(function () {
                 saveRepeatStatus(cell, completed);
             }
         });
+    }
+
+    // Laptop / desktop
+    $('#repeatStatusBody').on('dblclick', 'td.repeat-status-amount-cell', function (event) {
+        event.stopPropagation();
+        toggleRepeatStatusCell($(this));
     });
+
+    // Mobile: long-press (~450ms) — double-tap zooms the page, so hold is the reliable gesture
+    var longPressTimer = null;
+    var longPressFired = false;
+    var longPressStartX = 0;
+    var longPressStartY = 0;
+
+    function clearLongPress() {
+        if (longPressTimer) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+        }
+        $('#repeatStatusBody td.repeat-status-amount-cell').removeClass('repeat-status-longpress');
+    }
+
+    $('#repeatStatusBody').on('touchstart', 'td.repeat-status-amount-cell', function (event) {
+        var cell = $(this);
+        var touch = event.originalEvent.touches && event.originalEvent.touches[0];
+        if (!touch) return;
+
+        longPressFired = false;
+        longPressStartX = touch.clientX;
+        longPressStartY = touch.clientY;
+        clearLongPress();
+        cell.addClass('repeat-status-longpress');
+
+        longPressTimer = setTimeout(function () {
+            longPressFired = true;
+            cell.removeClass('repeat-status-longpress');
+            if (navigator.vibrate) {
+                try { navigator.vibrate(18); } catch (e) { /* ignore */ }
+            }
+            toggleRepeatStatusCell(cell);
+        }, 450);
+    }).on('touchmove', 'td.repeat-status-amount-cell', function (event) {
+        var touch = event.originalEvent.touches && event.originalEvent.touches[0];
+        if (!touch) return;
+        if (Math.abs(touch.clientX - longPressStartX) > 10 || Math.abs(touch.clientY - longPressStartY) > 10) {
+            clearLongPress();
+        }
+    }).on('touchend touchcancel', 'td.repeat-status-amount-cell', function (event) {
+        clearLongPress();
+        if (longPressFired) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    });
+
     function nullableInt(value) { return value === '' || value === undefined || value === null ? null : parseInt(value, 10); }
     loadRepeatStatus();
 });

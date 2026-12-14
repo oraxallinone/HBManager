@@ -96,3 +96,99 @@
         .update-datetime-panel { border-radius: 14px; padding: 0.6rem; }
         .update-datetime-filters { padding: 0.55rem; }
     }
+
+    /* Tablet / iPad — filters wrap, table scroll, padding */
+    @media (max-width: 1024px) {
+        .update-datetime-page {
+            padding: 0.55rem 0.4rem;
+        }
+
+        .update-datetime-panel {
+            padding: 0.75rem;
+            border-radius: 14px;
+        }
+
+        .update-datetime-filters {
+            padding: 0.65rem;
+        }
+
+        .update-datetime-filters > [class*="col-"] {
+            flex: 0 0 50%;
+            max-width: 50%;
+            margin-bottom: 0.45rem;
+        }
+
+        .update-datetime-filters > .col-md-2 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        #budget-table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #budget-table {
+            min-width: 640px;
+        }
+
+        #budget-table thead th,
+        #budget-table tbody td {
+            font-size: 11px;
+            padding: 0.4rem 0.45rem;
+        }
+    }
+
+    /* Mi / Motorola (~360–480) */
+    @media (max-width: 480px) {
+        .update-datetime-page {
+            padding: 0.3rem 0.15rem;
+        }
+
+        .update-datetime-panel {
+            border-radius: 10px;
+            padding: 0.5rem;
+            box-shadow: 0 10px 22px rgba(30, 64, 175, 0.1);
+        }
+
+        .update-datetime-title {
+            font-size: 1.05rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .update-datetime-filters {
+            padding: 0.45rem;
+        }
+
+        .update-datetime-filters > [class*="col-"] {
+            flex: 0 0 100%;
+            max-width: 100%;
+            margin-bottom: 0.35rem;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .update-datetime-page .form-control,
+        .update-datetime-page .btn,
+        #load-data-btn {
+            width: 100%;
+            min-height: 40px;
+        }
+
+        #budget-table-wrapper {
+            margin-top: 0.65rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+        }
+
+        #budget-table {
+            min-width: 520px;
+        }
+
+        #budget-table thead th,
+        #budget-table tbody td {
+            font-size: 10px;
+            padding: 0.35rem 0.4rem;
+        }
+    }

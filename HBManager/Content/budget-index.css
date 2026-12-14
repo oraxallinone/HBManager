@@ -996,6 +996,159 @@
     white-space: nowrap;
 }
 
+/* ==================================================================
+   Responsive only — laptop (≥1025) unchanged
+   Targets: iPad ~820, Mi ~424, Motorola ~432
+   ================================================================== */
+
+/* iPad / tablet (≤1024) */
+@media (max-width: 1024px) {
+    .app-content {
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        max-width: 100%;
+    }
+
+    .card.card-outline {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .card-body {
+        padding: 0.75rem 0.65rem;
+    }
+
+    /* Filters / waste summary: allow wrap on tablet */
+    .card-body > .row:first-child {
+        flex-wrap: wrap !important;
+        row-gap: 0.5rem;
+    }
+
+    .card-body > .row:first-child > [class*="col-"] {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        margin-bottom: 0.35rem;
+    }
+
+    .card-body > .row:first-child > .budget-waste-summary,
+    .card-body > .row:first-child > .salary-summary-column {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    .budget-waste-summary {
+        margin-top: 0;
+        justify-content: flex-start;
+        white-space: normal;
+        min-height: 38px;
+    }
+
+    .floating-label-group .form-control {
+        min-height: 38px;
+    }
+
+    .wd-btn {
+        min-height: 38px;
+    }
+
+    /* Table: horizontal scroll instead of squashing columns */
+    .div-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+
+    #gridTableBudget {
+        min-width: 980px;
+        width: 100%;
+    }
+
+    .custom-tbl-common {
+        font-size: 12px;
+    }
+
+    .budget-time-fields {
+        gap: 6px;
+    }
+}
+
+/* Mi / Motorola (~360–480) */
+@media (max-width: 480px) {
+    .app-content {
+        padding-left: 0.2rem;
+        padding-right: 0.2rem;
+        padding-top: 0.25rem;
+    }
+
+    .app-content > .container-fluid {
+        padding-left: 0.1rem;
+        padding-right: 0.1rem;
+    }
+
+    .card.card-outline {
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+    }
+
+    .card-body {
+        padding: 0.45rem 0.3rem;
+    }
+
+    .card-body > .row:first-child > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Year + Month side by side */
+    .card-body > .row:first-child > .col-md-1,
+    .card-body > .row:first-child > .col-md-2:nth-child(2) {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+    }
+
+    .floating-label-group .form-control {
+        min-height: 44px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .wd-btn {
+        width: 100%;
+        min-height: 44px;
+        border-radius: 8px;
+    }
+
+    .budget-waste-summary {
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    #gridTableBudget {
+        min-width: 880px;
+        font-size: 11px;
+    }
+
+    .custom-tbl-common {
+        font-size: 11px;
+    }
+
+    .custom-tbl-common tr {
+        height: 42px !important;
+    }
+
+    .budget-date-modal .modal-dialog,
+    .waste-tracker-modal .modal-dialog {
+        margin: 0.55rem;
+    }
+}
+
+
 /* ------------------ topic ------------------
        - 
    --------------------------------------------------------------------- */

@@ -139,3 +139,42 @@
                 margin-right: 0.5rem;
             }
         }
+
+/* Device RWD — laptop ≥1025 unchanged; iPad ≤1024; Mi/Motorola ≤480 */
+@media (max-width: 1024px) {
+    .app-content {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .app-content .table-responsive,
+    .app-content .div-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+
+    .app-header .navbar-nav .nav-link {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-content {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        padding-top: 0.35rem;
+    }
+
+    .app-header .navbar-badge,
+    .app-header .user-menu .d-none.d-md-inline {
+        display: none !important;
+    }
+
+    .app-header .navbar-nav .nav-link {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        font-size: 0.85rem;
+    }
+}

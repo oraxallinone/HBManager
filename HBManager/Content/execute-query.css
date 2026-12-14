@@ -1,0 +1,84 @@
+/* Execute Query — tablet / phone only (laptop ≥1025 unchanged) */
+
+/* Tablet / iPad — form full width, padding */
+@media (max-width: 1024px) {
+    body > div {
+        max-width: 100%;
+        padding: 0.75rem 0.85rem;
+        box-sizing: border-box;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+        margin-top: 0.35rem;
+    }
+
+    h4 {
+        font-size: 0.8rem;
+        word-break: break-word;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #SqlQueryTextArea {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box;
+        font-size: 0.85rem;
+        min-height: 220px;
+    }
+
+    #queryForm .btn {
+        min-height: 40px;
+        margin-bottom: 0.35rem;
+    }
+
+    #queryForm .btn + .btn {
+        margin-left: 0 !important;
+        margin-top: 0.35rem;
+    }
+
+    #messageAlert {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+
+/* Mi / Motorola (~360–480) — stack buttons, tighter padding */
+@media (max-width: 480px) {
+    body > div {
+        padding: 0.45rem 0.4rem;
+    }
+
+    h2 {
+        font-size: 1.15rem;
+    }
+
+    h4 {
+        font-size: 0.7rem;
+        line-height: 1.35;
+    }
+
+    .form-group {
+        margin-bottom: 0.75rem !important;
+    }
+
+    #SqlQueryTextArea {
+        font-size: 0.8rem;
+        min-height: 180px;
+        padding: 0.5rem;
+    }
+
+    #queryForm .btn {
+        display: block;
+        width: 100%;
+        margin-left: 0 !important;
+        margin-bottom: 0.4rem;
+    }
+
+    #messageAlert {
+        padding: 10px 12px !important;
+        font-size: 0.85rem;
+    }
+}

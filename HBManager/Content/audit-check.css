@@ -965,6 +965,152 @@
        - 
    --------------------------------------------------------------------- */
 
+/* iPad / tablet — after base rules so overflow-x:auto wins over desktop hidden */
+@media (max-width: 1024px) {
+    .card-body > .row:first-child {
+        flex-wrap: wrap !important;
+        gap: 8px 6px;
+    }
 
+    .card-body > .row:first-child > .col-md-1:nth-child(1),
+    .card-body > .row:first-child > .col-md-2:nth-child(2),
+    .card-body > .row:first-child > .col-md-1:nth-child(3),
+    .card-body > .row:first-child > .col-md-2:nth-child(4):not(.budget-salary-summary),
+    .card-body > .row:first-child > .col-md-2:nth-child(5):not(.budget-salary-summary),
+    .card-body > .row:first-child > .col-md-2:nth-child(6):not(.budget-salary-summary) {
+        flex: 0 0 calc(50% - 4px) !important;
+        max-width: calc(50% - 4px) !important;
+    }
 
+    .card-body > .row:first-child > .budget-salary-summary {
+        flex: 0 0 auto !important;
+        min-width: 140px !important;
+        min-height: 40px;
+        height: auto;
+    }
+
+    .card-body > .row:first-child > .salary-summary-column {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    .floating-label-group .form-control,
+    .search-ddl-g-all,
+    .wd-btn {
+        min-height: 40px;
+    }
+
+    .search-ddl-g-all {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .div-responsive {
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #gridTableBudget {
+        min-width: 1100px;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .custom-tbl-common {
+        font-size: 12px;
+    }
+
+    .budget-time-fields {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+}
+
+/* Mi / Motorola phones */
+@media (max-width: 480px) {
+    .card-body > .row:first-child {
+        flex-wrap: wrap !important;
+        gap: 8px;
+    }
+
+    .card-body > .row:first-child > .col-md-1:nth-child(1),
+    .card-body > .row:first-child > .col-md-2:nth-child(2),
+    .card-body > .row:first-child > .col-md-1:nth-child(3),
+    .card-body > .row:first-child > .col-md-2:nth-child(4):not(.budget-salary-summary),
+    .card-body > .row:first-child > .col-md-2:nth-child(5):not(.budget-salary-summary),
+    .card-body > .row:first-child > .col-md-2:nth-child(6):not(.budget-salary-summary),
+    .card-body > .row:first-child > .budget-salary-summary,
+    .card-body > .row:first-child > .salary-summary-column {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .budget-salary-summary {
+        justify-content: space-between;
+        min-height: 44px;
+        height: auto;
+        padding: 8px 12px;
+        white-space: normal;
+    }
+
+    .floating-label-group .form-control,
+    .search-ddl-g-all,
+    .wd-btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .wd-btn {
+        width: 100%;
+    }
+
+    .salary-summary-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #tblSalarySummary {
+        min-width: 420px;
+    }
+
+    .div-responsive {
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #gridTableBudget {
+        min-width: 900px;
+        font-size: 11px;
+    }
+
+    #gridTableBudget th,
+    #gridTableBudget td {
+        padding: 6px 4px;
+    }
+
+    .custom-tbl-common tr {
+        height: 40px !important;
+    }
+
+    .budget-time-fields {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .budget-date-modal .form-control {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .audit-check-row .audit-check-description {
+        white-space: normal;
+        font-size: 11px;
+        padding-left: 8px;
+    }
+}
 
